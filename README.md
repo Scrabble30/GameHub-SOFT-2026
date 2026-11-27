@@ -238,7 +238,7 @@ The team API is available under `/api/teams`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/teams` | Returns all teams. |
+| `GET` | `/api/teams` | Returns teams with pagination, sorting and filtering support. |
 | `GET` | `/api/teams/{id}` | Returns one team. |
 | `POST` | `/api/teams` | Creates a team. |
 | `PUT` | `/api/teams/{id}` | Updates a team. |
