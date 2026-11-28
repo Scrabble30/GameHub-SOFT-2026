@@ -251,6 +251,8 @@ Tournament management is available under `/api/tournaments`:
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `POST` | `/api/tournaments` | Creates a tournament. |
+| `GET` | `/api/tournaments` | Returns tournaments with pagination, sorting and filtering support. |
+| `GET` | `/api/tournaments/{id}` | Returns one tournament. |
 | `POST` | `/api/tournaments/{id}/teams/{teamId}` | Registers an existing team in a tournament. |
 | `POST` | `/api/tournaments/{id}/matches` | Schedules a match between two teams registered in the tournament. |
 | `GET` | `/api/tournaments/{id}/standings` | Returns the current tournament standings. |

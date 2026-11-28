@@ -33,4 +33,17 @@ public class GlobalExceptionHandler {
 
         return problem;
     }
+
+    @ExceptionHandler(BusinessValidationException.class)
+    public ProblemDetail handleBusinessValidation(BusinessValidationException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatus(
+                HttpStatus.BAD_REQUEST
+        );
+
+        problem.setTitle("Business validation error");
+        problem.setDetail(ex.getMessage());
+
+        return problem;
+    }
 }
