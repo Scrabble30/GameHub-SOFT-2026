@@ -228,6 +228,7 @@ The player API is available under `/api/players`:
 | --- | --- | --- |
 | `GET` | `/api/players` | Returns players with pagination, sorting and filtering support. |
 | `GET` | `/api/players/{id}` | Returns one player. |
+| `GET` | `/api/players/{id}/statistics` | Returns aggregated career statistics (games played, wins, losses, win rate). |
 | `POST` | `/api/players` | Creates a player. |
 | `PUT` | `/api/players/{id}` | Updates a player. |
 | `DELETE` | `/api/players/{id}` | Deletes a player. |

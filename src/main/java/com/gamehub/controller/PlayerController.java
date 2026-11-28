@@ -3,6 +3,7 @@ package com.gamehub.controller;
 import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
+import com.gamehub.dto.PlayerStatisticsResponse;
 import com.gamehub.service.PlayerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -44,5 +45,11 @@ public class PlayerController {
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         playerService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // Return aggregated career statistics for a player.
+    @GetMapping("/{id}/statistics")
+    public ResponseEntity<PlayerStatisticsResponse> getStatistics(@PathVariable Long id) {
+        return ResponseEntity.ok(playerService.getStatistics(id));
     }
 }
