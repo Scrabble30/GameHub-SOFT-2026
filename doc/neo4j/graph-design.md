@@ -40,7 +40,7 @@ Hver række i en kildetabel bliver til én af de viste noder eller relationer. F
 
 | MySQL-tabel | Graf og identitet | Kildefelter |
 |---|---|---|
-| `app_users` | `AppUser`, nøgle `id` | `id`, `email`, `role`, `is_enabled`, `created_at` |
+| `app_users` | `AppUser`, nøgle `id` | `id`, `email`, `password_hash`, `role`, `is_enabled`, `created_at` |
 | `players` | `Player`, nøgle `id` | `id`, `nickname`, `created_at`. |
 | `teams` | `Team`, nøgle `id` | `id`, `name`, `short_name`, `created_at`. |
 | `team_players` | `Player` → `MEMBER_OF` → `Team`, nøgle `(team_id, player_id, joined_at)` | `team_id`, `player_id`, `joined_at`, `left_at` |
@@ -55,7 +55,7 @@ Hver række i en kildetabel bliver til én af de viste noder eller relationer. F
 | `match_status_history` | `MatchStatusChange`, nøgle `id` | `id`, `match_id`, `old_status`, `new_status`, `changed_at` |
 | `player_statistics` | `PlayerStatistics`, nøgle `player_id` | `player_id`, `games_played`, `wins`, `losses`, `win_rate`, `updated_at` |
 
-`app_users.password_hash` er gruppens aftalte undtagelse fra kopieringen. Rapporten bør nævne den, fordi opgaven siger “all the data”. GameHub bruger fortsat MySQL til login.
+Brugernes eksisterende password-hashes kopieres til `AppUser`-noder. GameHubs login bruger fortsat MySQL og skal tilpasses særskilt for at bruge Neo4j.
 
 ## Hvilke værdier bevarer vi?
 

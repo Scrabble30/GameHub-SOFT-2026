@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Component;
 
-import com.gamehub.migrationlogic.graphdb.MySqlSnapshot;
+import com.gamehub.migrationlogic.MySqlSnapshot;
 
 /** Converts snapshot values to the property types stored in Neo4j. */
 @Component

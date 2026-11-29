@@ -1,127 +1,57 @@
-
 package com.gamehub.migrationlogic.documentdb.documentmappers;
 
+import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-
 import org.springframework.stereotype.Component;
-
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.MatchDocument;
-import com.gamehub.entity.jpa.Game;
-import com.gamehub.entity.jpa.Match;
-import com.gamehub.entity.jpa.MatchStatusHistory;
-import com.gamehub.entity.jpa.PlayerGameStats;
-
 @Component
 public class MatchDocumentMapper {
-
-    public List<MatchDocument> mapAll(
-            List<Match> matches,
-            List<Game> games,
-            List<PlayerGameStats> playerGameStats,
-            List<MatchStatusHistory> statusHistory) {
-
-        Map<Long, List<Game>> gamesByMatch =
-                games.stream().collect(Collectors.groupingBy(
-                        game -> game.getMatch().getId()
-                ));
-
-        Map<Long, List<PlayerGameStats>> statsByGame =
-                playerGameStats.stream().collect(Collectors.groupingBy(
-                        stats -> stats.getGame().getId()
-                ));
-
-        Map<Long, List<MatchStatusHistory>> historyByMatch =
-                statusHistory.stream().collect(Collectors.groupingBy(
-                        history -> history.getMatch().getId()
-                ));
-
-        return matches.stream()
-                .map(match -> {
-                    MatchDocument document = new MatchDocument();
-
-                    document.setId(match.getId());
-                    document.setTournamentId(match.getTournament().getId());
-                    document.setTeamAId(match.getTeamA().getId());
-                    document.setTeamBId(match.getTeamB().getId());
-                    document.setFormat(match.getFormat().name());
-                    document.setStatus(match.getStatus().name());
-                    document.setWinnerTeamId(
-                            match.getWinnerTeam() == null
-                                    ? null : match.getWinnerTeam().getId()
-                    );
-                    document.setScheduledAt(match.getScheduledAt());
-                    document.setCreatedAt(match.getCreatedAt());
-
-                    List<MatchDocument.Game> gameDocuments =
-                            gamesByMatch.getOrDefault(match.getId(), List.of())
-                                    .stream()
-                                    .map(game -> {
-                                        MatchDocument.Game gameDocument =
-                                                new MatchDocument.Game();
-
-                                        gameDocument.setGameId(game.getId());
-                                        gameDocument.setGameNumber(game.getGameNumber());
-                                        gameDocument.setWinnerTeamId(
-                                                game.getWinnerTeam() == null
-                                                        ? null : game.getWinnerTeam().getId()
-                                        );
-                                        gameDocument.setStartedAt(game.getStartedAt());
-                                        gameDocument.setEndedAt(game.getEndedAt());
-                                        gameDocument.setCreatedAt(game.getCreatedAt());
-
-                                        List<MatchDocument.PlayerGameStat> statDocuments =
-                                                statsByGame.getOrDefault(
-                                                        game.getId(), List.of())
-                                                        .stream()
-                                                        .map(stat -> {
-                                                            MatchDocument.PlayerGameStat statDocument =
-                                                                    new MatchDocument.PlayerGameStat();
-
-                                                            statDocument.setPlayerId(
-                                                                    stat.getPlayer().getId());
-                                                            statDocument.setTeamId(
-                                                                    stat.getTeam().getId());
-                                                            statDocument.setChampionId(
-                                                                    stat.getChampion().getId());
-                                                            statDocument.setKills(stat.getKills());
-                                                            statDocument.setDeaths(stat.getDeaths());
-                                                            statDocument.setAssists(stat.getAssists());
-
-                                                            return statDocument;
-                                                        })
-                                                        .toList();
-
-                                        gameDocument.setPlayerStats(statDocuments);
-                                        return gameDocument;
-                                    })
-                                    .toList();
-
-                    document.setGames(gameDocuments);
-
-                    List<MatchDocument.MatchStatusHistory> historyDocuments =
-                            historyByMatch.getOrDefault(match.getId(), List.of())
-                                    .stream()
-                                    .map(history -> {
-                                        MatchDocument.MatchStatusHistory historyDocument =
-                                                new MatchDocument.MatchStatusHistory();
-
-                                        historyDocument.setHistoryId(history.getId());
-                                        historyDocument.setOldStatus(
-                                                history.getOldStatus().name());
-                                        historyDocument.setNewStatus(
-                                                history.getNewStatus().name());
-                                        historyDocument.setChangedAt(history.getChangedAt());
-
-                                        return historyDocument;
-                                    })
-                                    .toList();
-
-                    document.setStatusHistory(historyDocuments);
-
-                    return document;
-                })
-                .toList();
+    public List<MatchDocument> mapAll(MySqlSnapshot snapshot) {
+        var games = snapshot.tables().get("games");
+        var stats = snapshot.tables().get("player_game_stats");
+        var history = snapshot.tables().get("match_status_history");
+        return snapshot.tables().get("matches").stream().map(row -> {
+            MatchDocument match = new MatchDocument();
+            match.setId(id(row, "id"));
+            match.setTournamentId(id(row, "tournament_id"));
+            match.setTeamAId(id(row, "team_a_id"));
+            match.setTeamBId(id(row, "team_b_id"));
+            match.setFormat(string(row, "format"));
+            match.setStatus(string(row, "status"));
+            match.setWinnerTeamId(id(row, "winner_team_id"));
+            match.setScheduledAt(time(row, "scheduled_at"));
+            match.setCreatedAt(time(row, "created_at"));
+            match.setGames(games.stream().filter(game -> id(game, "match_id").equals(match.getId())).map(game -> {
+                MatchDocument.Game result = new MatchDocument.Game();
+                result.setGameId(id(game, "id"));
+                result.setGameNumber(integer(game, "game_number"));
+                result.setWinnerTeamId(id(game, "winner_team_id"));
+                result.setStartedAt(time(game, "started_at"));
+                result.setEndedAt(time(game, "ended_at"));
+                result.setCreatedAt(time(game, "created_at"));
+                result.setPlayerStats(stats.stream().filter(stat -> id(stat, "game_id").equals(result.getGameId())).map(stat -> {
+                    MatchDocument.PlayerGameStat item = new MatchDocument.PlayerGameStat();
+                    item.setPlayerId(id(stat, "player_id"));
+                    item.setTeamId(id(stat, "team_id"));
+                    item.setChampionId(id(stat, "champion_id"));
+                    item.setKills(integer(stat, "kills"));
+                    item.setDeaths(integer(stat, "deaths"));
+                    item.setAssists(integer(stat, "assists"));
+                    return item;
+                }).toList());
+                return result;
+            }).toList());
+            match.setStatusHistory(history.stream().filter(item -> id(item, "match_id").equals(match.getId())).map(item -> {
+                MatchDocument.MatchStatusHistory result = new MatchDocument.MatchStatusHistory();
+                result.setHistoryId(id(item, "id"));
+                result.setOldStatus(string(item, "old_status"));
+                result.setNewStatus(string(item, "new_status"));
+                result.setChangedAt(time(item, "changed_at"));
+                return result;
+            }).toList());
+            return match;
+        }).toList();
     }
 }
