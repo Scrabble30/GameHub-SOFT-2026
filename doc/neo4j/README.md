@@ -20,14 +20,14 @@ Kør fra GameHub-projektets rod.
 
 ## Sådan foregår migreringen
 
-![Flowdiagram over klasserne fra MySQL til Neo4j](figurer/migration.svg)
+![Flowdiagram for den fælles migrering til MongoDB og Neo4j](figurer/migration.svg)
 
-*Figur 3. Følg Raven fra en række i spillertabellen til en spiller med to holdperioder i grafen.*
+*Figur 3. Ét fælles snapshot bruges til de valgte destinationer. MongoDB køres før Neo4j, når begge er valgt.*
 
 
 ### 1. Læs spiller, hold og medlemskaber
 
-Spring Boot kalder `run` på [GraphMigration](../../src/main/java/com/gamehub/migrationlogic/graphdb/GraphMigration.java), som henter en forbindelse fra GameHubs `DataSource` og kalder [MySqlSnapshot.read](../../src/main/java/com/gamehub/migrationlogic/graphdb/MySqlSnapshot.java). Den læser alle 14 tabeller, som de så ud på samme tidspunkt, og holder rækkerne i hukommelsen under importen. Det er dét, vi kalder et *øjebliksbillede*.
+Spring Boot starter [MigrationRunner](../../src/main/java/com/gamehub/migrationlogic/MigrationRunner.java), som henter en forbindelse fra GameHubs `DataSource` og kalder [MySqlSnapshot.read](../../src/main/java/com/gamehub/migrationlogic/MySqlSnapshot.java). Runneren sender det samme snapshot til de valgte migreringer. Den læser alle 14 tabeller, som de så ud på samme tidspunkt, og holder rækkerne i hukommelsen under importen. Det er dét, vi kalder et *øjebliksbillede*.
 
 I Ravens eksempel står der, at spiller 9 hedder Raven, at hold 3 hedder Berlin Bears, og at spiller 9 kom på hold 3 den 1. januar 2025.
 
@@ -60,7 +60,7 @@ I vores test læste migratoren 12 medlemsperioder fra MySQL. Den tjekkede både 
 
 ### Hvis importen køres igen
 
-Ved en ny kørsel læses MySQL igen. Hvis data er de samme, finder migratoren Raven på id 9 og genbruger hans medlemsperioder. Hvis en eksisterende værdi i grafen er i konflikt med det nye øjebliksbillede, afbrydes importen. [Se de tre mapperklasser](../../src/main/java/com/gamehub/migrationlogic/graphdb/graphmappers/).
+Ved en ny kørsel læses MySQL igen. Hvis data er de samme, finder migratoren Raven på id 9 og genbruger hans medlemsperioder. Eksisterende brugeres password-hashes opdateres fra snapshotet. Andre modstridende værdier samt uventede ekstra noder eller relationer kan få kontrollen til at afbryde importen. [Se de tre mapperklasser](../../src/main/java/com/gamehub/migrationlogic/graphdb/graphmappers/).
 
 ## Sådan bruger Java grafen
 
@@ -93,4 +93,4 @@ Grafopslaget er en del af [PlayerGraphRepository](../../src/main/java/com/gamehu
 | Java-API | Spiller 9, Raven, havde Copenhagen Wolves i 2024 og Berlin Bears fra 1. januar 2025 med åben slutdato. |
 | Rydning og genimport | Efter rydning viste Neo4j Browser ingen noder. Efter genimport blev grafen synlig igen. |
 
-For Neo4j-delen demonstrerer testen både grafalternativet og engangsmigreringen med gruppens dummydata. Den første kørsel dokumenterer nul rækker for de tre tomme tabeller. Den giver ingen eksempler på feltværdier fra de tabeller. MongoDB er gruppens separate del af afleveringen.
+For Neo4j-delen demonstrerer testen både grafalternativet og engangsmigreringen med gruppens dummydata. Den første kørsel dokumenterer nul rækker for de tre tomme tabeller. Den giver ingen eksempler på feltværdier fra de tabeller. MongoDB og Neo4j kan nu migreres i samme kørsel.

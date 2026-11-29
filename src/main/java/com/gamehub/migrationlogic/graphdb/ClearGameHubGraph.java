@@ -42,7 +42,7 @@ public class ClearGameHubGraph implements CommandLineRunner {
                 .toList();
         Map<String, Object> parameters = Map.of("labels", labels, "types", types);
 
-        boolean confirmed = args.length == 1 && "--confirm-clear".equals(args[0]);
+        boolean confirmed = java.util.Arrays.asList(args).contains("--confirm-clear");
         if (confirmed) {
             clearGraph(parameters);
         } else {

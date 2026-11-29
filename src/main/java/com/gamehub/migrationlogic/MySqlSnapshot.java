@@ -1,4 +1,4 @@
-package com.gamehub.migrationlogic.graphdb;
+package com.gamehub.migrationlogic;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -16,9 +16,9 @@ import java.util.Map;
 public record MySqlSnapshot(Map<String, List<Map<String, Object>>> tables) {
     private record Source(String table, String columns) {}
 
-    // Explicit column lists keep password hashes out of the migration snapshot.
+    // Explicit column lists define the data used by both migrations.
     private static final List<Source> SOURCES = List.of(
-        new Source("app_users", "id,email,role,is_enabled,created_at"),
+        new Source("app_users", "id,email,password_hash,role,is_enabled,created_at"),
         new Source("players", "id,nickname,created_at"),
         new Source("teams", "id,name,short_name,created_at"),
         new Source("champions", "id,name,released_at"),

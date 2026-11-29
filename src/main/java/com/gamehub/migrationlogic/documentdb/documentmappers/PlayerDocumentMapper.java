@@ -1,85 +1,34 @@
-
 package com.gamehub.migrationlogic.documentdb.documentmappers;
 
+import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-
 import org.springframework.stereotype.Component;
-
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.PlayerDocument;
-import com.gamehub.entity.jpa.Player;
-import com.gamehub.entity.jpa.PlayerStatistics;
-import com.gamehub.entity.jpa.TeamPlayer;
-
+import java.math.BigDecimal;
 @Component
 public class PlayerDocumentMapper {
-
-    public List<PlayerDocument> mapAll(
-            List<Player> players,
-            List<TeamPlayer> teamPlayers,
-            List<PlayerStatistics> playerStatistics) {
-
-        // Group team memberships by player ID.
-        Map<Long, List<TeamPlayer>> membershipsByPlayer =
-                teamPlayers.stream()
-                        .collect(Collectors.groupingBy(
-                                tp -> tp.getId().getPlayerId()
-                        ));
-
-        // Index player statistics by player ID.
-        Map<Long, PlayerStatistics> statisticsByPlayer =
-                playerStatistics.stream()
-                        .collect(Collectors.toMap(
-                                PlayerStatistics::getPlayerId,
-                                stats -> stats
-                        ));
-
-        // Convert each SQL player into a MongoDB document.
-        return players.stream()
-                .map(player -> {
-
-                    PlayerDocument document = new PlayerDocument();
-
-                    document.setId(player.getId());
-                    document.setNickname(player.getNickname());
-                    document.setCreatedAt(player.getCreatedAt());
-
-                    // Map team membership history.
-                    List<PlayerDocument.TeamMembership> teamHistory =
-                            membershipsByPlayer
-                                    .getOrDefault(player.getId(), List.of())
-                                    .stream()
-                                    .map(tp -> new PlayerDocument.TeamMembership(
-                                            tp.getId().getTeamId(),
-                                            tp.getId().getJoinedAt(),
-                                            tp.getLeftAt()
-                                    ))
-                                    .toList();
-
-                    document.setTeamHistory(teamHistory);
-
-                    // Map aggregated player statistics.
-                    PlayerStatistics stats =
-                            statisticsByPlayer.get(player.getId());
-
-                    if (stats != null) {
-
-                        PlayerDocument.PlayerStatistics statisticsDocument =
-                                new PlayerDocument.PlayerStatistics();
-
-                        statisticsDocument.setGamesPlayed(stats.getGamesPlayed());
-                        statisticsDocument.setWins(stats.getWins());
-                        statisticsDocument.setLosses(stats.getLosses());
-                        statisticsDocument.setWinRate(stats.getWinRate());
-                        statisticsDocument.setUpdatedAt(stats.getUpdatedAt());
-
-                        document.setStatistics(statisticsDocument);
-                    }
-
-                    return document;
-
-                })
-                .toList();
+    public List<PlayerDocument> mapAll(MySqlSnapshot snapshot) {
+        var memberships = snapshot.tables().get("team_players");
+        var statistics = snapshot.tables().get("player_statistics");
+        return snapshot.tables().get("players").stream().map(row -> {
+            PlayerDocument player = new PlayerDocument();
+            player.setId(id(row, "id"));
+            player.setNickname(string(row, "nickname"));
+            player.setCreatedAt(time(row, "created_at"));
+            player.setTeamHistory(memberships.stream().filter(link -> id(link, "player_id").equals(player.getId()))
+                    .map(link -> new PlayerDocument.TeamMembership(id(link, "team_id"), time(link, "joined_at"), time(link, "left_at"))).toList());
+            statistics.stream().filter(stat -> id(stat, "player_id").equals(player.getId())).findFirst().ifPresent(stat -> {
+                PlayerDocument.PlayerStatistics value = new PlayerDocument.PlayerStatistics();
+                value.setGamesPlayed(integer(stat, "games_played"));
+                value.setWins(integer(stat, "wins"));
+                value.setLosses(integer(stat, "losses"));
+                value.setWinRate((BigDecimal) stat.get("win_rate"));
+                value.setUpdatedAt(time(stat, "updated_at"));
+                player.setStatistics(value);
+            });
+            return player;
+        }).toList();
     }
 }

@@ -333,7 +333,7 @@ MySQL must already be initialized and contain the data you want to migrate. On a
 
 ### 3. Run the migration
 
-Run the command for your operating system from the project directory. Do not start the normal application at the same time. The migration profile activates `MigrationService`, which runs when Spring Boot starts.
+Run the command for your operating system from the project directory. Do not start the normal application at the same time. The migration profile activates the shared `MigrationRunner`, which reads a consistent MySQL snapshot and then runs the selected migration. Use `-Dspring-boot.run.profiles=migrate-mongo,migrate-neo4j` to run both targets sequentially from the same snapshot.
 
 **Windows (PowerShell):**
 
@@ -347,7 +347,29 @@ Run the command for your operating system from the project directory. Do not sta
 ./mvnw spring-boot:run "-Dspring-boot.run.main-class=com.gamehub.GameHubApplication" "-Dspring-boot.run.profiles=migrate-mongo"
 ```
 
-Wait for the log message `Migration finished!`. If the process remains running, press `Ctrl+C` after the migration has finished. Then start the application normally using the command in [Local setup](#local-setup).
+Wait for the log message `Selected migrations completed`. The migrator logs row counts and the result for each target. If a MongoDB write fails, documents saved earlier may remain. The migration is not one MongoDB transaction. Run it again after fixing the error. A multi-document transaction requires a replica set or sharded cluster. Existing source records are overwritten on rerun, while records deleted from MySQL are not automatically removed from the target.
+
+### Reset the migration targets
+
+The scripts show the configured destination and affected data before prompting. Type `CLEAR` to proceed or press Enter to cancel.
+
+```bash
+./scripts/clear-mongo.sh
+./scripts/clear-neo4j.sh
+./scripts/clear-mongo-and-neo4j.sh
+```
+
+The MongoDB script deletes documents in every collection of the database configured by `MONGODB_URI`, preserving collections and indexes. The Neo4j script clears the listed GameHub labels and relationships. The combined script runs MongoDB first and Neo4j second. A failure can therefore leave only the first target cleared. MySQL is not cleared.
+
+### Test a partial MongoDB migration
+
+The integration test uses a separate temporary database on the MongoDB server specified by `MIGRATION_TEST_MONGODB_URI`. The account must be able to create and drop that test database. It injects a failure when saving teams after a player has been saved, checks the partial result, and retries with the same IDs. The temporary test database is dropped afterwards. The test is skipped unless the environment variable is set.
+
+```bash
+MIGRATION_TEST_MONGODB_URI='<your MongoDB connection URI>' ./mvnw -Dtest=MongoPartialMigrationIntegrationTests test
+```
+
+Look for `Expected failure observed`, `Retry completed` and `BUILD SUCCESS`. The expected exception is generated inside the test, and the saved documents are checked through MongoDB.
 
 ### 4. Verify the MongoDB data
 

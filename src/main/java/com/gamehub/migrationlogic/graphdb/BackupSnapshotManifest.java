@@ -1,5 +1,6 @@
 package com.gamehub.migrationlogic.graphdb;
 
+import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -44,6 +45,7 @@ public class BackupSnapshotManifest {
     private static String digest(Map<String, Object> row) throws NoSuchAlgorithmException {
         var encoded = new StringBuilder();
         new TreeMap<>(row).forEach((column, value) -> {
+            if (column.equals("password_hash")) return;
             appendField(encoded, column);
             appendField(encoded, value.toString());
         });

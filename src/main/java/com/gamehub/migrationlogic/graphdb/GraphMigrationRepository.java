@@ -46,6 +46,9 @@ public class GraphMigrationRepository {
                     MERGE (n:%s {%s})
                     ON CREATE SET n = row
                     """.formatted(node.label(), node.keyPattern());
+            if (node.table().equals("app_users")) {
+                query += " ON MATCH SET n.password_hash = row.password_hash";
+            }
             neo4j.query(query).bind(data.get(node.table())).to("rows").run();
         }
     }
