@@ -1,14 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="377" viewBox="0 0 700 377" role="img" aria-labelledby="title"><title id="title">Fra én SQL-række til én relation</title><rect width="100%" height="100%" fill="white"/><g font-family="Arial, sans-serif">
-<text x="24" y="39" font-size="25" font-weight="bold" fill="#162e43">Fra én SQL-række til én relation</text>
-<rect x="24" y="62" width="652" height="74" rx="8" fill="#edf5f6" stroke="#518286"/>
-<text x="43" y="91" font-size="20" font-weight="bold" fill="#123e47">MySQL · team_players</text>
-<text x="43" y="117" font-size="17" fill="#243744">player_id = 9, team_id = 3, joined_at = 2025-01-01, left_at = NULL</text>
-<path d="M350 136v17 m-5 -5 l5 5 5 -5" fill="none" stroke="#166a71" stroke-width="3"/>
-<rect x="24" y="163" width="652" height="74" rx="8" fill="#edf5f6" stroke="#518286"/>
-<text x="43" y="192" font-size="20" font-weight="bold" fill="#123e47">Mapping · GraphRelationshipMapping</text>
-<text x="43" y="218" font-size="17" fill="#243744">Find spilleren og holdet med de samme id’er. Bevar periodens start.</text>
-<path d="M350 237v17 m-5 -5 l5 5 5 -5" fill="none" stroke="#166a71" stroke-width="3"/>
-<rect x="24" y="264" width="652" height="74" rx="8" fill="#edf5f6" stroke="#518286"/>
-<text x="43" y="293" font-size="20" font-weight="bold" fill="#123e47">Neo4j · (Raven) → MEMBER_OF → (Berlin Bears)</text>
-<text x="43" y="319" font-size="17" fill="#243744">Relationen har en startdato. Slutdatoen er åben.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+<title id="title">From MySQL team membership to a Neo4j relationship</title>
+<desc id="desc">A MySQL team membership is prepared and mapped to two nodes and a relationship, then checked inside a Neo4j transaction.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#166a71"/></marker>
+</defs>
+<rect width="900" height="720" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#162e43">
+  <text x="36" y="45" font-size="25" font-weight="bold">From MySQL membership to a Neo4j relationship</text>
+  <rect x="36" y="64" width="828" height="76" rx="9" fill="#edf5f6" stroke="#518286"/>
+  <text x="56" y="93" font-size="19" font-weight="bold" fill="#123e47">MySQL snapshot · team_players</text>
+  <text x="56" y="120" font-size="16">player_id = 9   ·   team_id = 3   ·   joined_at = 2025-01-01   ·   left_at = NULL</text>
+  <path d="M450 140 V162" fill="none" stroke="#166a71" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="166" width="828" height="76" rx="9" fill="#edf5f6" stroke="#518286"/>
+  <text x="56" y="195" font-size="19" font-weight="bold" fill="#123e47">1. Prepare the values · GraphPropertyMapper</text>
+  <text x="56" y="221" font-size="16">Keep the source IDs and prepare the values for Neo4j.</text>
+  <path d="M450 242 V264" fill="none" stroke="#166a71" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="268" width="828" height="76" rx="9" fill="#edf5f6" stroke="#518286"/>
+  <text x="56" y="297" font-size="19" font-weight="bold" fill="#123e47">2. Create the nodes · GraphNodeMapping</text>
+  <text x="56" y="323" font-size="16">Create or find Player 9 (Raven) and Team 3 (Berlin Bears).</text>
+  <path d="M450 344 V366" fill="none" stroke="#166a71" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="370" width="828" height="90" rx="9" fill="#edf5f6" stroke="#518286"/>
+  <text x="56" y="399" font-size="19" font-weight="bold" fill="#123e47">3. Create the relationship · GraphRelationshipMapping</text>
+  <text x="56" y="426" font-size="17">(Raven)  ── MEMBER_OF ──▶  (Berlin Bears)</text>
+  <text x="56" y="448" font-size="15">joined_at identifies the membership period; no left_at means it is open.</text>
+  <path d="M450 460 V482" fill="none" stroke="#166a71" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="486" width="828" height="92" rx="9" fill="#edf5f6" stroke="#518286"/>
+  <text x="56" y="515" font-size="19" font-weight="bold" fill="#123e47">4. Verify and commit · GraphMigrationRepository</text>
+  <text x="56" y="541" font-size="16">Check node and relationship counts, properties and endpoints.</text>
+  <text x="56" y="564" font-size="16">Commit if checks pass; roll back data changes if a check fails.</text>
+  <text x="36" y="622" font-size="15" fill="#465d67">Example IDs and dates correspond to the report’s team membership example.</text>
+</g>
+</svg>
