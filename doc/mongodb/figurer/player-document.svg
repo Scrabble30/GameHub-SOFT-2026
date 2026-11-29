@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">From MySQL rows to a MongoDB player document</title>
+<desc id="desc">Player, membership and statistics rows are combined by PlayerDocumentMapper into one MongoDB player document with embedded team history and statistics.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16716b"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#18334a">
+ <text x="45" y="48" font-size="26" font-weight="bold">From MySQL rows to a MongoDB player document</text>
+ <text x="45" y="90" font-size="19" font-weight="bold" fill="#355b71">MySQL snapshot</text>
+ <text x="456" y="90" font-size="19" font-weight="bold" fill="#355b71">Transform</text>
+ <text x="750" y="90" font-size="19" font-weight="bold" fill="#355b71">MongoDB · players collection</text>
+ <rect x="45" y="113" width="310" height="105" rx="9" fill="#edf5f6" stroke="#518286"/>
+ <text x="65" y="144" font-size="20" font-weight="bold" fill="#123e47">players</text>
+ <text x="65" y="174" font-size="17">id = 1</text><text x="65" y="199" font-size="17">nickname = Frost</text>
+ <rect x="45" y="250" width="310" height="105" rx="9" fill="#edf5f6" stroke="#518286"/>
+ <text x="65" y="281" font-size="20" font-weight="bold" fill="#123e47">team_players</text>
+ <text x="65" y="311" font-size="17">player_id = 1</text><text x="65" y="336" font-size="17">team_id = 1</text>
+ <rect x="45" y="387" width="310" height="127" rx="9" fill="#edf5f6" stroke="#518286"/>
+ <text x="65" y="418" font-size="20" font-weight="bold" fill="#123e47">player_statistics</text>
+ <text x="65" y="448" font-size="17">player_id = 1</text><text x="65" y="473" font-size="17">games_played = 3</text><text x="65" y="498" font-size="17">win_rate = 66.67</text>
+ <path d="M355 166H399V296H424 M355 302H424 M355 450H399V308H424" fill="none" stroke="#16716b" stroke-width="2" marker-end="url(#arrow)"/>
+ <rect x="428" y="251" width="264" height="103" rx="9" fill="#f2f0fa" stroke="#8b75bd"/>
+ <text x="560" y="283" text-anchor="middle" font-size="18" font-weight="bold" fill="#493779">PlayerDocumentMapper</text>
+ <text x="560" y="311" text-anchor="middle" font-size="15">Combine rows by player ID</text>
+ <text x="560" y="333" text-anchor="middle" font-size="15">Embed related information</text>
+ <path d="M692 302H735" fill="none" stroke="#16716b" stroke-width="2" marker-end="url(#arrow)"/>
+ <rect x="740" y="113" width="415" height="401" rx="9" fill="#f3faf5" stroke="#69a481"/>
+ <g font-family="Menlo, Consolas, monospace" font-size="16" fill="#214536">
+  <text x="762" y="151">{</text>
+  <text x="782" y="177">_id: 1,</text>
+  <text x="782" y="203">nickname: "Frost",</text>
+  <text x="782" y="239">teamHistory: [</text>
+  <text x="802" y="265">{ teamId: 1, ... }</text>
+  <text x="782" y="291">],</text>
+  <text x="782" y="327">statistics: {</text>
+  <text x="802" y="353">gamesPlayed: 3,</text>
+  <text x="802" y="379">winRate: 66.67,</text>
+  <text x="802" y="405">...</text>
+  <text x="782" y="431">}</text>
+  <text x="762" y="457">}</text>
+ </g>
+ <text x="45" y="560" font-size="16" fill="#425c6b">The team ID remains a reference to a separate team document.</text>
+ <text x="45" y="586" font-size="15" fill="#647781">Simplified example: timestamps, additional fields and MongoDB types are omitted.</text>
+</g>
+</svg>
