@@ -228,6 +228,7 @@ The player API is available under `/api/players`:
 | --- | --- | --- |
 | `GET` | `/api/players` | Returns players with pagination, sorting and filtering support. |
 | `GET` | `/api/players/{id}` | Returns one player. |
+| `GET` | `/api/players/{id}/statistics` | Returns aggregated career statistics (games played, wins, losses, win rate). |
 | `POST` | `/api/players` | Creates a player. |
 | `PUT` | `/api/players/{id}` | Updates a player. |
 | `DELETE` | `/api/players/{id}` | Deletes a player. |
@@ -238,7 +239,7 @@ The team API is available under `/api/teams`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/teams` | Returns all teams. |
+| `GET` | `/api/teams` | Returns teams with pagination, sorting and filtering support. |
 | `GET` | `/api/teams/{id}` | Returns one team. |
 | `POST` | `/api/teams` | Creates a team. |
 | `PUT` | `/api/teams/{id}` | Updates a team. |
@@ -251,6 +252,8 @@ Tournament management is available under `/api/tournaments`:
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `POST` | `/api/tournaments` | Creates a tournament. |
+| `GET` | `/api/tournaments` | Returns tournaments with pagination, sorting and filtering support. |
+| `GET` | `/api/tournaments/{id}` | Returns one tournament. |
 | `POST` | `/api/tournaments/{id}/teams/{teamId}` | Registers an existing team in a tournament. |
 | `POST` | `/api/tournaments/{id}/matches` | Schedules a match between two teams registered in the tournament. |
 | `GET` | `/api/tournaments/{id}/standings` | Returns the current tournament standings. |

@@ -3,11 +3,14 @@ package com.gamehub.service;
 import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
+import com.gamehub.dto.PlayerStatisticsResponse;
 import com.gamehub.entity.jpa.Player;
+import com.gamehub.entity.jpa.PlayerStatistics;
 import com.gamehub.exception.ResourceConflictException;
 import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.mapper.PlayerMapper;
 import com.gamehub.repository.jpa.PlayerRepository;
+import com.gamehub.repository.jpa.PlayerStatisticsRepository;
 import com.gamehub.specification.PlayerSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -21,6 +24,7 @@ public class PlayerService {
 
     private final PlayerRepository playerRepository;
     private final PlayerMapper playerMapper;
+    private final PlayerStatisticsRepository playerStatisticsRepository;
 
     public PlayerResponse create(PlayerRequest request) {
         if (playerRepository.existsByNickname(request.nickname())) {
@@ -64,6 +68,24 @@ public class PlayerService {
 
     public void deleteById(Long id) {
         playerRepository.delete(findById(id));
+    }
+
+    public PlayerStatisticsResponse getStatistics(Long playerId) {
+        if (!playerRepository.existsById(playerId)) {
+            throw new ResourceNotFoundException("Player with id " + playerId + " not found.");
+        }
+
+        PlayerStatistics stats = playerStatisticsRepository.findById(playerId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No statistics available for player with id " + playerId + "."));
+
+        return new PlayerStatisticsResponse(
+                stats.getPlayerId(),
+                stats.getGamesPlayed(),
+                stats.getWins(),
+                stats.getLosses(),
+                stats.getWinRate()
+        );
     }
 
     private Player findById(Long id) {
