@@ -431,5 +431,7 @@ Both scripts should be run through Git Bash.
 
 For an existing MySQL database, run `data/database/init/07_player_ai_analysis.sql` once to create the table for saved answers. Docker runs initialization scripts automatically when creating a new MySQL volume.
 
+On a new database, `08_populate_player_ai_analysis.sql` adds an example saved AI analysis for Wolf (player 7) and London Lions (team 4). The example is based on the seeded test data and is not a live assessment. It is a saved question and response, not a full chat history. When AI is enabled, the saved analysis is available at `GET /ai/players/7/teams/4/analysis`. Rerunning this seed does not replace an existing analysis for the same player and team. Initialization scripts are not automatically rerun for an existing MySQL volume.
+
 See [AI integration files](src/main/java/com/gamehub/ai_integration/ai-integration.md) and the [AI diagrams](doc/diagrams%20-%20files/gamehub-ai-integration.drawio).
 

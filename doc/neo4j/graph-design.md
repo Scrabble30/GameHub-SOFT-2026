@@ -32,13 +32,15 @@ flowchart LR
   C -->|HAS_ROLE| R[ChampionRole]
   M -->|HAS_STATUS_CHANGE| H[MatchStatusChange]
   P -->|HAS_STATISTICS| PS[PlayerStatistics]
+  P -->|HAS_ANALYSIS| A[PlayerAnalysis]
+  A -->|FOR_TEAM| T
 ```
 
 *Figur 2. Kasserne viser nodetyper, og pilene viser relationernes retning. En kamp og et game får hver en vinderrelation, når MySQL indeholder et vinder-id. En login-konto står alene, fordi SQL-modellen ikke forbinder konti med spillere.*
 
 En statistiklinje for et game får sin egen node, `PlayerGameStats`. Den samler fire referencer: spiller, game, hold og champion. På den måde kan man stadig se, hvem spilleren repræsenterede i netop dette game, efter et senere holdskifte.
 
-## Opslag for alle 20 migrerede tabeller
+## Opslag for alle 21 migrerede tabeller
 
 Hver række i en kildetabel bliver til én af de viste noder eller relationer. Fremmednøgler gemmes også som egenskaber, så en række kan spores tilbage til MySQL.
 
@@ -64,8 +66,11 @@ Hver række i en kildetabel bliver til én af de viste noder eller relationer. F
 | `player_game_stats` | `PlayerGameStats`, nøgle `(game_id, player_id)` | `game_id`, `player_id`, `team_id`, `champion_id`, `kills`, `deaths`, `assists` |
 | `match_status_history` | `MatchStatusChange`, nøgle `id` | `id`, `match_id`, `old_status`, `new_status`, `changed_at` |
 | `player_statistics` | `PlayerStatistics`, nøgle `player_id` | `player_id`, `games_played`, `wins`, `losses`, `win_rate`, `updated_at` |
+| `player_ai_analysis` | `Player` → `HAS_ANALYSIS` → `PlayerAnalysis` → `FOR_TEAM` → `Team`, nøgle `(player_id, team_id)` | `player_id`, `team_id`, `question`, `analysis`, `generated_at` |
 
 Brugernes eksisterende password-hashes kopieres til `AppUser`-noder. GameHubs login bruger fortsat MySQL og skal tilpasses særskilt for at bruge Neo4j.
+
+Den senest gemte AI-analyse for en spiller og et hold migreres med sit spørgsmål, svar og tidspunkt. Migreringen overfører gemte analyser; generering af nye analyser via Neo4j er ikke implementeret her.
 
 `HELD_AT` og `PLAYED_ON` oprettes kun, når henholdsvis `venue_id` og `patch_id` findes. Trænerens medlemsperioder adskilles med `joined_at`. Items knyttes til spillerens statistik for et bestemt game, og `item_slot` adskiller flere slots, også hvis samme item bruges flere gange. MySQL-datasættet indeholder både Cito-data og syntetiske relationer og builds; grafen overtager disse værdier uden at tilføje kildeangivelse.
 
