@@ -8,6 +8,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+/**
+ * Coordinates the migration from the MySQL snapshot to Neo4j.
+ * Converts the data and asks the repository to create constraints.
+ * Then saves and verifies the nodes and relationships.
+ */
 @Component
 @Profile("migrate-neo4j")
 @RequiredArgsConstructor

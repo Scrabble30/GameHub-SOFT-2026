@@ -13,6 +13,11 @@ import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Writes the migrated data to Neo4j using Cypher queries.
+ * Creates constraints, nodes, and relationships from the mappings.
+ * Checks that the saved graph matches the source data.
+ */
 @Repository
 @Profile("migrate-neo4j")
 @RequiredArgsConstructor

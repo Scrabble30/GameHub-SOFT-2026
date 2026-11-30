@@ -7,6 +7,11 @@ import org.springframework.stereotype.Component;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.PlayerDocument;
 import java.math.BigDecimal;
+/**
+ * Reads player data from the MySQL snapshot.
+ * Builds PlayerDocument objects for the migration.
+ * The migration service passes the results to a MongoDB repository.
+ */
 @Component
 public class PlayerDocumentMapper {
     public List<PlayerDocument> mapAll(MySqlSnapshot snapshot) {

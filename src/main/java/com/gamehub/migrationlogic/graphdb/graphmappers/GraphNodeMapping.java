@@ -4,7 +4,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/** One SQL row becomes one node identified by the listed source keys. */
+/**
+ * Lists which MySQL tables become Neo4j nodes.
+ * Defines the node label and identifying keys for each table.
+ * The migration repository uses these mappings to create nodes.
+ */
 public record GraphNodeMapping(String table, String label, String keys) {
     public String keyPattern() {
         return Arrays.stream(keys.split(",")).map(key -> key + ": row." + key)
