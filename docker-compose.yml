@@ -25,6 +25,7 @@ services:
 
   neo4j:
     image: neo4j:2026.10.2
+    container_name: gamehub-neo4j
     ports:
       - "127.0.0.1:7474:7474"
       - "127.0.0.1:7687:7687"

@@ -31,6 +31,11 @@ public class PlayerController {
         return ResponseEntity.ok(playerService.getById(id));
     }
 
+    @GetMapping("/lookup")
+    public ResponseEntity<PlayerResponse> getByNickname(@RequestParam String nickname) {
+        return ResponseEntity.ok(playerService.getByNickname(nickname.trim()));
+    }
+
     @GetMapping
     public ResponseEntity<Page<PlayerResponse>> getAll(@ModelAttribute PlayerFilter filter, @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return ResponseEntity.ok(playerService.getAll(filter, pageable));

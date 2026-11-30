@@ -23,7 +23,7 @@ The API key must never be committed to GitHub or shared publicly.
 
 ## CitoAPI account
 
-To use the CitoAPI, each developer must create an account and obtain an API key:
+The player lookup on the website reads from MySQL and does not require CitoAPI. To use the optional CitoAPI endpoints, create an account and obtain an API key:
 
 https://citoapi.com/
 
@@ -42,7 +42,7 @@ The backend exposes a passthrough endpoint for this API:
 Open the `GameHub` directory as your editor workspace. It contains `pom.xml`.
 Install JDK 21 and use the included Maven wrapper; a separate Maven install is not required.
 
-Copy `.env.example` to `.env` in this directory and fill in your API keys and the three MySQL passwords. For the full Docker-based walkthrough, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
+Copy `.env.example` to `.env` in this directory and fill in the three MySQL passwords and any API keys you need. For the full Docker-based walkthrough, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
 
 ```sh
 cp .env.example .env
@@ -52,7 +52,7 @@ cp .env.example .env
 On Windows, use `mvnw.cmd` instead of `./mvnw`.
 Spring Boot loads the root `.env` as a properties file. Use plain `KEY=value` lines
 without quotes or `export`. Environment variables can also supply the keys.
-The current Cito endpoint requires `CITO_API_KEY`; the Riot key is for future integration.
+The optional Cito endpoints require `CITO_API_KEY`; the Riot key is for future integration. Player lookup uses MySQL and its statistics are refreshed daily by the database event.
 The backend connects as `MYSQL_APP_USERNAME` with `MYSQL_APP_PASSWORD`. The
 datasource points at `MYSQL_DATABASE` on `MYSQL_HOST:MYSQL_PORT`, which defaults to `gameHub`
 on `127.0.0.1:3307` with the supplied Compose setup. Hibernate validates the

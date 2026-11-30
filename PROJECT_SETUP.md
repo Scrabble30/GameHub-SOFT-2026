@@ -65,7 +65,7 @@ docker compose up -d
 docker compose ps
 ```
 
-On a fresh MySQL volume, Docker runs the scripts in [data/database/init](data/database/init) to create the schema, load sample data and create the MySQL accounts. Give it time to finish before starting the backend. If startup fails, check `docker compose logs --tail=50 gamehub_db`. An existing volume keeps its original data and credentials, including the passwords from the first run.
+On a fresh MySQL volume, Docker runs the scripts in [data/database/init](data/database/init) to create the schema, load the shared GameHub dataset and create the MySQL accounts. See the [database data guide](data/database/README.md) for what is included and how to handle an existing database. Give it time to finish before starting the backend. If startup fails, check `docker compose logs --tail=50 gamehub_db`. An existing volume keeps its original data and credentials, including the passwords from the first run.
 
 ## 5. Run the backend
 
