@@ -1,5 +1,7 @@
 package com.gamehub.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,6 +14,7 @@ import com.gamehub.service.MatchService;
 
 @RestController
 @RequestMapping("/api/matches")
+@Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class MatchController {
 
     private final MatchService matchService;
@@ -20,6 +23,7 @@ public class MatchController {
         this.matchService = matchService;
     }
 
+    @Operation(summary = "Record a game result")
     @PostMapping("/{id}/games/results")
     public ResponseEntity<Void> recordGameResult(
             @PathVariable Long id,
