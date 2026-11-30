@@ -41,6 +41,11 @@ public class PlayerService {
         return playerMapper.toResponse(findById(id));
     }
 
+    public PlayerResponse getByNickname(String nickname) {
+        return playerMapper.toResponse(playerRepository.findByNicknameIgnoreCase(nickname)
+                .orElseThrow(() -> new ResourceNotFoundException("Player not found: " + nickname)));
+    }
+
     public Page<PlayerResponse> getAll(PlayerFilter filter, Pageable pageable
     ) {
         Specification<Player> spec = Specification.unrestricted();

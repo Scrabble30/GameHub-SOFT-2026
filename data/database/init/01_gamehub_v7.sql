@@ -68,6 +68,27 @@ CREATE TABLE teams (
 ) ENGINE = InnoDB;
 
 
+-- Coaches can have multiple separate membership periods with a team.
+CREATE TABLE coaches (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    nickname VARCHAR(100) NULL,
+    nationality VARCHAR(100) NULL,
+    PRIMARY KEY (id)
+) ENGINE = InnoDB;
+
+CREATE TABLE team_coaches (
+    team_id BIGINT UNSIGNED NOT NULL,
+    coach_id BIGINT UNSIGNED NOT NULL,
+    joined_at DATETIME NOT NULL,
+    left_at DATETIME NULL,
+    PRIMARY KEY (team_id, coach_id, joined_at),
+    INDEX idx_team_coaches_coach_joined (coach_id, joined_at),
+    CONSTRAINT fk_team_coaches_team FOREIGN KEY (team_id) REFERENCES teams (id),
+    CONSTRAINT fk_team_coaches_coach FOREIGN KEY (coach_id) REFERENCES coaches (id),
+    CONSTRAINT chk_coach_membership_dates CHECK (left_at IS NULL OR left_at > joined_at)
+) ENGINE = InnoDB;
+
 CREATE TABLE team_players (
     team_id BIGINT UNSIGNED NOT NULL,
     player_id BIGINT UNSIGNED NOT NULL,
@@ -127,14 +148,47 @@ CREATE TABLE champions_has_champion_roles (
 ) ENGINE = InnoDB;
 
 
+CREATE TABLE venues (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    capacity INT UNSIGNED NULL,
+    PRIMARY KEY (id)
+) ENGINE = InnoDB;
+
+CREATE TABLE patches (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    version VARCHAR(32) NOT NULL,
+    release_date DATE NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_patches_version (version)
+) ENGINE = InnoDB;
+
+-- Item attributes describe one chosen dataset version, not patch history.
+CREATE TABLE items (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    -- ID assigned by the external item data source (for example, Riot).
+    external_item_id INT UNSIGNED NULL,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NULL,
+    gold_cost INT UNSIGNED NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_items_external_item_id (external_item_id)
+) ENGINE = InnoDB;
+
 CREATE TABLE tournaments (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    venue_id BIGINT UNSIGNED NULL,
     name VARCHAR(200) NOT NULL,
     start_date DATETIME NULL,
     end_date DATETIME NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
+
+    CONSTRAINT fk_tournaments_venue
+        FOREIGN KEY (venue_id) REFERENCES venues (id),
 
     CONSTRAINT chk_tournament_dates
         CHECK (
@@ -230,6 +284,7 @@ CREATE TABLE matches (
 
 CREATE TABLE games (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    patch_id BIGINT UNSIGNED NULL,
     match_id BIGINT UNSIGNED NOT NULL,
     game_number INT UNSIGNED NOT NULL,
     winner_team_id BIGINT UNSIGNED NULL,
@@ -240,6 +295,9 @@ CREATE TABLE games (
     PRIMARY KEY (id),
 
     UNIQUE KEY uq_game_number_per_match (match_id, game_number),
+
+    CONSTRAINT fk_games_patch
+        FOREIGN KEY (patch_id) REFERENCES patches (id),
 
     CONSTRAINT fk_games_match
         FOREIGN KEY (match_id) REFERENCES matches (id),
@@ -307,6 +365,20 @@ CREATE TABLE player_game_stats (
         FOREIGN KEY (champion_id) REFERENCES champions (id)
 ) ENGINE = InnoDB;
 
+
+-- End-of-game build; up to six item slots per player and game.
+CREATE TABLE player_game_items (
+    game_id BIGINT UNSIGNED NOT NULL,
+    player_id BIGINT UNSIGNED NOT NULL,
+    item_slot TINYINT UNSIGNED NOT NULL,
+    item_id BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (game_id, player_id, item_slot),
+    INDEX idx_player_game_items_item (item_id),
+    CONSTRAINT fk_player_game_items_stats
+        FOREIGN KEY (game_id, player_id) REFERENCES player_game_stats (game_id, player_id),
+    CONSTRAINT fk_player_game_items_item FOREIGN KEY (item_id) REFERENCES items (id),
+    CONSTRAINT chk_player_game_item_slot CHECK (item_slot BETWEEN 1 AND 6)
+) ENGINE = InnoDB;
 
 -- ============================================================
 -- 2. STORED FUNCTIONS
@@ -469,6 +541,84 @@ BEGIN
     COMMIT;
 END$$
 
+
+-- ============================================================
+-- COACH MEMBERSHIP PROCEDURE
+-- ============================================================
+
+-- Inserts a membership period or updates its end date.
+-- Use the same team, coach and joined_at to update a period.
+--
+-- Periods for the SAME team/coach pair cannot overlap.
+-- left_at is an exclusive endpoint:
+-- a new period may begin exactly when the previous one ends.
+--
+-- Membership of different teams at the same time is not
+-- prohibited by this model.
+CREATE PROCEDURE sp_save_coach_membership (
+    IN p_team_id BIGINT UNSIGNED,
+    IN p_coach_id BIGINT UNSIGNED,
+    IN p_joined_at DATETIME,
+    IN p_left_at DATETIME
+)
+MODIFIES SQL DATA
+SQL SECURITY INVOKER
+BEGIN
+    DECLARE v_coach_id BIGINT UNSIGNED DEFAULT NULL;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    -- Serializes membership changes for this coach.
+    SELECT id INTO v_coach_id
+    FROM coaches
+    WHERE id = p_coach_id
+    FOR UPDATE;
+
+    IF v_coach_id IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Coach does not exist.';
+    END IF;
+
+    IF p_joined_at IS NULL
+       OR (
+           p_left_at IS NOT NULL
+           AND p_left_at <= p_joined_at
+       )
+    THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Invalid membership dates.';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM team_coaches
+        WHERE team_id = p_team_id
+          AND coach_id = p_coach_id
+          AND joined_at <> p_joined_at
+          AND (p_left_at IS NULL OR joined_at < p_left_at)
+          AND (left_at IS NULL OR left_at > p_joined_at)
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Membership periods overlap.';
+    END IF;
+
+    INSERT INTO team_coaches (
+        team_id, coach_id, joined_at, left_at
+    )
+    VALUES (
+        p_team_id, p_coach_id, p_joined_at, p_left_at
+    )
+    ON DUPLICATE KEY UPDATE
+        left_at = p_left_at;
+
+    COMMIT;
+END$$
 
 -- ============================================================
 -- 4. GAME RESULT PROCEDURE
