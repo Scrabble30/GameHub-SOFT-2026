@@ -27,7 +27,7 @@ Kør fra GameHub-projektets rod.
 
 ### 1. Læs spiller, hold og medlemskaber
 
-Spring Boot starter [MigrationRunner](../../src/main/java/com/gamehub/migrationlogic/MigrationRunner.java), som henter en forbindelse fra GameHubs `DataSource` og kalder [MySqlSnapshot.read](../../src/main/java/com/gamehub/migrationlogic/MySqlSnapshot.java). Runneren sender det samme snapshot til de valgte migreringer. Den læser alle 14 tabeller, som de så ud på samme tidspunkt, og holder rækkerne i hukommelsen under importen. Det er dét, vi kalder et *øjebliksbillede*.
+Spring Boot starter [MigrationRunner](../../src/main/java/com/gamehub/migrationlogic/MigrationRunner.java), som henter en forbindelse fra GameHubs `DataSource` og kalder [MySqlSnapshot.read](../../src/main/java/com/gamehub/migrationlogic/MySqlSnapshot.java). Runneren sender det samme snapshot til de valgte migreringer. Den læser de 20 tabeller, som de så ud på samme tidspunkt, og holder rækkerne i hukommelsen under importen. Det er dét, vi kalder et *øjebliksbillede*. Tabellen `player_ai_analysis` indgår ikke i migreringen.
 
 I Ravens eksempel står der, at spiller 9 hedder Raven, at hold 3 hedder Berlin Bears, og at spiller 9 kom på hold 3 den 1. januar 2025.
 
