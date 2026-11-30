@@ -3,14 +3,17 @@ package com.gamehub.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.gamehub.dto.MatchRequest;
 import com.gamehub.dto.MatchResponse;
+import com.gamehub.dto.TournamentFilter;
 import com.gamehub.dto.TournamentRequest;
+import com.gamehub.dto.TournamentResponse;
 import com.gamehub.dto.TournamentStandingResponse;
 import com.gamehub.dto.TournamentTeamResponse;
 import com.gamehub.entity.jpa.Match;
@@ -18,12 +21,20 @@ import com.gamehub.entity.jpa.Team;
 import com.gamehub.entity.jpa.Tournament;
 import com.gamehub.entity.jpa.TournamentTeam;
 import com.gamehub.enums.MatchStatus;
+import com.gamehub.exception.BusinessValidationException;
+import com.gamehub.exception.ResourceConflictException;
+import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.mapper.TournamentMapper;
 import com.gamehub.repository.jpa.MatchRepository;
 import com.gamehub.repository.jpa.TeamRepository;
 import com.gamehub.repository.jpa.TournamentRepository;
 import com.gamehub.repository.jpa.TournamentTeamRepository;
+import com.gamehub.specification.TournamentSpecification;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class TournamentService {
 
     private final TournamentRepository tournamentRepository;
@@ -31,54 +42,68 @@ public class TournamentService {
     private final TeamRepository teamRepository;
     private final MatchRepository matchRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final TournamentMapper tournamentMapper;
 
-    public TournamentService(
-            TournamentRepository tournamentRepository,
-            TournamentTeamRepository tournamentTeamRepository,
-            TeamRepository teamRepository,
-            MatchRepository matchRepository,
-            JdbcTemplate jdbcTemplate) {
-
-        this.tournamentRepository = tournamentRepository;
-        this.tournamentTeamRepository = tournamentTeamRepository;
-        this.teamRepository = teamRepository;
-        this.matchRepository = matchRepository;
-        this.jdbcTemplate = jdbcTemplate;
-    }
-
-    public Tournament createTournament(TournamentRequest request) {
-
-        if (request.name() == null || request.name().isBlank()) {
-            throw new IllegalArgumentException("Tournament name cannot be empty");
-        }
+    public TournamentResponse createTournament(TournamentRequest request) {
 
         if (request.startDate() != null && request.endDate() != null
                 && request.endDate().isBefore(request.startDate())) {
-            throw new IllegalArgumentException("End date cannot be before start date");
+            throw new BusinessValidationException("End date cannot be before start date");
         }
 
-        Tournament tournament = new Tournament(
-                request.name(),
-                request.startDate(),
-                request.endDate());
+        Tournament tournament = tournamentMapper.toEntity(request);
+        Tournament savedTournament = tournamentRepository.save(tournament);
 
-        return tournamentRepository.save(tournament);
+        return tournamentMapper.toResponse(savedTournament);
+    }
+
+    public TournamentResponse getTournamentById(Long id) {
+
+        return tournamentMapper.toResponse(getTournamentOrThrow(id));
+    }
+
+    public Page<TournamentResponse> getAllTournaments(TournamentFilter filter, Pageable pageable) {
+
+        Specification<Tournament> spec = Specification.unrestricted();
+
+        if (filter.name() != null && !filter.name().isBlank()) {
+            spec = spec.and(TournamentSpecification.nameContains(filter.name()));
+        }
+
+        if (filter.startDateGte() != null) {
+            spec = spec.and(TournamentSpecification.startDateGte(filter.startDateGte()));
+        }
+
+        if (filter.startDateLte() != null) {
+            spec = spec.and(TournamentSpecification.startDateLte(filter.startDateLte()));
+        }
+
+        if (filter.endDateGte() != null) {
+            spec = spec.and(TournamentSpecification.endDateGte(filter.endDateGte()));
+        }
+
+        if (filter.endDateLte() != null) {
+            spec = spec.and(TournamentSpecification.endDateLte(filter.endDateLte()));
+        }
+
+        return tournamentRepository.findAll(spec, pageable)
+                .map(tournamentMapper::toResponse);
     }
 
     public TournamentTeamResponse registerTeam(Long tournamentId, Long teamId) {
 
         var tournament = tournamentRepository.findById(tournamentId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Tournament not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Tournament with id " + tournamentId + " not found."));
 
         Team team = teamRepository.findById(teamId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Team not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Team with id " + teamId + " not found."));
 
         if (tournamentTeamRepository
                 .existsByTournament_IdAndTeam_Id(tournamentId, teamId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Team is already registered");
+            throw new ResourceConflictException(
+                    "Team is already registered");
         }
 
         TournamentTeam registration = new TournamentTeam(
@@ -100,35 +125,35 @@ public class TournamentService {
 
         // Find tournament
         Tournament tournament = tournamentRepository.findById(tournamentId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Tournament not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Tournament with id " + tournamentId + " not found."));
 
         // Prevent a team from playing against itself
         if (request.teamAId().equals(request.teamBId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "A team cannot play against itself");
+            throw new BusinessValidationException(
+                    "A team cannot play against itself");
         }
 
         // Find both teams
         Team teamA = teamRepository.findById(request.teamAId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Team A not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Team A with id " + request.teamAId() + " not found."));
 
         Team teamB = teamRepository.findById(request.teamBId())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Team B not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Team B with id " + request.teamBId() + " not found."));
 
         // Check that both teams are registered in the tournament
         if (!tournamentTeamRepository.existsByTournament_IdAndTeam_Id(
                 tournamentId, teamA.getId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "Team A is not registered in this tournament");
+            throw new BusinessValidationException(
+                    "Team A is not registered in this tournament");
         }
 
         if (!tournamentTeamRepository.existsByTournament_IdAndTeam_Id(
                 tournamentId, teamB.getId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "Team B is not registered in this tournament");
+            throw new BusinessValidationException(
+                    "Team B is not registered in this tournament");
         }
 
         // Create match
@@ -168,4 +193,9 @@ public class TournamentService {
                 tournamentId);
     }
 
+    private Tournament getTournamentOrThrow(Long id) {
+
+        return tournamentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Tournament with id " + id + " not found."));
+    }
 }

@@ -23,7 +23,7 @@ The API key must never be committed to GitHub or shared publicly.
 
 ## CitoAPI account
 
-To use the CitoAPI, each developer must create an account and obtain an API key:
+The player lookup on the website reads from MySQL and does not require CitoAPI. To use the optional CitoAPI endpoints, create an account and obtain an API key:
 
 https://citoapi.com/
 
@@ -42,7 +42,7 @@ The backend exposes a passthrough endpoint for this API:
 Open the `GameHub` directory as your editor workspace. It contains `pom.xml`.
 Install JDK 21 and use the included Maven wrapper; a separate Maven install is not required.
 
-Copy `.env.example` to `.env` in this directory and fill in your API keys and the three MySQL passwords. For the full Docker-based walkthrough, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
+Copy `.env.example` to `.env` in this directory and fill in the three MySQL passwords and any API keys you need. For the full Docker-based walkthrough, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
 
 ```sh
 cp .env.example .env
@@ -52,7 +52,7 @@ cp .env.example .env
 On Windows, use `mvnw.cmd` instead of `./mvnw`.
 Spring Boot loads the root `.env` as a properties file. Use plain `KEY=value` lines
 without quotes or `export`. Environment variables can also supply the keys.
-The current Cito endpoint requires `CITO_API_KEY`; the Riot key is for future integration.
+The optional Cito endpoints require `CITO_API_KEY`; the Riot key is for future integration. Player lookup uses MySQL and its statistics are refreshed daily by the database event.
 The backend connects as `MYSQL_APP_USERNAME` with `MYSQL_APP_PASSWORD`. The
 datasource points at `MYSQL_DATABASE` on `MYSQL_HOST:MYSQL_PORT`, which defaults to `gameHub`
 on `127.0.0.1:3307` with the supplied Compose setup. Hibernate validates the
@@ -228,6 +228,7 @@ The player API is available under `/api/players`:
 | --- | --- | --- |
 | `GET` | `/api/players` | Returns players with pagination, sorting and filtering support. |
 | `GET` | `/api/players/{id}` | Returns one player. |
+| `GET` | `/api/players/{id}/statistics` | Returns aggregated career statistics (games played, wins, losses, win rate). |
 | `POST` | `/api/players` | Creates a player. |
 | `PUT` | `/api/players/{id}` | Updates a player. |
 | `DELETE` | `/api/players/{id}` | Deletes a player. |
@@ -238,7 +239,7 @@ The team API is available under `/api/teams`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/teams` | Returns all teams. |
+| `GET` | `/api/teams` | Returns teams with pagination, sorting and filtering support. |
 | `GET` | `/api/teams/{id}` | Returns one team. |
 | `POST` | `/api/teams` | Creates a team. |
 | `PUT` | `/api/teams/{id}` | Updates a team. |
@@ -251,6 +252,8 @@ Tournament management is available under `/api/tournaments`:
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `POST` | `/api/tournaments` | Creates a tournament. |
+| `GET` | `/api/tournaments` | Returns tournaments with pagination, sorting and filtering support. |
+| `GET` | `/api/tournaments/{id}` | Returns one tournament. |
 | `POST` | `/api/tournaments/{id}/teams/{teamId}` | Registers an existing team in a tournament. |
 | `POST` | `/api/tournaments/{id}/matches` | Schedules a match between two teams registered in the tournament. |
 | `GET` | `/api/tournaments/{id}/standings` | Returns the current tournament standings. |
@@ -419,7 +422,10 @@ Both scripts should be run through Git Bash.
    AI_ENABLED=true
    OLLAMA_BASE_URL=http://localhost:11434
    OLLAMA_MODEL=qwen3:8b
+   OLLAMA_THINK=true
    ```
+
+**Note:** If the model returns empty responses, try setting OLLAMA_THINK=false. Some models may use most or all of their token budget on thinking, leaving none left for the actual answer.
 
 3. Start the databases with `docker compose up -d` and start GameHub with `./mvnw spring-boot:run`. Open the website and ask about a player stored in MySQL.
 

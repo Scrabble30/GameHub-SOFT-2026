@@ -26,4 +26,4 @@ The following files are in `src/main/java/com/gamehub/ai_integration`:
 - `data/database/init/07_player_ai_analysis.sql` creates the table for saved analyses.
 - `pom.xml` includes Spring AI's Ollama dependency.
 
-The player lookup at the top of the website uses CitoAPI. The AI coach uses players and team statistics from MySQL.
+The player lookup and AI coach use players and statistics from MySQL.
