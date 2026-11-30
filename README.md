@@ -400,7 +400,10 @@ Both scripts should be run through Git Bash.
    AI_ENABLED=true
    OLLAMA_BASE_URL=http://localhost:11434
    OLLAMA_MODEL=qwen3:8b
+   OLLAMA_THINK=true
    ```
+
+**Note:** If the model returns empty responses, try setting OLLAMA_THINK=false. Some models may use most or all of their token budget on thinking, leaving none left for the actual answer.
 
 3. Start the databases with `docker compose up -d` and start GameHub with `./mvnw spring-boot:run`. Open the website and ask about a player stored in MySQL.
 
