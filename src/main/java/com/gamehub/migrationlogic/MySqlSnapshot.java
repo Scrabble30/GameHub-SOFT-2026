@@ -38,6 +38,7 @@ public record MySqlSnapshot(Map<String, List<Map<String, Object>>> tables) {
         new Source("player_game_items", "game_id,player_id,item_slot,item_id"),
         new Source("match_status_history", "id,match_id,old_status,new_status,changed_at"),
         new Source("player_statistics", "player_id,games_played,wins,losses,win_rate,updated_at"),
+        new Source("player_ai_analysis", "player_id,team_id,question,analysis,generated_at"),
         new Source("team_players", "team_id,player_id,joined_at,left_at"),
         new Source("team_coaches", "team_id,coach_id,joined_at,left_at"),
         new Source("champions_has_champion_roles", "champions_id,champion_roles_id"),

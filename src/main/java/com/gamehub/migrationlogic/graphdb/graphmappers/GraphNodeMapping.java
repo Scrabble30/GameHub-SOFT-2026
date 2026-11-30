@@ -30,6 +30,7 @@ public record GraphNodeMapping(String table, String label, String keys) {
         new GraphNodeMapping("games", "Game", "id"),
         new GraphNodeMapping("player_game_stats", "PlayerGameStats", "game_id,player_id"),
         new GraphNodeMapping("match_status_history", "MatchStatusChange", "id"),
-        new GraphNodeMapping("player_statistics", "PlayerStatistics", "player_id")
+        new GraphNodeMapping("player_statistics", "PlayerStatistics", "player_id"),
+        new GraphNodeMapping("player_ai_analysis", "PlayerAnalysis", "player_id,team_id")
     );
 }

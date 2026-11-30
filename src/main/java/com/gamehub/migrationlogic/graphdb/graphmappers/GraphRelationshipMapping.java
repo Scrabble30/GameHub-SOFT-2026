@@ -11,12 +11,15 @@ import java.util.Map;
 public record GraphRelationshipMapping(String table, String from, String type, String to, boolean storesRow) {
 
     private static final String STATS = "PlayerGameStats {game_id: row.game_id, player_id: row.player_id}";
+    private static final String ANALYSIS = "PlayerAnalysis {player_id: row.player_id, team_id: row.team_id}";
     public static final List<GraphRelationshipMapping> ALL = List.of(
         new GraphRelationshipMapping("team_players", "Player {id: row.player_id}", "MEMBER_OF", "Team {id: row.team_id}", true),
         new GraphRelationshipMapping("team_coaches", "Coach {id: row.coach_id}", "COACHED", "Team {id: row.team_id}", true),
         new GraphRelationshipMapping("tournaments", "Tournament {id: row.id}", "HELD_AT", "Venue {id: row.venue_id}", false),
         new GraphRelationshipMapping("games", "Game {id: row.id}", "PLAYED_ON", "Patch {id: row.patch_id}", false),
         new GraphRelationshipMapping("player_game_items", STATS, "USED_ITEM", "Item {id: row.item_id}", true),
+        new GraphRelationshipMapping("player_ai_analysis", "Player {id: row.player_id}", "HAS_ANALYSIS", ANALYSIS, false),
+        new GraphRelationshipMapping("player_ai_analysis", ANALYSIS, "FOR_TEAM", "Team {id: row.team_id}", false),
         new GraphRelationshipMapping("tournament_teams", "Team {id: row.team_id}", "REGISTERED_FOR", "Tournament {id: row.tournament_id}", true),
         new GraphRelationshipMapping("champions_has_champion_roles", "Champion {id: row.champions_id}", "HAS_ROLE", "ChampionRole {id: row.champion_roles_id}", true),
         new GraphRelationshipMapping("matches", "Tournament {id: row.tournament_id}", "HAS_MATCH", "Match {id: row.id}", false),
