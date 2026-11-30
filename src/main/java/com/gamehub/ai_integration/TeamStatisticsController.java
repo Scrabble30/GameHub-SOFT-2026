@@ -1,5 +1,6 @@
 package com.gamehub.ai_integration;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/players/{playerId}/teams/{teamId}")
+@Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamStatisticsController {
 
     private final TeamStatisticsService statisticsService;

@@ -1,5 +1,7 @@
 package com.gamehub.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 
 import org.springframework.data.domain.Page;
@@ -29,6 +31,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/teams")
+@Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamController {
     private final TeamService teamService;
 
@@ -37,6 +40,7 @@ public class TeamController {
     }
 
     // Return a filtered, sorted page of teams.
+    @Operation(summary = "List teams")
     @GetMapping
     public Page<TeamDto> getAllTeams(
             @ModelAttribute TeamFilter filter,
@@ -45,12 +49,14 @@ public class TeamController {
     }
 
     // Return a single team by its ID.
+    @Operation(summary = "Get a team by ID")
     @GetMapping("/{id}")
     public TeamDto getTeamById(@PathVariable Long id) {
         return teamService.getById(id);
     }
 
     // Create a team and return its new URL.
+    @Operation(summary = "Create a team")
     @PostMapping
     public ResponseEntity<TeamDto> createTeam(@Valid @RequestBody TeamRequestDto dto) {
         TeamDto team = teamService.create(dto);
@@ -58,12 +64,14 @@ public class TeamController {
     }
 
     // Replace the team's editable fields.
+    @Operation(summary = "Update a team")
     @PutMapping("/{id}")
     public TeamDto updateTeam(@PathVariable Long id, @Valid @RequestBody TeamRequestDto dto) {
         return teamService.update(id, dto);
     }
 
     // Delete a team and return an empty response.
+    @Operation(summary = "Delete a team")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTeam(@PathVariable Long id) {
         teamService.deleteById(id);
