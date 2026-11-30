@@ -3,7 +3,11 @@ package com.gamehub.migrationlogic.graphdb.graphmappers;
 import java.util.List;
 import java.util.Map;
 
-/** Each endpoint uses fields from the same SQL row to identify its node. */
+/**
+ * Lists the relationships to create between Neo4j nodes.
+ * Defines their source rows, endpoints, and relationship types.
+ * Also handles relationship properties and membership identity.
+ */
 public record GraphRelationshipMapping(String table, String from, String type, String to, boolean storesRow) {
 
     private static final String STATS = "PlayerGameStats {game_id: row.game_id, player_id: row.player_id}";

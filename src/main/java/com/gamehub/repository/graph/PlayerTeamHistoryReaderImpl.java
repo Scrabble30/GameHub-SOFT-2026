@@ -3,10 +3,12 @@ package com.gamehub.repository.graph;
 import com.gamehub.dto.PlayerTeamHistory;
 import org.neo4j.driver.Driver;
 import org.neo4j.driver.Value;
+import org.springframework.stereotype.Repository;
 
 import java.util.Map;
 import java.util.Optional;
 
+@Repository
 public class PlayerTeamHistoryReaderImpl implements PlayerTeamHistoryReader {
     private final Driver driver;
 

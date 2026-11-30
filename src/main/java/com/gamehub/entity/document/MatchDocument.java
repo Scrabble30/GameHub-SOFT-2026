@@ -7,6 +7,11 @@ import java.util.List;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+/**
+ * Describes the fields of a match document in MongoDB.
+ * Maps this Java class to its MongoDB collection.
+ * The document mapper fills it with data from the snapshot.
+ */
 @Document(collection = "matches")
 public class MatchDocument {
 

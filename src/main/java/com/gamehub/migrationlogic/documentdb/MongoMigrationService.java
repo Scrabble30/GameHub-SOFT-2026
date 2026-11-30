@@ -9,6 +9,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
+/**
+ * Coordinates the migration of the MySQL snapshot to MongoDB.
+ * Uses document mappers to prepare each type of document.
+ * Saves the documents through their MongoDB repositories.
+ */
 @Service
 @Profile("migrate-mongo")
 @RequiredArgsConstructor

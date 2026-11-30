@@ -14,6 +14,11 @@ import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Shows or deletes the GameHub nodes and relationships in Neo4j.
+ * The clear script starts this class with the clear-neo4j profile.
+ * Data is deleted only when the confirmation argument is supplied.
+ */
 @Component
 @Profile("clear-neo4j & !migrate-neo4j")
 @RequiredArgsConstructor

@@ -11,6 +11,11 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
+/**
+ * Shows or deletes documents in the configured MongoDB database.
+ * The clear script starts this class with the clear-mongo profile.
+ * Documents are deleted only when the confirmation argument is supplied.
+ */
 @Component
 @Profile("clear-mongo & !migrate-mongo & !migrate-neo4j")
 public class ClearMongoDatabase implements CommandLineRunner {

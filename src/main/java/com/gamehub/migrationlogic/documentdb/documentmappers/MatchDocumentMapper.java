@@ -6,6 +6,11 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.MatchDocument;
+/**
+ * Reads match data from the MySQL snapshot.
+ * Builds MatchDocument objects for the migration.
+ * The migration service passes the results to a MongoDB repository.
+ */
 @Component
 public class MatchDocumentMapper {
     public List<MatchDocument> mapAll(MySqlSnapshot snapshot) {

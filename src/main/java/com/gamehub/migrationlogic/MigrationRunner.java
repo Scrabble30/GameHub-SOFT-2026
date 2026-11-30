@@ -13,6 +13,11 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
+/**
+ * Starts the selected database migrations when the application starts.
+ * Reads one MySQL snapshot and passes it to each selected migration.
+ * MongoDB runs before Neo4j when both profiles are enabled.
+ */
 @Component
 @Profile("migrate-mongo | migrate-neo4j")
 @RequiredArgsConstructor

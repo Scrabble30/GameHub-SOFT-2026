@@ -9,7 +9,11 @@ import org.springframework.stereotype.Component;
 
 import com.gamehub.migrationlogic.MySqlSnapshot;
 
-/** Converts snapshot values to the property types stored in Neo4j. */
+/**
+ * Prepares the MySQL snapshot values for storage in Neo4j.
+ * Converts values that need a different type or representation.
+ * Returns the prepared rows for the graph migration.
+ */
 @Component
 public class GraphPropertyMapper {
 

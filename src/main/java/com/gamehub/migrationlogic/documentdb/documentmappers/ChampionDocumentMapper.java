@@ -7,6 +7,11 @@ import org.springframework.stereotype.Component;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.ChampionDocument;
 import java.time.LocalDate;
+/**
+ * Reads champion data from the MySQL snapshot.
+ * Builds ChampionDocument objects for the migration.
+ * The migration service passes the results to a MongoDB repository.
+ */
 @Component
 public class ChampionDocumentMapper {
     public List<ChampionDocument> mapAll(MySqlSnapshot snapshot) {

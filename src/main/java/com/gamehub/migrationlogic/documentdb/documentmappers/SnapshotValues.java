@@ -5,6 +5,11 @@ import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.Map;
 
+/**
+ * Provides helpers for reading values from MySQL snapshot rows.
+ * Converts fields such as IDs, dates, numbers, and text.
+ * The MongoDB document mappers use these helpers.
+ */
 final class SnapshotValues {
     private SnapshotValues() { }
     static Long id(Map<String, Object> row, String key) {

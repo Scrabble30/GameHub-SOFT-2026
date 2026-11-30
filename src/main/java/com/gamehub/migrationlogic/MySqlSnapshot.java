@@ -12,7 +12,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Rows for both target mappers. Column names and decimal values belong to the SQL source. */
+/**
+ * Reads the selected MySQL tables as a consistent snapshot.
+ * Keeps the rows and column names in memory for the migrations.
+ * The same snapshot can be used for both MongoDB and Neo4j.
+ */
 public record MySqlSnapshot(Map<String, List<Map<String, Object>>> tables) {
     private record Source(String table, String columns) {}
 

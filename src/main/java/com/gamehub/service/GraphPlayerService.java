@@ -2,15 +2,15 @@ package com.gamehub.service;
 
 import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.exception.ResourceNotFoundException;
-import com.gamehub.repository.graph.PlayerGraphRepository;
+import com.gamehub.repository.graph.PlayerTeamHistoryReader;
 
 import org.springframework.stereotype.Service;
 
 @Service
 public class GraphPlayerService {
-    private final PlayerGraphRepository players;
+    private final PlayerTeamHistoryReader players;
 
-    public GraphPlayerService(PlayerGraphRepository players) {
+    public GraphPlayerService(PlayerTeamHistoryReader players) {
         this.players = players;
     }
 

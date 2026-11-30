@@ -7,6 +7,11 @@ import org.springframework.stereotype.Component;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.UserDocument;
 import com.gamehub.enums.UserRole;
+/**
+ * Reads user data from the MySQL snapshot.
+ * Builds UserDocument objects for the migration.
+ * The migration service passes the results to a MongoDB repository.
+ */
 @Component
 public class UserDocumentMapper {
     public List<UserDocument> mapAll(MySqlSnapshot snapshot) {
