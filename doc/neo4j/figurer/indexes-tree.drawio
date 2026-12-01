@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Index overview">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="620" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" edge="1" parent="1" source="constraint" target="index" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="index" target="player" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="index" target="team" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="index" target="stats" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="player" target="membership" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="team" target="membership" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="stats" target="stats_note" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#7289a2;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Constraints and indexes in GameHub" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontFamily=Arial;fontSize=28;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="15" width="1050" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="constraint" value="Uniqueness constraint" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#e5effc;strokeColor=#76a0ce;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="75" width="380" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="index" value="Its supporting index" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#e1f3e8;strokeColor=#78a78a;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="175" width="380" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="player" value="Player&lt;br&gt;id" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#e5effc;strokeColor=#76a0ce;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="35" y="310" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="team" value="Team&lt;br&gt;id" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#e5effc;strokeColor=#76a0ce;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="310" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="stats" value="PlayerGameStats&lt;br&gt;game_id + player_id" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#e5effc;strokeColor=#76a0ce;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="310" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="membership" value="Find Player and Team → create MEMBER_OF" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#b8c9da;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="170" y="475" width="500" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="stats_note" value="Identify one node&lt;br&gt;per combination" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#f5f8fc;strokeColor=#b8c9da;strokeWidth=2;fontFamily=Arial;fontSize=20;fontColor=#243d59;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="475" width="270" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="Each node type has its own constraint and index. This is not the internal index structure." style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=2;fontFamily=Arial;fontSize=16;fontColor=#243d59;fontStyle=0;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="570" width="1050" height="32" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

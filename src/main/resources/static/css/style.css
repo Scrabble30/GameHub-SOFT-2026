@@ -65,6 +65,8 @@ input { width: 100%; min-width: 0; padding: .85rem 1rem; color: inherit; border:
 #bar { background: var(--accent); height: 100%; }
 .averages, .features { display: flex; gap: 2rem; }
 .averages > div { flex: 1; }
+.combat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1rem clamp(1rem, 2vw, 1.6rem); border-top: 1px solid var(--line); }
+.combat-stats strong { display: block; font-size: 1.5rem; }
 .record p, footer, .averages small { color: var(--dim); }
 footer { padding: .8rem 3%; font-size: .75rem; }
 footer small { display: inline; margin-right: .6rem; }

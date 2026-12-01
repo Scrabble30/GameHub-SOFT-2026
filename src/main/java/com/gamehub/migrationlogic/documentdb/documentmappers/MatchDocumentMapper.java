@@ -2,10 +2,15 @@ package com.gamehub.migrationlogic.documentdb.documentmappers;
 
 import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.util.List;
-import java.util.Map;
+
 import org.springframework.stereotype.Component;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.MatchDocument;
+import com.gamehub.migrationlogic.MySqlSnapshot;
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.id;
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.integer;
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.string;
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.time;
 /**
  * Reads match data from the MySQL snapshot.
  * Builds MatchDocument objects for the migration.

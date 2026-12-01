@@ -1,123 +1,189 @@
 <mxfile host="65bd71144e">
     <diagram id="logical-model" name="Logical model">
-        <mxGraphModel dx="420" dy="324" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="1060" math="0" shadow="0">
+        <mxGraphModel dx="433" dy="270" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1320" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
                 <mxCell id="background" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=2;" value=" " vertex="1">
-                    <mxGeometry height="1000" width="1260" x="30" y="20" as="geometry"/>
+                    <mxGeometry height="1105" width="1320" x="180" y="20" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_tournament_teams" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Tournament Teams&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;tournament_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;team_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;registered_at : datetime" vertex="1">
-                    <mxGeometry height="98" width="260" x="60" y="60" as="geometry"/>
+                <mxCell id="r_tt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Tournament Teams&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;tournament_id : integer&lt;br&gt;team_id : integer&lt;br&gt;registered_at : datetime" vertex="1">
+                    <mxGeometry height="100" width="280" x="240" y="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_teams" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Teams&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;team_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;name : string&lt;br&gt;short_name : string&lt;br&gt;created_at : timestamp" vertex="1">
-                    <mxGeometry height="118" width="260" x="60" y="260" as="geometry"/>
+                <mxCell id="r_coaches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Coaches&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;coach_id : integer&lt;br&gt;name : string&lt;br&gt;nickname : string&lt;br&gt;nationality : string" vertex="1">
+                    <mxGeometry height="120" width="280" x="240" y="220" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_team_players" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Team Players&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;team_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;player_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;joined_at : datetime &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;left_at : datetime" vertex="1">
-                    <mxGeometry height="118" width="260" x="60" y="440" as="geometry"/>
+                <mxCell id="r_team_coaches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Team Coaches&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;team_id : integer&lt;br&gt;coach_id : integer&lt;br&gt;joined_at : datetime&lt;br&gt;left_at : datetime" vertex="1">
+                    <mxGeometry height="120" width="280" x="240" y="400" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_players" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Players&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;player_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;nickname : string&lt;br&gt;created_at : timestamp" vertex="1">
-                    <mxGeometry height="98" width="260" x="60" y="640" as="geometry"/>
+                <mxCell id="r_team_players" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Team Players&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;team_id : integer&lt;br&gt;player_id : integer&lt;br&gt;joined_at : datetime&lt;br&gt;left_at : datetime" vertex="1">
+                    <mxGeometry height="120" width="280" x="240" y="620" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_tournaments" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Tournaments&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;tournament_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;name : string&lt;br&gt;start_date : datetime&lt;br&gt;end_date : datetime&lt;br&gt;created_at : timestamp" vertex="1">
-                    <mxGeometry height="138" width="280" x="520" y="60" as="geometry"/>
+                <mxCell id="r_players" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Players&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;player_id : integer&lt;br&gt;nickname : string&lt;br&gt;created_at : timestamp" vertex="1">
+                    <mxGeometry height="100" width="280" x="240" y="800" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_matches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Matches&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;match_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;tournament_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;team_a_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;team_b_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;format : enum (BO1, BO3, BO5)&lt;br&gt;status : enum&lt;br&gt;winner_team_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;scheduled_at : datetime&lt;br&gt;created_at : timestamp" vertex="1">
-                    <mxGeometry height="218" width="280" x="520" y="260" as="geometry"/>
+                <mxCell id="r_items" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Items&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;item_id : integer&lt;br&gt;external_item_id : integer&lt;br&gt;name : string&lt;br&gt;description : text&lt;br&gt;gold_cost : integer" vertex="1">
+                    <mxGeometry height="130" width="280" x="240" y="960" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_games" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Games&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;game_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;match_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;game_number : integer&lt;br&gt;winner_team_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;started_at : datetime&lt;br&gt;ended_at : datetime&lt;br&gt;created_at : timestamp" vertex="1">
-                    <mxGeometry height="178" width="280" x="520" y="560" as="geometry"/>
+                <mxCell id="r_tournaments" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Tournaments&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;tournament_id : integer&lt;br&gt;venue_id : integer&lt;br&gt;name : string&lt;br&gt;start_date : datetime&lt;br&gt;end_date : datetime&lt;br&gt;created_at : timestamp" vertex="1">
+                    <mxGeometry height="150" width="280" x="700" y="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_pgs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Player Game Statistics&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;game_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;player_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;team_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;champion_id : identifier &lt;b&gt;[FK]&lt;/b&gt;&lt;br&gt;kills : integer&lt;br&gt;deaths : integer&lt;br&gt;assists : integer" vertex="1">
-                    <mxGeometry height="178" width="280" x="520" y="820" as="geometry"/>
+                <mxCell id="r_matches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Matches&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;match_id : integer&lt;br&gt;tournament_id : integer&lt;br&gt;team_a_id : integer&lt;br&gt;team_b_id : integer&lt;br&gt;format : enum&lt;br&gt;status : enum&lt;br&gt;winner_team_id : integer&lt;br&gt;scheduled_at : datetime&lt;br&gt;created_at : timestamp" vertex="1">
+                    <mxGeometry height="200" width="280" x="700" y="270" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_champion_roles" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champion Roles&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;role_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;name : string" vertex="1">
-                    <mxGeometry height="78" width="280" x="937" y="560" as="geometry"/>
+                <mxCell id="r_teams" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Teams&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;team_id : integer&lt;br&gt;name : string&lt;br&gt;short_name : string&lt;br&gt;created_at : timestamp" vertex="1">
+                    <mxGeometry height="120" width="280" x="700" y="530" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_chcr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champions Has Champion Roles&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;champion_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;&lt;br&gt;role_id : identifier &lt;b&gt;[PK][FK]&lt;/b&gt;" vertex="1">
-                    <mxGeometry height="78" width="280" x="937" y="700" as="geometry"/>
+                <mxCell id="r_pgs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Player Game Statistics&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;game_id : integer&lt;br&gt;player_id : integer&lt;br&gt;team_id : integer&lt;br&gt;champion_id : integer&lt;br&gt;kills : integer&lt;br&gt;deaths : integer&lt;br&gt;assists : integer" vertex="1">
+                    <mxGeometry height="170" width="280" x="700" y="730" as="geometry"/>
                 </mxCell>
-                <mxCell id="r_champions" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champions&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;champion_id : identifier &lt;b&gt;[PK]&lt;/b&gt;&lt;br&gt;name : string&lt;br&gt;released_at : date" vertex="1">
-                    <mxGeometry height="98" width="280" x="937" y="840" as="geometry"/>
+                <mxCell id="r_pgi" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Player Game Items&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;game_id : integer&lt;br&gt;player_id : integer&lt;br&gt;item_slot : integer&lt;br&gt;item_id : integer" vertex="1">
+                    <mxGeometry height="120" width="280" x="700" y="965" as="geometry"/>
                 </mxCell>
-                <mxCell id="ed_tournament_teams" edge="1" parent="1" source="r_tournaments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.362;exitDx=0;exitDy=0;entryX=1;entryY=0.51;entryDx=0;entryDy=0;" target="r_tournament_teams" value="tournament_id">
+                <mxCell id="r_venues" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Venues&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;venue_id : integer&lt;br&gt;name : string&lt;br&gt;city : string&lt;br&gt;country : string&lt;br&gt;capacity : integer" vertex="1">
+                    <mxGeometry height="130" width="280" x="1160" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="r_patches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Patches&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;patch_id : integer&lt;br&gt;version : string&lt;br&gt;release_date : date" vertex="1">
+                    <mxGeometry height="100" width="280" x="1160" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="r_games" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Games&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;game_id : integer&lt;br&gt;patch_id : integer&lt;br&gt;match_id : integer&lt;br&gt;game_number : integer&lt;br&gt;winner_team_id : integer&lt;br&gt;started_at : datetime&lt;br&gt;ended_at : datetime&lt;br&gt;created_at : timestamp" vertex="1">
+                    <mxGeometry height="190" width="280" x="1160" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="r_champions" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champions&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;champion_id : integer&lt;br&gt;name : string&lt;br&gt;released_at : date" vertex="1">
+                    <mxGeometry height="100" width="280" x="1160" y="700" as="geometry"/>
+                </mxCell>
+                <mxCell id="r_chcr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champions Has Champion Roles&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;champion_id : integer&lt;br&gt;role_id : integer" vertex="1">
+                    <mxGeometry height="90" width="280" x="1160" y="858" as="geometry"/>
+                </mxCell>
+                <mxCell id="r_champion_roles" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" value="&lt;b&gt;Champion Roles&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;role_id : integer&lt;br&gt;name : string" vertex="1">
+                    <mxGeometry height="90" width="280" x="1160" y="995" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_venue_tournament" edge="1" parent="1" source="r_venues" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="r_tournaments" value="hosts">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ed_teams_tt" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_tournament_teams" value="team_id">
-                    <mxGeometry relative="1" x="-0.068" as="geometry">
-                        <mxPoint as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="ed_teams_tp" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_team_players" value="team_id">
-                    <mxGeometry relative="1" x="-0.1348" as="geometry">
-                        <mxPoint as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="ed_players_tp" edge="1" parent="1" source="r_players" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_team_players" value="player_id">
-                    <mxGeometry relative="1" x="-0.0344" as="geometry">
-                        <mxPoint as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="ed_tournament_match" edge="1" parent="1" source="r_tournaments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_matches" value="tournament_id">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="ed_team_a_match" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.135;entryDx=0;entryDy=0;entryPerimeter=0;" target="r_matches" value="team_a_id">
-                    <mxGeometry relative="1" x="0.0002" as="geometry">
-                        <mxPoint as="offset"/>
-                        <Array as="points"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="ed_team_b_match" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r_matches" value="team_b_id">
-                    <mxGeometry relative="1" x="-0.2" as="geometry">
+                <mxCell id="ed_tournament_tt" edge="1" parent="1" source="r_tournaments" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="r_tt" value="registers">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="490" y="319"/>
-                            <mxPoint x="490" y="369"/>
+                            <mxPoint x="662.23" y="135"/>
+                            <mxPoint x="662.23" y="85"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ed_teams_game_winner" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r_games" value="winner_team_id">
-                    <mxGeometry relative="1" x="-0.1568" as="geometry">
+                <mxCell id="ed_team_tt" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_tt" value="enters">
+                    <mxGeometry relative="1" x="-0.1285" as="geometry">
                         <Array as="points">
-                            <mxPoint x="460.9" y="348.5"/>
-                            <mxPoint x="460.9" y="649"/>
+                            <mxPoint x="558.5" y="560"/>
+                            <mxPoint x="558.5" y="193.8"/>
+                            <mxPoint x="380" y="193.8"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ed_teams_pgs" edge="1" parent="1" source="r_teams" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="r_pgs" value="team_id">
-                    <mxGeometry relative="1" x="0.171" as="geometry">
+                <mxCell id="ed_team_tc" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_team_coaches" value="staff">
+                    <mxGeometry relative="1" x="-0.1168" as="geometry">
                         <Array as="points">
-                            <mxPoint x="255" y="413.6"/>
-                            <mxPoint x="407.5" y="413.6"/>
-                            <mxPoint x="407.5" y="864.5"/>
+                            <mxPoint x="380" y="590"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ed_match_game" edge="1" parent="1" source="r_matches" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_games" value="match_id">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="ed_game_pgs" edge="1" parent="1" source="r_games" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_pgs" value="game_id">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="ed_players_pgs" edge="1" parent="1" source="r_players" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="r_pgs" value="player_id">
-                    <mxGeometry relative="1" x="-0.0484" as="geometry">
+                <mxCell id="ed_team_tp" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="r_team_players" value="roster">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="362.9" y="689"/>
-                            <mxPoint x="362.9" y="953.5"/>
+                            <mxPoint x="614.73" y="620"/>
+                            <mxPoint x="614.73" y="680"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ed_champion_pgs" edge="1" parent="1" source="r_champions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.469;exitDx=0;exitDy=0;entryX=1;entryY=0.371;entryDx=0;entryDy=0;" target="r_pgs" value="champion_id">
+                <mxCell id="ed_coach_tc" edge="1" parent="1" source="r_coaches" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_team_coaches" value="coaches">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ed_champion_chcr" edge="1" parent="1" source="r_champions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_chcr" value="champion_id">
-                    <mxGeometry relative="1" x="-0.0784" as="geometry">
+                <mxCell id="ed_player_tp" edge="1" parent="1" source="r_players" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_team_players" value="member of">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_tournament_match" edge="1" parent="1" source="r_tournaments" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_matches" value="contains">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_tt_match_a" edge="1" parent="1" source="r_tt" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="r_matches" value="team A">
+                    <mxGeometry relative="1" x="-0.0014" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="636.35" y="115.68"/>
+                            <mxPoint x="636.7" y="330"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_tt_match_b" edge="1" parent="1" source="r_tt" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="r_matches" value="team B">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="598.91" y="150"/>
+                            <mxPoint x="598.91" y="410"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_team_match_winner" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_matches" value="winner">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_match_game" edge="1" parent="1" source="r_matches" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="r_games" value=" ">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1067.69" y="370"/>
+                            <mxPoint x="1067.09" y="477.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="aRBJsLDDKT4mpiqCgyry-3" connectable="0" parent="ed_match_game" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;" value="contains" vertex="1">
+                    <mxGeometry relative="1" x="0.0359" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ed_role_chcr" edge="1" parent="1" source="r_champion_roles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_chcr" value="role_id">
-                    <mxGeometry relative="1" x="-0.1045" as="geometry">
-                        <mxPoint as="offset"/>
+                <mxCell id="ed_patch_game" edge="1" parent="1" source="r_patches" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_games" value="played on">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_team_game_winner" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.992;exitY=0.353;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitPerimeter=0;" target="r_games" value="winner">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1064.13" y="572.5"/>
+                        </Array>
                     </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_game_pgs" edge="1" parent="1" source="r_games" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="r_pgs" value="records">
+                    <mxGeometry relative="1" x="0.0554" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1300" y="679.79"/>
+                            <mxPoint x="910" y="679.79"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_player_pgs" edge="1" parent="1" source="r_players" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r_pgs" value="plays">
+                    <mxGeometry relative="1" x="-0.122" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="652.81" y="840"/>
+                            <mxPoint x="652.81" y="815"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_team_pgs" edge="1" parent="1" source="r_teams" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_pgs" value="represents">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_champion_pgs" edge="1" parent="1" source="r_champions" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="r_pgs" value="uses">
+                    <mxGeometry relative="1" x="-0.3878" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1022.89" y="750"/>
+                            <mxPoint x="1022.89" y="815"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ed_pgs_pgi" edge="1" parent="1" source="r_pgs" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_pgi" value="builds">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_item_pgi" edge="1" parent="1" source="r_items" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r_pgi" value="used in">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_champion_chcr" edge="1" parent="1" source="r_champions" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r_chcr" value="has">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ed_chroles_chcr" edge="1" parent="1" source="r_champion_roles" style="edgeStyle=none;html=0;fontFamily=Arial;fontSize=10;strokeColor=#000000;labelBackgroundColor=#ffffff;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="r_chcr" value="assigned">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>

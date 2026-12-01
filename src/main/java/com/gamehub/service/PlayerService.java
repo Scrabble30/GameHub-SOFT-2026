@@ -11,6 +11,7 @@ import com.gamehub.exception.ResourceConflictException;
 import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.mapper.PlayerMapper;
 import com.gamehub.repository.jpa.PlayerRepository;
+import com.gamehub.repository.jpa.PlayerGameStatsRepository;
 import com.gamehub.repository.jpa.PlayerStatisticsRepository;
 import com.gamehub.repository.jpa.TeamPlayerRepository;
 import com.gamehub.specification.PlayerSpecification;
@@ -29,6 +30,7 @@ public class PlayerService {
     private final TeamPlayerRepository teamPlayerRepository;
     private final PlayerMapper playerMapper;
     private final PlayerStatisticsRepository playerStatisticsRepository;
+    private final PlayerGameStatsRepository playerGameStatsRepository;
 
     public PlayerResponse create(PlayerRequest request) {
         if (playerRepository.existsByNickname(request.nickname())) {
@@ -101,12 +103,17 @@ public class PlayerService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "No statistics available for player with id " + playerId + "."));
 
+        var combat = playerGameStatsRepository.findCombatTotals(playerId);
         return new PlayerStatisticsResponse(
                 stats.getPlayerId(),
                 stats.getGamesPlayed(),
                 stats.getWins(),
                 stats.getLosses(),
-                stats.getWinRate()
+                stats.getWinRate(),
+                combat.getKills(),
+                combat.getDeaths(),
+                combat.getAssists(),
+                stats.getUpdatedAt()
         );
     }
 

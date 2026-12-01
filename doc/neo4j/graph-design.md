@@ -10,6 +10,12 @@ MySQL er kilden til GameHubs data. I Neo4j kan man følge forbindelser direkte, 
 
 ## Hele modellen
 
+![GameHubs opdaterede Neo4j-model](figurer/graph-model.svg)
+
+*Modellen viser alle migreringens nodetyper og rettede relationstyper.*
+
+[Rediger modellen i diagrams.net / draw.io](figurer/graph-model.drawio).
+
 ```mermaid
 flowchart LR
   U[AppUser]

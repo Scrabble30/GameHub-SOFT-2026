@@ -49,6 +49,11 @@ function renderPlayer(name, stats) {
     show("games", number(stats.gamesPlayed));
     show("rate", Number.isFinite(stats.winRate) ? number(stats.winRate) + "%" : "—");
     show("record", number(stats.wins) + " wins · " + number(stats.losses) + " losses");
+    show("kills", number(stats.kills));
+    show("deaths", number(stats.deaths));
+    show("assists", number(stats.assists));
+    const updated = stats.updatedAt ? new Date(stats.updatedAt) : null;
+    show("stats-updated", updated && !Number.isNaN(updated.getTime()) ? updated.toLocaleString() : "—");
     document.querySelector("#bar").style.width = Math.min(100, Math.max(0, stats.winRate ?? 0)) + "%";
 }
 

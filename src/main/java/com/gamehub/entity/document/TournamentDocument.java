@@ -17,6 +17,8 @@ public class TournamentDocument {
     private LocalDate startDate;
     private LocalDate endDate;
     private LocalDateTime createdAt;
+    private Long venueId;
+    private VenueSummary venue;
 
     private List<RegisteredTeam> registeredTeams;
 
@@ -33,6 +35,44 @@ public class TournamentDocument {
         this.createdAt = createdAt;
         this.registeredTeams = registeredTeams;
     }
+
+
+
+
+      public static class VenueSummary {
+
+    private Long venueId;
+    private String name;
+    private String city;
+    private String country;
+
+    public VenueSummary() {
+    }
+
+    public VenueSummary(
+            Long venueId,
+            String name,
+            String city,
+            String country
+    ) {
+        this.venueId = venueId;
+        this.name = name;
+        this.city = city;
+        this.country = country;
+    }
+
+    public Long getVenueId() { return venueId; }
+    public void setVenueId(Long venueId) { this.venueId = venueId; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
+
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
+}
 
     public static class RegisteredTeam {
 
@@ -63,6 +103,7 @@ public class TournamentDocument {
             this.registeredAt = registeredAt;
         }
     }
+
 
     public Long getId() {
         return id;
@@ -111,4 +152,20 @@ public class TournamentDocument {
     public void setRegisteredTeams(List<RegisteredTeam> registeredTeams) {
         this.registeredTeams = registeredTeams;
     }
+
+    public Long getVenueId() {
+    return venueId;
+}
+
+public void setVenueId(Long venueId) {
+    this.venueId = venueId;
+}
+
+public VenueSummary getVenue() {
+    return venue;
+}
+
+public void setVenue(VenueSummary venue) {
+    this.venue = venue;
+}
 }

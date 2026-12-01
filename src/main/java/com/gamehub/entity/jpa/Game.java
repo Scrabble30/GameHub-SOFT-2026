@@ -53,17 +53,22 @@ public class Game {
     @Column(name = "ended_at")
     private LocalDateTime endedAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patch_id")
+    private Patch patch;
+
     @Generated(event = EventType.INSERT)
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
     public Game(Match match, Integer gameNumber,
                 Team winnerTeam, LocalDateTime startedAt,
-                LocalDateTime endedAt) {
+                LocalDateTime endedAt, Patch patch) {
         this.match = match;
         this.gameNumber = gameNumber;
         this.winnerTeam = winnerTeam;
         this.startedAt = startedAt;
         this.endedAt = endedAt;
+        this.patch = patch;
     }
 }
