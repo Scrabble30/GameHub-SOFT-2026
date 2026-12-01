@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
+import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
 import com.gamehub.service.TeamService;
 
@@ -43,8 +45,8 @@ public class TeamController {
     @Operation(summary = "List teams")
     @GetMapping
     public Page<TeamDto> getAllTeams(
-            @ModelAttribute TeamFilter filter,
-            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+            @ParameterObject @ModelAttribute TeamFilter filter,
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return teamService.getAll(filter, pageable);
     }
 
@@ -53,6 +55,18 @@ public class TeamController {
     @GetMapping("/{id}")
     public TeamDto getTeamById(@PathVariable Long id) {
         return teamService.getById(id);
+    }
+
+    @GetMapping("/{id}/players")
+    public TeamPlayerHistory getTeamPlayers(@PathVariable Long id) {
+        return teamService.getPlayerHistory(id);
+    }
+
+    @Operation(summary = "Add a player to a team")
+    @PostMapping("/{teamId}/players/{playerId}")
+    public ResponseEntity<TeamPlayerHistory.Membership> addPlayer(
+            @PathVariable Long teamId, @PathVariable Long playerId) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(teamService.addPlayer(teamId, playerId));
     }
 
     // Create a team and return its new URL.

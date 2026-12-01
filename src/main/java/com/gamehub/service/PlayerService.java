@@ -4,6 +4,7 @@ import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerStatisticsResponse;
+import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.entity.jpa.Player;
 import com.gamehub.entity.jpa.PlayerStatistics;
 import com.gamehub.exception.ResourceConflictException;
@@ -12,18 +13,21 @@ import com.gamehub.mapper.PlayerMapper;
 import com.gamehub.repository.jpa.PlayerRepository;
 import com.gamehub.repository.jpa.PlayerGameStatsRepository;
 import com.gamehub.repository.jpa.PlayerStatisticsRepository;
+import com.gamehub.repository.jpa.TeamPlayerRepository;
 import com.gamehub.specification.PlayerSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class PlayerService {
 
     private final PlayerRepository playerRepository;
+    private final TeamPlayerRepository teamPlayerRepository;
     private final PlayerMapper playerMapper;
     private final PlayerStatisticsRepository playerStatisticsRepository;
     private final PlayerGameStatsRepository playerGameStatsRepository;
@@ -46,6 +50,19 @@ public class PlayerService {
     public PlayerResponse getByNickname(String nickname) {
         return playerMapper.toResponse(playerRepository.findByNicknameIgnoreCase(nickname)
                 .orElseThrow(() -> new ResourceNotFoundException("Player not found: " + nickname)));
+    }
+
+    @Transactional(readOnly = true)
+    public PlayerTeamHistory getTeamHistory(Long playerId) {
+        Player player = findById(playerId);
+        var memberships = teamPlayerRepository.findByPlayer_IdOrderById_JoinedAtAsc(playerId).stream()
+                .map(membership -> new PlayerTeamHistory.Membership(
+                        membership.getTeam().getId(),
+                        membership.getTeam().getName(),
+                        membership.getId().getJoinedAt(),
+                        membership.getLeftAt()))
+                .toList();
+        return new PlayerTeamHistory(player.getId(), player.getNickname(), memberships);
     }
 
     public Page<PlayerResponse> getAll(PlayerFilter filter, Pageable pageable

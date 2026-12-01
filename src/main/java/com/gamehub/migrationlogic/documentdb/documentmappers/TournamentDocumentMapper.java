@@ -1,9 +1,10 @@
 package com.gamehub.migrationlogic.documentdb.documentmappers;
 
+import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
-
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
 import com.gamehub.entity.document.TournamentDocument;
 import com.gamehub.migrationlogic.MySqlSnapshot;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.date;
