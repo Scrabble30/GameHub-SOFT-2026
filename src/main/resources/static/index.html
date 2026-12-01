@@ -34,7 +34,12 @@
             <section><small>Win rate</small><strong id="rate"></strong>
                 <div class="track"><div id="bar"></div></div><p id="record"></p></section>
         </div>
-        <footer><small>Data source</small> GameHub SQL database · statistics refresh daily</footer>
+        <div class="combat-stats" aria-label="Combat statistics for completed games">
+            <div><small>Kills</small><strong id="kills"></strong></div>
+            <div><small>Deaths</small><strong id="deaths"></strong></div>
+            <div><small>Assists</small><strong id="assists"></strong></div>
+        </div>
+        <footer><small>Data source</small> GameHub SQL database · career stats last updated: <span id="stats-updated">—</span> · combat totals update with game data</footer>
     </article>
     <section class="panel ai-chat" aria-labelledby="ai-chat-title">
         <h2 id="ai-chat-title">Ask the AI coach</h2>
