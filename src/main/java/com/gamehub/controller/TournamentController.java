@@ -1,5 +1,7 @@
 package com.gamehub.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 import java.util.List;
 
@@ -30,10 +32,12 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/tournaments")
+@Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TournamentController {
 
     private final TournamentService tournamentService;
 
+    @Operation(summary = "Create a tournament")
     @PostMapping
     public ResponseEntity<TournamentResponse> createTournament(
             @RequestBody TournamentRequest request) {
@@ -45,12 +49,14 @@ public class TournamentController {
                 .body(response);
     }
 
+    @Operation(summary = "Get a tournament by ID")
     @GetMapping("/{id}")
     public TournamentResponse getTournamentById(@PathVariable Long id) {
 
         return tournamentService.getTournamentById(id);
     }
 
+    @Operation(summary = "List tournaments")
     @GetMapping
     public Page<TournamentResponse> getAllTournaments(
             @ModelAttribute TournamentFilter filter,
@@ -59,6 +65,7 @@ public class TournamentController {
         return tournamentService.getAllTournaments(filter, pageable);
     }
 
+    @Operation(summary = "Register a team in a tournament")
     @PostMapping("/{id}/teams/{teamId}")
     public ResponseEntity<TournamentTeamResponse> registerTeam(
             @PathVariable Long id,
@@ -69,6 +76,7 @@ public class TournamentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(registration);
     }
 
+    @Operation(summary = "Schedule a tournament match")
     @PostMapping("/{id}/matches")
     public ResponseEntity<MatchResponse> scheduleMatch(
             @PathVariable Long id,
@@ -79,6 +87,7 @@ public class TournamentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(match);
     }
 
+    @Operation(summary = "Get tournament standings")
     @GetMapping("/{id}/standings")
     public ResponseEntity<List<TournamentStandingResponse>> getTournamentStandings(
             @PathVariable Long id) {

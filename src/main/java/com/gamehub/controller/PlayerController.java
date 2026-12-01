@@ -1,5 +1,7 @@
 package com.gamehub.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
@@ -18,20 +20,24 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/players")
 @RequiredArgsConstructor
+@Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class PlayerController {
 
     private final PlayerService playerService;
 
+    @Operation(summary = "Create a player")
     @PostMapping
     public ResponseEntity<PlayerResponse> create(@Valid @RequestBody PlayerRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(playerService.create(request));
     }
 
+    @Operation(summary = "Get a player by ID")
     @GetMapping("/{id}")
     public ResponseEntity<PlayerResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(playerService.getById(id));
     }
 
+    @Operation(summary = "Find a player by nickname")
     @GetMapping("/lookup")
     public ResponseEntity<PlayerResponse> getByNickname(@RequestParam String nickname) {
         return ResponseEntity.ok(playerService.getByNickname(nickname.trim()));
@@ -42,16 +48,19 @@ public class PlayerController {
         return ResponseEntity.ok(playerService.getTeamHistory(id));
     }
 
+    @Operation(summary = "List players")
     @GetMapping
     public ResponseEntity<Page<PlayerResponse>> getAll(@ModelAttribute PlayerFilter filter, @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return ResponseEntity.ok(playerService.getAll(filter, pageable));
     }
 
+    @Operation(summary = "Update a player")
     @PutMapping("/{id}")
     public ResponseEntity<PlayerResponse> update(@PathVariable Long id, @Valid @RequestBody PlayerRequest request) {
         return ResponseEntity.ok(playerService.update(id, request));
     }
 
+    @Operation(summary = "Delete a player")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         playerService.deleteById(id);
@@ -59,6 +68,7 @@ public class PlayerController {
     }
 
     // Return aggregated career statistics for a player.
+    @Operation(summary = "Get a player's career statistics")
     @GetMapping("/{id}/statistics")
     public ResponseEntity<PlayerStatisticsResponse> getStatistics(@PathVariable Long id) {
         return ResponseEntity.ok(playerService.getStatistics(id));
