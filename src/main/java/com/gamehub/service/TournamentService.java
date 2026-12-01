@@ -3,6 +3,7 @@ package com.gamehub.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -45,11 +46,7 @@ public class TournamentService {
     private final TournamentMapper tournamentMapper;
 
     public TournamentResponse createTournament(TournamentRequest request) {
-
-        if (request.startDate() != null && request.endDate() != null
-                && request.endDate().isBefore(request.startDate())) {
-            throw new BusinessValidationException("End date cannot be before start date");
-        }
+                validateTournamentDates(request);
 
         Tournament tournament = tournamentMapper.toEntity(request);
         Tournament savedTournament = tournamentRepository.save(tournament);
@@ -61,6 +58,26 @@ public class TournamentService {
 
         return tournamentMapper.toResponse(getTournamentOrThrow(id));
     }
+
+        public TournamentResponse updateTournament(Long id, TournamentRequest request) {
+                validateTournamentDates(request);
+                Tournament tournament = getTournamentOrThrow(id);
+                tournament.setName(request.name().trim());
+                tournament.setStartDate(request.startDate());
+                tournament.setEndDate(request.endDate());
+                return tournamentMapper.toResponse(tournamentRepository.saveAndFlush(tournament));
+        }
+
+        public void deleteTournament(Long id) {
+                Tournament tournament = getTournamentOrThrow(id);
+                try {
+                        tournamentRepository.delete(tournament);
+                        tournamentRepository.flush();
+                } catch (DataIntegrityViolationException exception) {
+                        throw new ResourceConflictException(
+                                        "The tournament cannot be deleted because it has registered teams or matches.");
+                }
+        }
 
     public Page<TournamentResponse> getAllTournaments(TournamentFilter filter, Pageable pageable) {
 
@@ -198,4 +215,11 @@ public class TournamentService {
         return tournamentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Tournament with id " + id + " not found."));
     }
+
+        private void validateTournamentDates(TournamentRequest request) {
+                if (request.startDate() != null && request.endDate() != null
+                                && request.endDate().isBefore(request.startDate())) {
+                        throw new BusinessValidationException("End date cannot be before start date");
+                }
+        }
 }
