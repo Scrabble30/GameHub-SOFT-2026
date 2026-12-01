@@ -2,6 +2,7 @@ package com.gamehub.service;
 
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
+import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
 import com.gamehub.entity.jpa.Team;
 import com.gamehub.exception.ResourceConflictException;
@@ -9,20 +10,24 @@ import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.mapper.TeamMapper;
 import com.gamehub.repository.jpa.TeamRepository;
 import com.gamehub.specification.TeamSpecification;
+import com.gamehub.repository.jpa.TeamPlayerRepository;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TeamService {
     private final TeamRepository teamRepository;
+    private final TeamPlayerRepository teamPlayers;
     private final TeamMapper teamMapper;
 
-    public TeamService(TeamRepository teamRepository, TeamMapper mapper) {
+    public TeamService(TeamRepository teamRepository, TeamPlayerRepository teamPlayers, TeamMapper mapper) {
         this.teamRepository = teamRepository;
+        this.teamPlayers = teamPlayers;
         this.teamMapper = mapper;
     }
 
@@ -89,5 +94,24 @@ public class TeamService {
     private Team findById(Long id) {
         return teamRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Team with id " + id + " not found."));
+    }
+}
+// Return a filtered, sorted page of teams.
+    public Page<TeamDto> getAll(TeamFilter filter, Pageable pageable) {
+        Specification<Team> spec = Specification.unrestricted();
+
+        if (filter.name() != null && !filter.name().isBlank()) {
+            spec = spec.and(TeamSpecification.nameContains(filter.name()));
+        }
+
+        if (filter.shortName() != null && !filter.shortName().isBlank()) {
+            spec = spec.and(TeamSpecification.shortNameContains(filter.shortName()));
+        }
+
+        return teamRepository.findAll(spec, pageable).map(teamMapper::toDto);
+    }
+      // Convert all stored teams to API responses.
+    public List<TeamDto> getAll() {
+        return teams.findAll().stream().map(mapper::toDto).toList();
     }
 }

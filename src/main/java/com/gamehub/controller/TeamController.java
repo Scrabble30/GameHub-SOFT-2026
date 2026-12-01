@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
+import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
 import com.gamehub.service.TeamService;
 
@@ -48,6 +49,11 @@ public class TeamController {
     @GetMapping("/{id}")
     public TeamDto getTeamById(@PathVariable Long id) {
         return teamService.getById(id);
+    }
+
+    @GetMapping("/{id}/players")
+    public TeamPlayerHistory getTeamPlayers(@PathVariable Long id) {
+        return teamService.getPlayerHistory(id);
     }
 
     // Create a team and return its new URL.

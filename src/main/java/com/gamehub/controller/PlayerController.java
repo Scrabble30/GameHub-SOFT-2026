@@ -4,6 +4,7 @@ import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerStatisticsResponse;
+import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.service.PlayerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,11 @@ public class PlayerController {
     @GetMapping("/lookup")
     public ResponseEntity<PlayerResponse> getByNickname(@RequestParam String nickname) {
         return ResponseEntity.ok(playerService.getByNickname(nickname.trim()));
+    }
+
+    @GetMapping("/{id}/teams")
+    public ResponseEntity<PlayerTeamHistory> getTeamHistory(@PathVariable Long id) {
+        return ResponseEntity.ok(playerService.getTeamHistory(id));
     }
 
     @GetMapping

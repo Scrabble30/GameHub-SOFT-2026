@@ -12,5 +12,9 @@ public interface TeamPlayerRepository
 
     List<TeamPlayer> findByPlayer_Id(Long playerId);
 
+    List<TeamPlayer> findByPlayer_IdOrderById_JoinedAtAsc(Long playerId);
+
     List<TeamPlayer> findByTeam_Id(Long teamId);
+
+    List<TeamPlayer> findByTeam_IdOrderById_JoinedAtAsc(Long teamId);
 }
