@@ -25,8 +25,7 @@ public class MatchDocument {
     private String format;
     private String status;
     private Long winnerTeamId;
-    private Long patchId;
-    private PatchReference patch;
+   
 
     private LocalDateTime scheduledAt;
     private LocalDateTime createdAt;
@@ -88,6 +87,8 @@ public class MatchDocument {
         private LocalDateTime startedAt;
         private LocalDateTime endedAt;
         private LocalDateTime createdAt;
+        private Long patchId;
+        private PatchReference patch;
 
         private List<PlayerGameStat> playerStats;
 
@@ -149,6 +150,22 @@ public class MatchDocument {
         public void setPlayerStats(List<PlayerGameStat> playerStats) {
             this.playerStats = playerStats;
         }
+
+        public Long getPatchId() {
+            return patchId;
+        }
+
+            public void setPatchId(Long patchId) {
+             this.patchId = patchId;
+        }
+
+public PatchReference getPatch() {
+    return patch;
+}
+
+public void setPatch(PatchReference patch) {
+    this.patch = patch;
+}
     }
 
     public static class PlayerGameStat {
@@ -385,22 +402,6 @@ public void setItems(List<ItemSelection> items) {
     public void setGames(List<Game> games) {
         this.games = games;
     }
-
-    public Long getPatchId() {
-    return patchId;
-}
-
-public void setPatchId(Long patchId) {
-    this.patchId = patchId;
-}
-
-public PatchReference getPatch() {
-    return patch;
-}
-
-public void setPatch(PatchReference patch) {
-    this.patch = patch;
-}
 
 
 }
