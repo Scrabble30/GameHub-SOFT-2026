@@ -63,6 +63,18 @@ public class TeamService {
 
         return teamRepository.findAll(spec, pageable).map(teamMapper::toDto);
     }
+    @Transactional(readOnly = true)
+    public TeamPlayerHistory getPlayerHistory(Long teamId) {
+        Team team = findById(teamId);
+        var players = teamPlayers.findByTeam_IdOrderById_JoinedAtAsc(teamId).stream()
+                .map(membership -> new TeamPlayerHistory.Membership(
+                        membership.getPlayer().getId(),
+                        membership.getPlayer().getNickname(),
+                        membership.getId().getJoinedAt(),
+                        membership.getLeftAt()))
+                .toList();
+        return new TeamPlayerHistory(team.getId(), team.getName(), players);
+    }
 
     // Update the editable fields without changing the ID or creation date.
     public TeamDto update(Long id, TeamRequestDto dto) {
@@ -94,24 +106,5 @@ public class TeamService {
     private Team findById(Long id) {
         return teamRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Team with id " + id + " not found."));
-    }
-}
-// Return a filtered, sorted page of teams.
-    public Page<TeamDto> getAll(TeamFilter filter, Pageable pageable) {
-        Specification<Team> spec = Specification.unrestricted();
-
-        if (filter.name() != null && !filter.name().isBlank()) {
-            spec = spec.and(TeamSpecification.nameContains(filter.name()));
-        }
-
-        if (filter.shortName() != null && !filter.shortName().isBlank()) {
-            spec = spec.and(TeamSpecification.shortNameContains(filter.shortName()));
-        }
-
-        return teamRepository.findAll(spec, pageable).map(teamMapper::toDto);
-    }
-      // Convert all stored teams to API responses.
-    public List<TeamDto> getAll() {
-        return teams.findAll().stream().map(mapper::toDto).toList();
     }
 }
