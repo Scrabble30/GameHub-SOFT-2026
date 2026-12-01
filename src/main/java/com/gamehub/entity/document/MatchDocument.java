@@ -25,6 +25,8 @@ public class MatchDocument {
     private String format;
     private String status;
     private Long winnerTeamId;
+    private Long patchId;
+    private PatchReference patch;
 
     private LocalDateTime scheduledAt;
     private LocalDateTime createdAt;
@@ -154,6 +156,7 @@ public class MatchDocument {
         private Long playerId;
         private Long teamId;
         private Long championId;
+        private List<ItemSelection> items;
 
         private Integer kills;
         private Integer deaths;
@@ -209,7 +212,91 @@ public class MatchDocument {
         public void setAssists(Integer assists) {
             this.assists = assists;
         }
+
+        public static class ItemSelection {
+
+    private Long itemId;
+    private Integer itemSlot;
+    private Integer externalItemId;
+    private String name;
+    private Integer goldCost;
+
+    public ItemSelection() {
     }
+
+    public ItemSelection(
+            Long itemId,
+            Integer itemSlot,
+            Integer externalItemId,
+            String name,
+            Integer goldCost
+    ) {
+        this.itemId = itemId;
+        this.itemSlot = itemSlot;
+        this.externalItemId = externalItemId;
+        this.name = name;
+        this.goldCost = goldCost;
+    }
+
+    public Long getItemId() { return itemId; }
+    public void setItemId(Long itemId) { this.itemId = itemId; }
+
+    public Integer getItemSlot() { return itemSlot; }
+    public void setItemSlot(Integer itemSlot) { this.itemSlot = itemSlot; }
+
+    public Integer getExternalItemId() { return externalItemId; }
+    public void setExternalItemId(Integer externalItemId) {
+        this.externalItemId = externalItemId;
+    }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public Integer getGoldCost() { return goldCost; }
+    public void setGoldCost(Integer goldCost) { this.goldCost = goldCost; }
+}
+
+public List<ItemSelection> getItems() {
+    return items;
+}
+
+public void setItems(List<ItemSelection> items) {
+    this.items = items;
+}
+
+
+    }
+
+    public static class PatchReference {
+
+    private Long patchId;
+    private String version;
+    private java.time.LocalDate releaseDate;
+
+    public PatchReference() {
+    }
+
+    public PatchReference(
+            Long patchId,
+            String version,
+            java.time.LocalDate releaseDate
+    ) {
+        this.patchId = patchId;
+        this.version = version;
+        this.releaseDate = releaseDate;
+    }
+
+    public Long getPatchId() { return patchId; }
+    public void setPatchId(Long patchId) { this.patchId = patchId; }
+
+    public String getVersion() { return version; }
+    public void setVersion(String version) { this.version = version; }
+
+    public java.time.LocalDate getReleaseDate() { return releaseDate; }
+    public void setReleaseDate(java.time.LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
+    }
+}
 
     public Long getId() {
         return id;
@@ -298,4 +385,22 @@ public class MatchDocument {
     public void setGames(List<Game> games) {
         this.games = games;
     }
+
+    public Long getPatchId() {
+    return patchId;
+}
+
+public void setPatchId(Long patchId) {
+    this.patchId = patchId;
+}
+
+public PatchReference getPatch() {
+    return patch;
+}
+
+public void setPatch(PatchReference patch) {
+    this.patch = patch;
+}
+
+
 }
