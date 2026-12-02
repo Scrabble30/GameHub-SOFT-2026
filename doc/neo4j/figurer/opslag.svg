@@ -2,7 +2,7 @@
 <text x="24" y="39" font-size="25" font-weight="bold" fill="#162e43">Fra browser til Ravens holdhistorik</text>
 <rect x="24" y="62" width="652" height="74" rx="8" fill="#edf5f6" stroke="#518286"/>
 <text x="43" y="91" font-size="20" font-weight="bold" fill="#123e47">Browser → GameHubs Java-backend</text>
-<text x="43" y="117" font-size="17" fill="#243744">Den indloggede bruger åbner GET /api/graph/players/9/teams.</text>
+<text x="43" y="117" font-size="17" fill="#243744">Den indloggede bruger åbner GET /api/neo4j/players/9/teams.</text>
 <path d="M350 136v17 m-5 -5 l5 5 5 -5" fill="none" stroke="#166a71" stroke-width="3"/>
 <rect x="24" y="163" width="652" height="74" rx="8" fill="#edf5f6" stroke="#518286"/>
 <text x="43" y="192" font-size="20" font-weight="bold" fill="#123e47">GraphPlayerController → GraphPlayerService</text>

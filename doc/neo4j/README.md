@@ -68,7 +68,7 @@ Ved en ny kørsel læses MySQL igen. Hvis data er de samme, finder migratoren Ra
 
 *Figur 4. Efter login læser GameHub holdhistorikken direkte fra Neo4j.*
 
-Når en indlogget bruger åbner `GET /api/graph/players/9/teams`, går kaldet gennem disse trin.
+Når en indlogget bruger åbner `GET /api/neo4j/players/9/teams`, går kaldet gennem disse trin.
 
 | Trin | Klasse | Opgave |
 |---|---|---|

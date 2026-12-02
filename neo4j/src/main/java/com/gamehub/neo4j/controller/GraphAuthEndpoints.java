@@ -1,12 +1,19 @@
-package com.gamehub.neo4j;
+package com.gamehub.neo4j.controller;
+
+import com.gamehub.neo4j.controller.*;
+import com.gamehub.neo4j.service.*;
+import com.gamehub.neo4j.repository.*;
 
 import com.gamehub.dto.AuthenticatedUserResponse;
 import com.gamehub.dto.LoginRequest;
 import com.gamehub.dto.RegistrationRequest;
+import com.gamehub.dto.RegistrationResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
@@ -18,7 +25,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@RequestMapping("/api/graph/auth")
+@RequestMapping("/api/neo4j/auth")
+@Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphAuthEndpoints {
     private final GraphAuthService auth;
     private final SecurityContextRepository contexts;
@@ -53,7 +61,7 @@ public class GraphAuthEndpoints {
     }
 
     @PostMapping("/register")
-    public void register(@Valid @RequestBody RegistrationRequest request) {
-        throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED, "Neo4j registration has not been implemented yet.");
+    public ResponseEntity<RegistrationResponse> register(@Valid @RequestBody RegistrationRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(auth.register(request));
     }
 }

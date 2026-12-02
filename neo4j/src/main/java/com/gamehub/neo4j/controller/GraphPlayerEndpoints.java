@@ -1,9 +1,16 @@
-package com.gamehub.neo4j;
+package com.gamehub.neo4j.controller;
+
+import com.gamehub.neo4j.controller.*;
+import com.gamehub.neo4j.service.*;
+import com.gamehub.neo4j.repository.*;
 
 import com.gamehub.dto.PlayerFilter;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerResponse;
-import com.gamehub.service.GraphPlayerService;
+import com.gamehub.dto.PlayerStatisticsResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import com.gamehub.neo4j.service.GraphPlayerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,11 +27,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
-/** Player API routes reserved for the Neo4j implementation. */
+/** Player API backed by Neo4j. */
 @RestController
-@RequestMapping("/api/graph/players")
+@RequestMapping("/api/neo4j/players")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphPlayerEndpoints {
     private final GraphPlayerService players;
@@ -33,11 +39,11 @@ public class GraphPlayerEndpoints {
         this.players = players;
     }
 
-    @Operation(summary = "List players from Neo4j (not implemented yet)")
+    @Operation(summary = "List players from Neo4j")
     @GetMapping
-    public void getAll(@ModelAttribute PlayerFilter filter,
+    public Page<PlayerResponse> getAll(@ModelAttribute PlayerFilter filter,
                        @PageableDefault(size = 20, sort = "id") Pageable pageable) {
-        throw pending();
+        return players.getAll(filter, pageable);
     }
 
     @Operation(summary = "Get a Neo4j player by ID")
@@ -52,32 +58,29 @@ public class GraphPlayerEndpoints {
         return players.getByNickname(nickname);
     }
 
-    @Operation(summary = "Get Neo4j player statistics (not implemented yet)")
+    @Operation(summary = "Get Neo4j player statistics")
     @GetMapping("/{id}/statistics")
-    public void getStatistics(@PathVariable Long id) {
-        throw pending();
+    public PlayerStatisticsResponse getStatistics(@PathVariable Long id) {
+        return players.getStatistics(id);
     }
 
-    @Operation(summary = "Create a Neo4j player (not implemented yet)")
+    @Operation(summary = "Create a Neo4j player")
     @PostMapping
-    public void create(@Valid @RequestBody PlayerRequest request) {
-        throw pending();
+    public ResponseEntity<PlayerResponse> create(@Valid @RequestBody PlayerRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(players.create(request));
     }
 
-    @Operation(summary = "Update a Neo4j player (not implemented yet)")
+    @Operation(summary = "Update a Neo4j player")
     @PutMapping("/{id}")
-    public void update(@PathVariable Long id, @Valid @RequestBody PlayerRequest request) {
-        throw pending();
+    public PlayerResponse update(@PathVariable Long id, @Valid @RequestBody PlayerRequest request) {
+        return players.update(id, request);
     }
 
-    @Operation(summary = "Delete a Neo4j player (not implemented yet)")
+    @Operation(summary = "Delete a Neo4j player")
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        throw pending();
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        players.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
-    private ResponseStatusException pending() {
-        return new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
-                "Neo4j player operation has not been implemented yet.");
-    }
 }

@@ -1,16 +1,19 @@
-package com.gamehub.neo4j;
+package com.gamehub.neo4j.controller;
+
+import com.gamehub.neo4j.controller.*;
+import com.gamehub.neo4j.service.*;
+import com.gamehub.neo4j.repository.*;
 
 import com.gamehub.dto.GameResultRequest;
 import com.gamehub.dto.MatchDetailsResponse;
 import java.util.List;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@RequestMapping("/api/graph/matches")
+@RequestMapping("/api/neo4j/matches")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphMatchEndpoints {
     private final GraphMatchService matches;
@@ -28,14 +31,11 @@ public class GraphMatchEndpoints {
         return matches.getById(id);
     }
 
-    @Operation(summary = "Record a Neo4j game result (not implemented yet)")
+    @Operation(summary = "Record a Neo4j game result")
     @PostMapping("/{id}/games/results")
-    public void recordGameResult(@PathVariable Long id, @RequestBody GameResultRequest request) {
-        throw pending();
+    public ResponseEntity<Void> recordGameResult(@PathVariable Long id, @RequestBody GameResultRequest request) {
+        matches.recordGameResult(id, request);
+        return ResponseEntity.noContent().build();
     }
 
-    private ResponseStatusException pending() {
-        return new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
-                "Neo4j match operation has not been implemented yet.");
-    }
 }
