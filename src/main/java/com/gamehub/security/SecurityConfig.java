@@ -33,15 +33,17 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/venues/**")
+                        .hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()
