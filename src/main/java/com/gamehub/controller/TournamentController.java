@@ -1,10 +1,9 @@
 package com.gamehub.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 import java.util.List;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -29,6 +28,11 @@ import com.gamehub.dto.TournamentStandingResponse;
 import com.gamehub.dto.TournamentTeamResponse;
 import com.gamehub.service.TournamentService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -59,11 +63,16 @@ public class TournamentController {
         return tournamentService.getTournamentById(id);
     }
 
-    @Operation(summary = "List tournaments")
+        @Operation(summary = "List tournaments", parameters = {
+            @Parameter(name = "page", in = ParameterIn.QUERY, description = "Page number (starting at 0)",
+                schema = @Schema(type = "integer", minimum = "0", defaultValue = "0")),
+            @Parameter(name = "size", in = ParameterIn.QUERY, description = "Results per page (maximum 100)",
+                schema = @Schema(type = "integer", minimum = "1", maximum = "100", defaultValue = "20"))
+        })
     @GetMapping
     public Page<TournamentResponse> getAllTournaments(
-            @ModelAttribute TournamentFilter filter,
-            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+            @ParameterObject @ModelAttribute TournamentFilter filter,
+            @Parameter(hidden = true) @PageableDefault(size = 20, sort = "id") Pageable pageable) {
 
         return tournamentService.getAllTournaments(filter, pageable);
     }

@@ -57,6 +57,7 @@ public class TeamController {
         return teamService.getById(id);
     }
 
+    @Operation(summary = "List a team's players")
     @GetMapping("/{id}/players")
     public TeamPlayerHistory getTeamPlayers(@PathVariable Long id) {
         return teamService.getPlayerHistory(id);

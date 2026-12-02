@@ -38,9 +38,6 @@ public class GraphTournamentRepository {
     private static final String FILTER = """
         WHERE ($name IS NULL OR toLower(t.name) CONTAINS toLower($name))
           AND ($startGte IS NULL OR t.start_date >= $startGte)
-          AND ($startLte IS NULL OR t.start_date <= $startLte)
-          AND ($endGte IS NULL OR t.end_date >= $endGte)
-          AND ($endLte IS NULL OR t.end_date <= $endLte)
         """;
     public Optional<TournamentResponse> findById(long id) {
         try (var session = driver.session()) {
@@ -51,8 +48,7 @@ public class GraphTournamentRepository {
     public Page<TournamentResponse> findAll(TournamentFilter filter, Pageable pageable) {
         Map<String,Object> params = new HashMap<>();
         params.put("name", filter.name() == null || filter.name().isBlank() ? null : filter.name());
-        params.put("startGte", filter.startDateGte()); params.put("startLte", filter.startDateLte());
-        params.put("endGte", filter.endDateGte()); params.put("endLte", filter.endDateLte());
+        params.put("startGte", filter.startDateGte());
         params.put("skip", pageable.getOffset()); params.put("limit", pageable.getPageSize());
         String sort = sortClause(pageable.getSort());
         try (var session = driver.session()) {

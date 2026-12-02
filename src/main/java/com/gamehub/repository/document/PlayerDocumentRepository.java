@@ -1,13 +1,29 @@
 package com.gamehub.repository.document;
 
-import com.gamehub.entity.document.PlayerDocument;
+import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-/**
- * Provides MongoDB access for player documents.
- * Spring Data supplies operations such as saving documents.
- * The migration service uses it to save the mapped data.
- */
+import com.gamehub.entity.document.PlayerDocument;
+
 public interface PlayerDocumentRepository
         extends MongoRepository<PlayerDocument, Long> {
+
+    boolean existsByNicknameIgnoreCase(String nickname);
+
+    boolean existsByNicknameIgnoreCaseAndIdNot(
+            String nickname,
+            Long id
+    );
+
+    Optional<PlayerDocument> findByNicknameIgnoreCase(String nickname);
+
+    Page<PlayerDocument> findByNicknameContainingIgnoreCase(
+            String nickname,
+            Pageable pageable
+    );
+
+    Optional<PlayerDocument> findFirstByOrderByIdDesc();
 }
