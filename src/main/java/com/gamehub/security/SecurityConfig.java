@@ -36,9 +36,9 @@ public class SecurityConfig {
                                 "/api/mysql/players/**", "/api/mysql/teams/**", "/api/mysql/tournaments/**",
                                 "/api/mysql/matches/**", "/api/mysql/games/**", "/api/mysql/coaches/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**",
+                                "/api/mongodb/tournaments/**", "/api/mongodb/matches/**",
                                 "/api/neo4j/ai/**", "/api/neo4j/players/**", "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**")
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**", "/api/neo4j/games/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**", "/api/mysql/patches/**")
                         .hasRole("ADMIN")
