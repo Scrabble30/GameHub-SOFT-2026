@@ -47,6 +47,7 @@ public class TournamentDocument {
         private String name;
         private String city;
         private String country;
+        private Integer capacity;
 
         public VenueSummary() {
         }
@@ -55,12 +56,14 @@ public class TournamentDocument {
                 Long venueId,
                 String name,
                 String city,
-                String country
+                String country,
+                Integer capacity
         ) {
             this.venueId = venueId;
             this.name = name;
             this.city = city;
             this.country = country;
+            this.capacity = capacity;
         }
 
         public Long getVenueId() { return venueId; }
@@ -74,6 +77,9 @@ public class TournamentDocument {
 
         public String getCountry() { return country; }
         public void setCountry(String country) { this.country = country; }
+
+        public Integer getCapacity() { return capacity; }
+        public void setCapacity(Integer capacity) { this.capacity = capacity; }
     }
 
     public static class RegisteredTeam {

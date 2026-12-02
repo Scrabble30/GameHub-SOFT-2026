@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import com.gamehub.entity.document.TournamentDocument;
 import com.gamehub.migrationlogic.MySqlSnapshot;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.id;
+import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.integer;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.string;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.time;
 
@@ -52,7 +53,8 @@ public class TournamentDocumentMapper {
                                         venueId,
                                         string(venue, "name"),
                                         string(venue, "city"),
-                                        string(venue, "country")
+                                        string(venue, "country"),
+                                        integer(venue, "capacity")
                                 )
                         ));
             }
