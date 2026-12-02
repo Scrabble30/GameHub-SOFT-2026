@@ -19,7 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/players")
+@RequestMapping("/api/mysql/players")
 @RequiredArgsConstructor
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class PlayerController {

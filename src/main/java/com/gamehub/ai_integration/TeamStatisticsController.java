@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/players/{playerId}/teams/{teamId}")
+@RequestMapping("/api/mysql/players/{playerId}/teams/{teamId}")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamStatisticsController {
 

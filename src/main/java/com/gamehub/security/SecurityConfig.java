@@ -33,23 +33,27 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
-                                "/api/mongodb/players/**", "/api/mongodb/teams/**", "/api/mongodb/tournaments/**")
+                        .requestMatchers(HttpMethod.GET, "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mongodb/players/**",
+                                "/api/mongodb/teams/**", "/api/mongodb/tournaments/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/venues/**")
+                        .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**")
                         .hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
-                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.POST, "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                                "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
-                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.PUT, "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                                "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
-                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.DELETE, "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                                "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()

@@ -17,7 +17,7 @@ import com.gamehub.dto.MatchDetailsResponse;
 import com.gamehub.service.MatchService;
 
 @RestController
-@RequestMapping("/api/matches")
+@RequestMapping("/api/mysql/matches")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class MatchController {
 
