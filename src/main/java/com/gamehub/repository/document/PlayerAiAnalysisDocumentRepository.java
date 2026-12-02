@@ -6,4 +6,6 @@ import com.gamehub.entity.document.PlayerAiAnalysisDocument;
 
 public interface PlayerAiAnalysisDocumentRepository
         extends MongoRepository<PlayerAiAnalysisDocument, String> {
+
+                boolean existsByPlayerId(Long playerId);
 }
