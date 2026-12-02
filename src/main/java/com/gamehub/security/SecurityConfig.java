@@ -40,13 +40,13 @@ public class SecurityConfig {
                                 "/api/neo4j/ai/**", "/api/neo4j/players/**", "/api/neo4j/teams/**",
                                 "/api/neo4j/tournaments/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**")
+                        .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**", "/api/mysql/patches/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/mysql/players/**", "/api/mysql/teams/**",
                                 "/api/mysql/tournaments/**","/api/mongodb/matches/**", "/api/mysql/matches/**",
-                                "/api/mysql/venues/**",
+                                "/api/mysql/venues/**", "/api/mysql/patches/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
@@ -55,7 +55,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT,
                                 "/api/mysql/players/**", "/api/mysql/teams/**",
                                 "/api/mysql/tournaments/**", "/api/mysql/matches/**",
-                                "/api/mysql/venues/**",
+                                "/api/mysql/venues/**", "/api/mysql/patches/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**","/api/mongodb/matches/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
@@ -64,7 +64,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE,
                                 "/api/mysql/players/**", "/api/mysql/teams/**",
                                 "/api/mysql/tournaments/**", "/api/mysql/matches/**",
-                                "/api/mysql/venues/**",
+                                "/api/mysql/venues/**", "/api/mysql/patches/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**","/api/mongodb/matches/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
