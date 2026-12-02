@@ -34,6 +34,7 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.GET, "/api/cito/**",
                                 "/api/mysql/players/**", "/api/mysql/teams/**", "/api/mysql/tournaments/**",
+                                "/api/mysql/matches/**", "/api/mysql/games/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**",
                                 "/api/neo4j/ai/**", "/api/neo4j/players/**", "/api/neo4j/teams/**",
