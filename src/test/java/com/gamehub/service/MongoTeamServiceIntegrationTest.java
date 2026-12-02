@@ -180,8 +180,7 @@ void shouldRejectDeletingTeamWithPlayerMembershipHistory() {
 
     // Arrange: create a team.
     TeamDto team = teamService.create(
-            new TeamRequestDto("Team With Player", "TWP")
-    );
+            new TeamRequestDto("Team With Player", "TWP"));
 
     // Create a player whose embedded team history references that team.
     PlayerDocument player = new PlayerDocument();
