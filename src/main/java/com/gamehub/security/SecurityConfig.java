@@ -31,17 +31,16 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**")
+                        .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**","/api/mongodb/players/**","/api/mongodb/teams/**","/api/mongodb/tournaments/**")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                       
+
+                        .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**","/api/tournaments/**", "/api/matches/**","/api/mongodb/players/**","/api/mongodb/teams/**","/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                        .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**","/api/tournaments/**", "/api/matches/**","/api/mongodb/players/**","/api/mongodb/teams/**","/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**")
+                        .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**","/api/tournaments/**", "/api/matches/**","/api/mongodb/players/**","/api/mongodb/teams/**","/api/mongodb/tournaments/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()
