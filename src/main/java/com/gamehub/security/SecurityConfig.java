@@ -15,7 +15,9 @@ import org.springframework.security.web.authentication.session.SessionAuthentica
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 
-/** Configures access rules, sessions, and password hashing for the application. */
+/**
+ * Configures access rules, sessions, and password hashing for the application.
+ */
 @Configuration
 public class SecurityConfig {
 
@@ -31,19 +33,23 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/**")
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**")
+                        .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
+                                "/api/mongodb/players/**", "/api/mongodb/teams/**", "/api/mongodb/tournaments/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/venues/**")
                         .hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
+                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**", "/api/venues/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.PUT, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
+                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**", "/api/venues/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**",
-                                "/api/tournaments/**", "/api/matches/**", "/api/venues/**")
+                        .requestMatchers(HttpMethod.DELETE, "/api/players/**", "/api/teams/**", "/api/tournaments/**",
+                                "/api/matches/**", "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**", "/api/venues/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()

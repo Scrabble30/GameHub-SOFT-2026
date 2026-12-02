@@ -5,7 +5,9 @@ import java.util.List;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -91,19 +93,9 @@ public class TournamentService {
             spec = spec.and(TournamentSpecification.startDateGte(filter.startDateGte()));
         }
 
-        if (filter.startDateLte() != null) {
-            spec = spec.and(TournamentSpecification.startDateLte(filter.startDateLte()));
-        }
-
-        if (filter.endDateGte() != null) {
-            spec = spec.and(TournamentSpecification.endDateGte(filter.endDateGte()));
-        }
-
-        if (filter.endDateLte() != null) {
-            spec = spec.and(TournamentSpecification.endDateLte(filter.endDateLte()));
-        }
-
-        return tournamentRepository.findAll(spec, pageable)
+                Pageable sortedPage = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
+                        Sort.by(Sort.Direction.ASC, "id"));
+                return tournamentRepository.findAll(spec, sortedPage)
                 .map(tournamentMapper::toResponse);
     }
 

@@ -1,13 +1,11 @@
 package com.gamehub.migrationlogic.documentdb.documentmappers;
 
-import com.gamehub.migrationlogic.MySqlSnapshot;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
-import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.*;
+
 import com.gamehub.entity.document.TournamentDocument;
 import com.gamehub.migrationlogic.MySqlSnapshot;
-import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.date;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.id;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.string;
 import static com.gamehub.migrationlogic.documentdb.documentmappers.SnapshotValues.time;
@@ -35,11 +33,11 @@ public class TournamentDocumentMapper {
 
             TournamentDocument tournament = new TournamentDocument(
                     tournamentId,
-                    string(row, "name"),
-                    date(row, "start_date"),
-                    date(row, "end_date"),
-                    time(row, "created_at"),
-                    teams
+                         string(row, "name"),
+                        time(row, "start_date"),
+                        time(row, "end_date"),
+                        time(row, "created_at"),
+                         teams
             );
 
             tournament.setVenueId(venueId);

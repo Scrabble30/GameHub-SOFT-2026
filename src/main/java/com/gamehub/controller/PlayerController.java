@@ -10,6 +10,7 @@ import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.service.PlayerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -43,6 +44,7 @@ public class PlayerController {
         return ResponseEntity.ok(playerService.getByNickname(nickname.trim()));
     }
 
+    @Operation(summary = "Get a player's team history")
     @GetMapping("/{id}/teams")
     public ResponseEntity<PlayerTeamHistory> getTeamHistory(@PathVariable Long id) {
         return ResponseEntity.ok(playerService.getTeamHistory(id));
@@ -50,7 +52,9 @@ public class PlayerController {
 
     @Operation(summary = "List players")
     @GetMapping
-    public ResponseEntity<Page<PlayerResponse>> getAll(@ModelAttribute PlayerFilter filter, @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+    public ResponseEntity<Page<PlayerResponse>> getAll(
+            @ParameterObject @ModelAttribute PlayerFilter filter,
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return ResponseEntity.ok(playerService.getAll(filter, pageable));
     }
 
