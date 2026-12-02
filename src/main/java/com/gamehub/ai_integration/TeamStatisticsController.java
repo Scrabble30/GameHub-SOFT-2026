@@ -1,5 +1,6 @@
 package com.gamehub.ai_integration;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 
@@ -19,6 +20,7 @@ public class TeamStatisticsController {
         this.statisticsService = statisticsService;
     }
 
+    @Operation(summary = "Get statistics for a player's team")
     @GetMapping("/statistics")
     public List<TeamStatisticsService.PlayerStatistics> getStatistics(
             @PathVariable Long playerId, @PathVariable Long teamId) {
