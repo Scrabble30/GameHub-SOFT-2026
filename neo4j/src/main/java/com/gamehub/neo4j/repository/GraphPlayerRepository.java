@@ -1,24 +1,21 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
-import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerFilter;
+import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerStatisticsResponse;
+import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.exception.ResourceConflictException;
 import com.gamehub.exception.ResourceNotFoundException;
 import java.math.BigDecimal;
 import java.util.HashMap;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import com.gamehub.dto.PlayerTeamHistory;
 import java.util.Map;
 import java.util.Optional;
 import org.neo4j.driver.Driver;
+import org.neo4j.driver.Record;
 import org.neo4j.driver.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -32,20 +29,25 @@ public class GraphPlayerRepository {
     }
 
     public Optional<PlayerResponse> findById(long id) {
+        String query = """
+                MATCH (p:Player {id: $id})
+                RETURN p.id AS id, p.nickname AS nickname
+                """;
         try (var session = driver.session()) {
-            return session.executeRead(tx -> tx.run(
-                    "MATCH (p:Player {id: $id}) RETURN p.id AS id, p.nickname AS nickname",
-                    Map.of("id", id)).list(row -> new PlayerResponse(row.get("id").asLong(),
-                    row.get("nickname").asString())).stream().findFirst());
+            return session.executeRead(tx -> tx.run(query, Map.of("id", id))
+                    .list(GraphPlayerRepository::toPlayerResponse).stream().findFirst());
         }
     }
 
     public Optional<PlayerResponse> findByNickname(String nickname) {
+        String query = """
+                MATCH (p:Player)
+                WHERE toLower(p.nickname) = toLower($nickname)
+                RETURN p.id AS id, p.nickname AS nickname
+                """;
         try (var session = driver.session()) {
-            return session.executeRead(tx -> tx.run(
-                    "MATCH (p:Player) WHERE toLower(p.nickname) = toLower($nickname) RETURN p.id AS id, p.nickname AS nickname",
-                    Map.of("nickname", nickname)).list(row -> new PlayerResponse(row.get("id").asLong(),
-                    row.get("nickname").asString())).stream().findFirst());
+            return session.executeRead(tx -> tx.run(query, Map.of("nickname", nickname))
+                    .list(GraphPlayerRepository::toPlayerResponse).stream().findFirst());
         }
     }
 
@@ -68,7 +70,8 @@ public class GraphPlayerRepository {
     public Page<PlayerResponse> findAll(PlayerFilter filter, Pageable pageable) {
         var params = new HashMap<String, Object>();
         params.put("nickname", filter.nickname() == null || filter.nickname().isBlank() ? null : filter.nickname());
-        params.put("skip", pageable.getOffset()); params.put("limit", pageable.getPageSize());
+        params.put("skip", pageable.getOffset());
+        params.put("limit", pageable.getPageSize());
         String order = GraphSort.orderBy(pageable.getSort(), Map.of("id", "id", "nickname", "nickname", "createdAt", "createdAt"));
         String where = " WHERE $nickname IS NULL OR toLower(p.nickname) CONTAINS toLower($nickname) ";
         try (var session = driver.session()) {
@@ -76,7 +79,7 @@ public class GraphPlayerRepository {
                 long count = tx.run("MATCH (p:Player) " + where + " RETURN count(p) AS total", params).single().get("total").asLong();
                 var rows = tx.run("MATCH (p:Player) " + where +
                     " RETURN p.id AS id, p.nickname AS nickname, p.created_at AS createdAt ORDER BY " + order + " SKIP $skip LIMIT $limit", params)
-                    .list(r -> new PlayerResponse(r.get("id").asLong(), r.get("nickname").asString()));
+                    .list(GraphPlayerRepository::toPlayerResponse);
                 return new PageImpl<>(rows, pageable, count);
             });
         }
@@ -145,5 +148,9 @@ public class GraphPlayerRepository {
         var leftAt = value.get("leftAt");
         return new PlayerTeamHistory.Membership(value.get("id").asLong(), value.get("name").asString(),
                 value.get("joinedAt").asLocalDateTime(), leftAt.isNull() ? null : leftAt.asLocalDateTime());
+    }
+
+    private static PlayerResponse toPlayerResponse(Record row) {
+        return new PlayerResponse(row.get("id").asLong(), row.get("nickname").asString());
     }
 }

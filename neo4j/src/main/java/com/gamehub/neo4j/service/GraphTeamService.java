@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.service;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.repository.GraphTeamRepository;
 
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamPlayerHistory;
@@ -26,11 +24,21 @@ public class GraphTeamService {
                 .orElseThrow(() -> new ResourceNotFoundException("Team with id " + id + " not found."));
     }
 
-    public Page<TeamDto> getAll(TeamFilter filter, Pageable pageable) { return teams.findAll(filter, pageable); }
-    public TeamDto create(TeamRequestDto request) { return teams.create(request); }
-    public TeamDto update(long id, TeamRequestDto request) { return teams.update(id, request); }
-    public void delete(long id) { teams.delete(id); }
-    public TeamPlayerHistory.Membership addPlayer(long teamId, long playerId) { return teams.addPlayer(teamId, playerId); }
+    public Page<TeamDto> getAll(TeamFilter filter, Pageable pageable) {
+        return teams.findAll(filter, pageable);
+    }
+    public TeamDto create(TeamRequestDto request) {
+        return teams.create(request);
+    }
+    public TeamDto update(long id, TeamRequestDto request) {
+        return teams.update(id, request);
+    }
+    public void delete(long id) {
+        teams.delete(id);
+    }
+    public TeamPlayerHistory.Membership addPlayer(long teamId, long playerId) {
+        return teams.addPlayer(teamId, playerId);
+    }
 
     public TeamPlayerHistory getPlayerHistory(long id) {
         return teams.findPlayerHistory(id)

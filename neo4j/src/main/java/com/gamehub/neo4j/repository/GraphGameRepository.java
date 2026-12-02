@@ -1,9 +1,5 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
 import com.gamehub.dto.PlayerGameItemResponse;
 import com.gamehub.dto.PlayerGameStatsResponse;
 import org.neo4j.driver.Driver;
@@ -15,7 +11,9 @@ import java.util.Optional;
 @Repository
 public class GraphGameRepository {
     private final Driver driver;
-    public GraphGameRepository(Driver driver) { this.driver = driver; }
+    public GraphGameRepository(Driver driver) {
+        this.driver = driver;
+    }
 
     public Optional<PlayerGameStatsResponse> findStats(long gameId, long playerId) {
         String query = """

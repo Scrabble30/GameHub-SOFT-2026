@@ -1,9 +1,5 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
 import java.util.function.Function;
 import org.neo4j.driver.Driver;
 import org.neo4j.driver.TransactionContext;
@@ -15,7 +11,9 @@ public class GraphCrudSupport {
     private final Driver driver;
     private volatile boolean constraintReady;
 
-    public GraphCrudSupport(Driver driver) { this.driver = driver; }
+    public GraphCrudSupport(Driver driver) {
+        this.driver = driver;
+    }
 
     public <T> T write(Function<TransactionContext, T> action) {
         ensureConstraint();

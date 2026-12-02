@@ -1,9 +1,5 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Optional;
@@ -13,7 +9,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class GraphAiRepository {
     private final Driver driver;
-    public GraphAiRepository(Driver driver) { this.driver = driver; }
+    public GraphAiRepository(Driver driver) {
+        this.driver = driver;
+    }
 
     public Optional<SavedAnalysis> find(long playerId, long teamId) {
         String query = """

@@ -1,9 +1,5 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamRequestDto;
@@ -129,7 +125,9 @@ public class GraphTeamRepository {
             if (!tx.run("MATCH (t:Team {id:$teamId}) RETURN t.id", params).hasNext())
                 throw new ResourceNotFoundException("Team with id " + teamId + " not found.");
             var player = tx.run("MATCH (p:Player {id:$playerId}) RETURN p.nickname AS nickname", params);
-            if (!player.hasNext()) throw new ResourceNotFoundException("Player with id " + playerId + " not found.");
+            if (!player.hasNext()) {
+                throw new ResourceNotFoundException("Player with id " + playerId + " not found.");
+            }
             String nickname = player.single().get("nickname").asString();
             if (tx.run("MATCH (:Player {id:$playerId})-[m:MEMBER_OF]->(:Team {id:$teamId}) WHERE m.left_at IS NULL RETURN count(m) AS n", params).single().get("n").asLong() > 0)
                 throw new ResourceConflictException("Player is already an active member of this team.");

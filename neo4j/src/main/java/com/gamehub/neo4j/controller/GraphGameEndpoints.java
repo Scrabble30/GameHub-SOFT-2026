@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.controller;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.service.GraphGameService;
 
 import com.gamehub.dto.PlayerGameItemResponse;
 import com.gamehub.dto.PlayerGameStatsResponse;
@@ -16,7 +14,9 @@ import java.util.List;
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphGameEndpoints {
     private final GraphGameService games;
-    public GraphGameEndpoints(GraphGameService games) { this.games = games; }
+    public GraphGameEndpoints(GraphGameService games) {
+        this.games = games;
+    }
 
     @Operation(summary = "Get Neo4j player statistics for a game")
     @GetMapping("/{gameId}/players/{playerId}/stats")

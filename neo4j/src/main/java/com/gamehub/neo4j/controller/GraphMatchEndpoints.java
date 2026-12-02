@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.controller;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.service.GraphMatchService;
 
 import com.gamehub.dto.GameResultRequest;
 import com.gamehub.dto.MatchDetailsResponse;
@@ -17,7 +15,9 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphMatchEndpoints {
     private final GraphMatchService matches;
-    public GraphMatchEndpoints(GraphMatchService matches) { this.matches = matches; }
+    public GraphMatchEndpoints(GraphMatchService matches) {
+        this.matches = matches;
+    }
 
     @Operation(summary = "List Neo4j matches")
     @GetMapping

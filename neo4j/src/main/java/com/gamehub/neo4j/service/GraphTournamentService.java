@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.service;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.repository.GraphTournamentRepository;
 
 import com.gamehub.dto.TournamentFilter;
 import com.gamehub.dto.TournamentRequest;
@@ -21,7 +19,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class GraphTournamentService {
     private final GraphTournamentRepository tournaments;
-    public GraphTournamentService(GraphTournamentRepository tournaments) { this.tournaments = tournaments; }
+    public GraphTournamentService(GraphTournamentRepository tournaments) {
+        this.tournaments = tournaments;
+    }
     private void validate(TournamentRequest request) {
         if (request.name() == null || request.name().isBlank() || request.name().length() > 200)
             throw new BusinessValidationException("A tournament name of at most 200 characters is required.");
@@ -30,13 +30,21 @@ public class GraphTournamentService {
     }
     public TournamentResponse create(TournamentRequest request) { validate(request); return tournaments.create(request); }
     public TournamentResponse update(long id, TournamentRequest request) { validate(request); return tournaments.update(id,request); }
-    public void delete(long id) { tournaments.delete(id); }
-    public MatchResponse scheduleMatch(long id, MatchRequest request) { return tournaments.scheduleMatch(id, request); }
-    public TournamentTeamResponse registerTeam(long id, long teamId) { return tournaments.registerTeam(id, teamId); }
+    public void delete(long id) {
+        tournaments.delete(id);
+    }
+    public MatchResponse scheduleMatch(long id, MatchRequest request) {
+        return tournaments.scheduleMatch(id, request);
+    }
+    public TournamentTeamResponse registerTeam(long id, long teamId) {
+        return tournaments.registerTeam(id, teamId);
+    }
     public TournamentResponse getById(long id) {
         return tournaments.findById(id).orElseThrow(() -> new ResourceNotFoundException("Tournament with id " + id + " not found."));
     }
-    public Page<TournamentResponse> getAll(TournamentFilter filter, Pageable pageable) { return tournaments.findAll(filter,pageable); }
+    public Page<TournamentResponse> getAll(TournamentFilter filter, Pageable pageable) {
+        return tournaments.findAll(filter,pageable);
+    }
     public List<TournamentStandingResponse> getStandings(long id) {
         getById(id);
         return tournaments.standings(id);

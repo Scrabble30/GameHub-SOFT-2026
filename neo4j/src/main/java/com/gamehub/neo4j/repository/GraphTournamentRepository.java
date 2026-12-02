@@ -1,9 +1,5 @@
 package com.gamehub.neo4j.repository;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
-
 import com.gamehub.dto.TournamentFilter;
 import com.gamehub.dto.TournamentRequest;
 import com.gamehub.dto.TournamentTeamResponse;
@@ -116,7 +112,9 @@ public class GraphTournamentRepository {
             params.put("id",id); params.put("name",request.name().trim());
             params.put("start",request.startDate()); params.put("end",request.endDate());
             var result = tx.run("MATCH (t:Tournament {id:$id}) SET t.name=$name, t.start_date=$start, t.end_date=$end" + PROJECTION, params);
-            if (!result.hasNext()) throw new ResourceNotFoundException("Tournament with id " + id + " not found.");
+            if (!result.hasNext()) {
+                throw new ResourceNotFoundException("Tournament with id " + id + " not found.");
+            }
             return map(result.single());
         });
     }
@@ -135,10 +133,14 @@ public class GraphTournamentRepository {
         return crud.write(tx -> {
             Map<String,Object> params = Map.of("tournamentId",tournamentId,"teamId",teamId);
             var t = tx.run("MATCH (t:Tournament {id:$tournamentId}) RETURN t.name AS name",params);
-            if (!t.hasNext()) throw new ResourceNotFoundException("Tournament with id " + tournamentId + " not found.");
+            if (!t.hasNext()) {
+                throw new ResourceNotFoundException("Tournament with id " + tournamentId + " not found.");
+            }
             String tournamentName = t.single().get("name").asString();
             var team = tx.run("MATCH (t:Team {id:$teamId}) RETURN t.name AS name",params);
-            if (!team.hasNext()) throw new ResourceNotFoundException("Team with id " + teamId + " not found.");
+            if (!team.hasNext()) {
+                throw new ResourceNotFoundException("Team with id " + teamId + " not found.");
+            }
             String teamName = team.single().get("name").asString();
             if (tx.run("MATCH (:Team {id:$teamId})-[r:REGISTERED_FOR]->(:Tournament {id:$tournamentId}) RETURN count(r) AS n",params).single().get("n").asLong() > 0)
                 throw new ResourceConflictException("Team is already registered");
@@ -156,12 +158,18 @@ public class GraphTournamentRepository {
                 throw new ResourceNotFoundException("Tournament with id " + tournamentId + " not found.");
             if (request.teamAId() == null || request.teamBId() == null || request.format() == null)
                 throw new BusinessValidationException("Both teams and the match format are required.");
-            if (request.teamAId().equals(request.teamBId())) throw new BusinessValidationException("A team cannot play against itself");
+            if (request.teamAId().equals(request.teamBId())) {
+                throw new BusinessValidationException("A team cannot play against itself");
+            }
             var teams = tx.run("MATCH (a:Team {id:$a}), (b:Team {id:$b}) RETURN a.name AS aName, b.name AS bName",params);
-            if (!teams.hasNext()) throw new ResourceNotFoundException("A selected team was not found.");
+            if (!teams.hasNext()) {
+                throw new ResourceNotFoundException("A selected team was not found.");
+            }
             var names = teams.single(); String aName = names.get("aName").asString(), bName = names.get("bName").asString();
             long registered = tx.run("MATCH (team:Team)-[:REGISTERED_FOR]->(:Tournament {id:$tournamentId}) WHERE team.id IN [$a,$b] RETURN count(DISTINCT team) AS n",params).single().get("n").asLong();
-            if (registered != 2) throw new BusinessValidationException("Both teams must be registered in this tournament.");
+            if (registered != 2) {
+                throw new BusinessValidationException("Both teams must be registered in this tournament.");
+            }
             long id = tx.run("""
                 MATCH (lock:GameHubCrudLock {id:'players-and-teams'}) OPTIONAL MATCH (m:Match)
                 WITH lock, coalesce(max(m.id),0) AS highest

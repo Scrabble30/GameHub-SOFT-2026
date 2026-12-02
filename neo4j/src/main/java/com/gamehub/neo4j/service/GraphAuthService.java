@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.service;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.repository.GraphUserRepository;
 
 import java.util.Locale;
 import java.nio.charset.StandardCharsets;

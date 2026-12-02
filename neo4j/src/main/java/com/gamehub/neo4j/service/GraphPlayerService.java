@@ -30,10 +30,18 @@ public class GraphPlayerService {
                 .orElseThrow(() -> new ResourceNotFoundException("Player not found: " + nickname.trim()));
     }
 
-    public Page<PlayerResponse> getAll(PlayerFilter filter, Pageable pageable) { return players.findAll(filter, pageable); }
-    public PlayerResponse create(PlayerRequest request) { return players.create(request.nickname()); }
-    public PlayerResponse update(long id, PlayerRequest request) { return players.update(id, request.nickname()); }
-    public void delete(long id) { players.delete(id); }
+    public Page<PlayerResponse> getAll(PlayerFilter filter, Pageable pageable) {
+        return players.findAll(filter, pageable);
+    }
+    public PlayerResponse create(PlayerRequest request) {
+        return players.create(request.nickname());
+    }
+    public PlayerResponse update(long id, PlayerRequest request) {
+        return players.update(id, request.nickname());
+    }
+    public void delete(long id) {
+        players.delete(id);
+    }
     public PlayerStatisticsResponse getStatistics(long id) {
         getById(id);
         return players.findStatistics(id).orElseThrow(() -> new ResourceNotFoundException("No statistics available for player with id " + id + "."));

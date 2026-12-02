@@ -1,8 +1,6 @@
 package com.gamehub.neo4j.controller;
 
-import com.gamehub.neo4j.controller.*;
-import com.gamehub.neo4j.service.*;
-import com.gamehub.neo4j.repository.*;
+import com.gamehub.neo4j.service.GraphAuthService;
 
 import com.gamehub.dto.AuthenticatedUserResponse;
 import com.gamehub.dto.LoginRequest;
