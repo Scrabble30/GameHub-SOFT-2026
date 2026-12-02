@@ -1,24 +1,40 @@
-package com.gamehub.repository.graph;
+package com.gamehub.neo4j;
 
+import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerTeamHistory;
+import java.util.Map;
+import java.util.Optional;
 import org.neo4j.driver.Driver;
 import org.neo4j.driver.Value;
 import org.springframework.stereotype.Repository;
 
-import java.util.Map;
-import java.util.Optional;
-
 @Repository
-public class PlayerTeamHistoryReaderImpl implements PlayerTeamHistoryReader {
+public class GraphPlayerRepository {
     private final Driver driver;
 
-    public PlayerTeamHistoryReaderImpl(Driver driver) {
+    public GraphPlayerRepository(Driver driver) {
         this.driver = driver;
     }
 
-    @Override
+    public Optional<PlayerResponse> findById(long id) {
+        try (var session = driver.session()) {
+            return session.executeRead(tx -> tx.run(
+                    "MATCH (p:Player {id: $id}) RETURN p.id AS id, p.nickname AS nickname",
+                    Map.of("id", id)).list(row -> new PlayerResponse(row.get("id").asLong(),
+                    row.get("nickname").asString())).stream().findFirst());
+        }
+    }
+
+    public Optional<PlayerResponse> findByNickname(String nickname) {
+        try (var session = driver.session()) {
+            return session.executeRead(tx -> tx.run(
+                    "MATCH (p:Player) WHERE toLower(p.nickname) = toLower($nickname) RETURN p.id AS id, p.nickname AS nickname",
+                    Map.of("nickname", nickname)).list(row -> new PlayerResponse(row.get("id").asLong(),
+                    row.get("nickname").asString())).stream().findFirst());
+        }
+    }
+
     public Optional<PlayerTeamHistory> findTeamHistory(long playerId) {
-        // OPTIONAL MATCH also returns players who have never joined a team.
         String query = """
                 MATCH (p:Player {id: $playerId})
                 OPTIONAL MATCH (p)-[m:MEMBER_OF]->(t:Team)
@@ -29,7 +45,7 @@ public class PlayerTeamHistoryReaderImpl implements PlayerTeamHistoryReader {
         try (var session = driver.session()) {
             return session.executeRead(tx -> tx.run(query, Map.of("playerId", playerId))
                     .list(row -> new PlayerTeamHistory(playerId, row.get("nickname").asString(),
-                            row.get("memberships").asList(PlayerTeamHistoryReaderImpl::membership)))
+                            row.get("memberships").asList(GraphPlayerRepository::membership)))
                     .stream().findFirst());
         }
     }

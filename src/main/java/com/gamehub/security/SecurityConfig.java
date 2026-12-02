@@ -24,15 +24,24 @@ public class SecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login")
+                        .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login",
+                                "/api/graph/auth/login", "/api/graph/auth/register")
                         .permitAll()
                         .requestMatchers("/api/auth/me", "/api/auth/logout")
                         .authenticated()
 
-                        .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/**")
+                        .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/ai/**", "/api/graph/players/**",
+                                "/api/graph/teams/**", "/api/graph/tournaments/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/players/**", "/api/teams/**", "/api/tournaments/**")
                         .permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/api/graph/players/**", "/api/graph/teams/**",
+                                "/api/graph/tournaments/**", "/api/graph/matches/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/graph/players/**", "/api/graph/teams/**",
+                                "/api/graph/tournaments/**", "/api/graph/matches/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/graph/players/**", "/api/graph/teams/**",
+                                "/api/graph/tournaments/**", "/api/graph/matches/**").hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.POST, "/api/players/**", "/api/teams/**",
                                 "/api/tournaments/**", "/api/matches/**")
