@@ -108,8 +108,8 @@ Afterwards, start the backend again with the command from step 5.
 
 ## 7. Check the installation
 
-- **GameHub and MySQL.** Open the [login page](http://localhost:8080/login.html), select **Create account**, register with an email and a password of at least eight characters, then sign in. Open the [player list](http://localhost:8080/api/players) in the same browser. The response should contain player records. Open the [home page](http://localhost:8080/) to use the frontend.
-- **Neo4j (after the optional migration).** Open [Neo4j Browser](http://localhost:7474), enter your Neo4j credentials and run `MATCH p = (:Player)-[:MEMBER_OF]->(:Team) RETURN p LIMIT 10`. The sample data should show players connected to teams. In the browser where you signed in to GameHub, open [player 9's team history](http://localhost:8080/api/graph/players/9/teams) to check the backend connection. Use a current player ID if you changed the sample data.
+- **GameHub and MySQL.** Open the [login page](http://localhost:8080/login.html), select **Create account**, register with an email and a password of at least eight characters, then sign in. Open the [player list](http://localhost:8080/api/mysql/players) in the same browser. The response should contain player records. Open the [home page](http://localhost:8080/) to use the frontend.
+- **Neo4j (after the optional migration).** Open [Neo4j Browser](http://localhost:7474), enter your Neo4j credentials and run `MATCH p = (:Player)-[:MEMBER_OF]->(:Team) RETURN p LIMIT 10`. The sample data should show players connected to teams. In the browser where you signed in to GameHub, open [player 9's team history](http://localhost:8080/api/neo4j/players/9/teams) to check the backend connection. Use a current player ID if you changed the sample data.
 - **MongoDB (after the optional migration).** The [MongoDB migration section](README.md#mongodb-migration) in the README shows how to inspect the migrated collections with `mongosh`.
 
 ## 8. Stop and restart

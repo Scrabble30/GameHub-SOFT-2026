@@ -27,9 +27,9 @@ form.addEventListener("submit", async (event) => {
     form.closest("main").classList.add("lookup-active");
     setLoading(true);
     try {
-        const player = await getJson(`/api/players/lookup?nickname=${encodeURIComponent(nickname)}`);
+        const player = await getJson(`/api/mysql/players/lookup?nickname=${encodeURIComponent(nickname)}`);
         if (!player) throw new Error("Player not found in the GameHub database.");
-        const stats = await getJson(`/api/players/${encodeURIComponent(player.id)}/statistics`);
+        const stats = await getJson(`/api/mysql/players/${encodeURIComponent(player.id)}/statistics`);
         if (!stats) throw new Error(`No statistics are available for ${player.nickname} yet.`);
         renderPlayer(player.nickname, stats);
         result.hidden = false;

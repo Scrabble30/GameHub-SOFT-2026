@@ -10,5 +10,6 @@ public record TournamentRequest(
     @Size(max = 200, message = "Name must be at most 200 characters")
     String name,
     LocalDateTime startDate,
-    LocalDateTime endDate
+    LocalDateTime endDate,
+    Long venueId
 ) {}

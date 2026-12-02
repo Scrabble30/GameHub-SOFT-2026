@@ -28,6 +28,7 @@ import com.gamehub.dto.TournamentRequest;
 import com.gamehub.dto.TournamentResponse;
 import com.gamehub.dto.TournamentStandingResponse;
 import com.gamehub.dto.TournamentTeamResponse;
+import com.gamehub.dto.VenueResponse;
 import com.gamehub.entity.document.MatchDocument;
 import com.gamehub.entity.document.TeamDocument;
 import com.gamehub.entity.document.TournamentDocument;
@@ -226,12 +227,22 @@ public class MongoTournamentService {
 
     // Convert a MongoDB document into the API response DTO.
     private TournamentResponse toResponse(TournamentDocument tournament) {
+        TournamentDocument.VenueSummary venue = tournament.getVenue();
+
         return new TournamentResponse(
                 tournament.getId(),
                 tournament.getName(),
                 tournament.getStartDate(),
                 tournament.getEndDate(),
-                tournament.getCreatedAt()
+                tournament.getCreatedAt(),
+                venue == null
+                        ? null
+                        : new VenueResponse(
+                                venue.getVenueId(),
+                                venue.getName(),
+                                venue.getCity(),
+                                venue.getCountry(),
+                                venue.getCapacity())
         );
     }
 

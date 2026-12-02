@@ -38,7 +38,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/tournaments")
+@RequestMapping("/api/mysql/tournaments")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TournamentController {
 
@@ -52,7 +52,7 @@ public class TournamentController {
         TournamentResponse response = tournamentService.createTournament(request);
 
         return ResponseEntity
-                .created(URI.create("/api/tournaments/" + response.id()))
+                .created(URI.create("/api/mysql/tournaments/" + response.id()))
                 .body(response);
     }
 

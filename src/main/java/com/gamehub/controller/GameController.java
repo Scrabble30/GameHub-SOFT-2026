@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/games")
+@RequestMapping("/api/mysql/games")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class GameController {
 

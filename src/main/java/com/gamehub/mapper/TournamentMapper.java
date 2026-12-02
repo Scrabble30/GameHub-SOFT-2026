@@ -6,8 +6,13 @@ import com.gamehub.dto.TournamentRequest;
 import com.gamehub.dto.TournamentResponse;
 import com.gamehub.entity.jpa.Tournament;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class TournamentMapper {
+
+    private final VenueMapper venueMapper;
 
     public Tournament toEntity(TournamentRequest request) {
         return Tournament.builder()
@@ -23,6 +28,9 @@ public class TournamentMapper {
                 tournament.getName(),
                 tournament.getStartDate(),
                 tournament.getEndDate(),
-                tournament.getCreatedAt());
+                tournament.getCreatedAt(),
+                tournament.getVenue() == null
+                        ? null
+                        : venueMapper.toResponse(tournament.getVenue()));
     }
 }

@@ -32,7 +32,7 @@ import com.gamehub.service.TeamService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/teams")
+@RequestMapping("/api/mysql/teams")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamController {
     private final TeamService teamService;
@@ -75,7 +75,7 @@ public class TeamController {
     @PostMapping
     public ResponseEntity<TeamDto> createTeam(@Valid @RequestBody TeamRequestDto dto) {
         TeamDto team = teamService.create(dto);
-        return ResponseEntity.created(URI.create("/api/teams/" + team.id())).body(team);
+        return ResponseEntity.created(URI.create("/api/mysql/teams/" + team.id())).body(team);
     }
 
     // Replace the team's editable fields.

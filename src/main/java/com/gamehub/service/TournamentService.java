@@ -23,6 +23,7 @@ import com.gamehub.entity.jpa.Match;
 import com.gamehub.entity.jpa.Team;
 import com.gamehub.entity.jpa.Tournament;
 import com.gamehub.entity.jpa.TournamentTeam;
+import com.gamehub.entity.jpa.Venue;
 import com.gamehub.enums.MatchStatus;
 import com.gamehub.exception.BusinessValidationException;
 import com.gamehub.exception.ResourceConflictException;
@@ -32,6 +33,7 @@ import com.gamehub.repository.jpa.MatchRepository;
 import com.gamehub.repository.jpa.TeamRepository;
 import com.gamehub.repository.jpa.TournamentRepository;
 import com.gamehub.repository.jpa.TournamentTeamRepository;
+import com.gamehub.repository.jpa.VenueRepository;
 import com.gamehub.specification.TournamentSpecification;
 
 import lombok.RequiredArgsConstructor;
@@ -46,11 +48,13 @@ public class TournamentService {
     private final MatchRepository matchRepository;
     private final JdbcTemplate jdbcTemplate;
     private final TournamentMapper tournamentMapper;
+    private final VenueRepository venueRepository;
 
     public TournamentResponse createTournament(TournamentRequest request) {
                 validateTournamentDates(request);
 
         Tournament tournament = tournamentMapper.toEntity(request);
+        tournament.setVenue(resolveVenue(request.venueId()));
         Tournament savedTournament = tournamentRepository.save(tournament);
 
         return tournamentMapper.toResponse(savedTournament);
@@ -67,6 +71,7 @@ public class TournamentService {
                 tournament.setName(request.name().trim());
                 tournament.setStartDate(request.startDate());
                 tournament.setEndDate(request.endDate());
+                tournament.setVenue(resolveVenue(request.venueId()));
                 return tournamentMapper.toResponse(tournamentRepository.saveAndFlush(tournament));
         }
 
@@ -206,6 +211,15 @@ public class TournamentService {
 
         return tournamentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Tournament with id " + id + " not found."));
+    }
+
+    private Venue resolveVenue(Long venueId) {
+        if (venueId == null) {
+            return null;
+        }
+
+        return venueRepository.findById(venueId)
+                .orElseThrow(() -> new ResourceNotFoundException("Venue with id " + venueId + " not found."));
     }
 
         private void validateTournamentDates(TournamentRequest request) {

@@ -222,48 +222,48 @@ The backend includes relational database functionality for managing players, tea
 
 ### Player endpoints
 
-The player API is available under `/api/players`:
+The player API is available under `/api/mysql/players`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/players` | Returns players with pagination, sorting and filtering support. |
-| `GET` | `/api/players/{id}` | Returns one player. |
-| `GET` | `/api/players/{id}/statistics` | Returns aggregated career statistics (games played, wins, losses, win rate). |
-| `POST` | `/api/players` | Creates a player. |
-| `PUT` | `/api/players/{id}` | Updates a player. |
-| `DELETE` | `/api/players/{id}` | Deletes a player. |
+| `GET` | `/api/mysql/players` | Returns players with pagination, sorting and filtering support. |
+| `GET` | `/api/mysql/players/{id}` | Returns one player. |
+| `GET` | `/api/mysql/players/{id}/statistics` | Returns aggregated career statistics (games played, wins, losses, win rate). |
+| `POST` | `/api/mysql/players` | Creates a player. |
+| `PUT` | `/api/mysql/players/{id}` | Updates a player. |
+| `DELETE` | `/api/mysql/players/{id}` | Deletes a player. |
 
 ### Team endpoints
 
-The team API is available under `/api/teams`:
+The team API is available under `/api/mysql/teams`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/teams` | Returns teams with pagination, sorting and filtering support. |
-| `GET` | `/api/teams/{id}` | Returns one team. |
-| `POST` | `/api/teams` | Creates a team. |
-| `PUT` | `/api/teams/{id}` | Updates a team. |
-| `DELETE` | `/api/teams/{id}` | Deletes a team. |
+| `GET` | `/api/mysql/teams` | Returns teams with pagination, sorting and filtering support. |
+| `GET` | `/api/mysql/teams/{id}` | Returns one team. |
+| `POST` | `/api/mysql/teams` | Creates a team. |
+| `PUT` | `/api/mysql/teams/{id}` | Updates a team. |
+| `DELETE` | `/api/mysql/teams/{id}` | Deletes a team. |
 
 ### Tournament and match endpoints
 
-Tournament management is available under `/api/tournaments`:
+Tournament management is available under `/api/mysql/tournaments`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `POST` | `/api/tournaments` | Creates a tournament. |
-| `GET` | `/api/tournaments` | Returns tournaments with pagination, sorting and filtering support. |
-| `GET` | `/api/tournaments/{id}` | Returns one tournament. |
-| `POST` | `/api/tournaments/{id}/teams/{teamId}` | Registers an existing team in a tournament. |
-| `POST` | `/api/tournaments/{id}/matches` | Schedules a match between two teams registered in the tournament. |
-| `GET` | `/api/tournaments/{id}/standings` | Returns the current tournament standings. |
+| `POST` | `/api/mysql/tournaments` | Creates a tournament. |
+| `GET` | `/api/mysql/tournaments` | Returns tournaments with pagination, sorting and filtering support. |
+| `GET` | `/api/mysql/tournaments/{id}` | Returns one tournament. |
+| `POST` | `/api/mysql/tournaments/{id}/teams/{teamId}` | Registers an existing team in a tournament. |
+| `POST` | `/api/mysql/tournaments/{id}/matches` | Schedules a match between two teams registered in the tournament. |
+| `GET` | `/api/mysql/tournaments/{id}/standings` | Returns the current tournament standings. |
 
-Game results are submitted through `POST /api/matches/{id}/games/results`. The request records an individual game's number, winning team and start/end times. The database procedure updates the match status and determines the series winner when enough games have been completed.
+Game results are submitted through `POST /api/mysql/matches/{id}/games/results`. The request records an individual game's number, winning team and start/end times. The database procedure updates the match status and determines the series winner when enough games have been completed.
 
 For example, tournament standings can be requested with:
 
 ```http
-GET /api/tournaments/1/standings
+GET /api/mysql/tournaments/1/standings
 ```
 
 ### MySQL stored procedures, functions, triggers and views

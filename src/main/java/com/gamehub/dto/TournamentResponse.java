@@ -7,5 +7,6 @@ public record TournamentResponse(
         String name,
         LocalDateTime startDate,
         LocalDateTime endDate,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        VenueResponse venue
 ) {}
