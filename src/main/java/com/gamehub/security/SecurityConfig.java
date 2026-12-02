@@ -26,34 +26,48 @@ public class SecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login")
+                        .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login",
+                                "/api/neo4j/auth/login", "/api/neo4j/auth/register")
                         .permitAll()
                         .requestMatchers("/api/auth/me", "/api/auth/logout")
                         .authenticated()
 
-                        .requestMatchers(HttpMethod.GET, "/api/cito/**", "/api/graph/**")
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/mysql/players/**", "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**", "/api/mongodb/players/**",
-                                "/api/mongodb/teams/**", "/api/mongodb/tournaments/**")
+                        .requestMatchers(HttpMethod.GET, "/api/cito/**",
+                                "/api/mysql/players/**", "/api/mysql/teams/**", "/api/mysql/tournaments/**",
+                                "/api/mongodb/players/**", "/api/mongodb/teams/**",
+                                "/api/mongodb/tournaments/**",
+                                "/api/neo4j/ai/**", "/api/neo4j/players/**", "/api/neo4j/teams/**",
+                                "/api/neo4j/tournaments/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**")
                         .hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.POST, "/api/mysql/players/**", "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**",
+                                "/api/mysql/venues/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**")
+                                "/api/mongodb/tournaments/**",
+                                "/api/neo4j/players/**", "/api/neo4j/teams/**",
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/mysql/players/**", "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                        .requestMatchers(HttpMethod.PUT,
+                                "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**",
+                                "/api/mysql/venues/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**")
+                                "/api/mongodb/tournaments/**",
+                                "/api/neo4j/players/**", "/api/neo4j/teams/**",
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/mysql/players/**", "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**", "/api/mysql/matches/**", "/api/mysql/venues/**",
+                        .requestMatchers(HttpMethod.DELETE,
+                                "/api/mysql/players/**", "/api/mysql/teams/**",
+                                "/api/mysql/tournaments/**", "/api/mysql/matches/**",
+                                "/api/mysql/venues/**",
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**")
+                                "/api/mongodb/tournaments/**",
+                                "/api/neo4j/players/**", "/api/neo4j/teams/**",
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()

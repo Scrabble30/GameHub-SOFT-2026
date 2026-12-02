@@ -34,7 +34,7 @@ For at teste gennem Java skal den almindelige GameHub-backend køre. Start den o
 ./mvnw spring-boot:run -Dspring-boot.run.main-class=com.gamehub.GameHubApplication
 ```
 
-Log ind på GameHub og åbn <http://localhost:8080/api/graph/players/9/teams> i samme browser. I det testede datasæt har Raven id 9. Brug det aktuelle spiller-id, hvis kildedataene har ændret sig.
+Log ind på GameHub og åbn <http://localhost:8080/api/neo4j/players/9/teams> i samme browser. I det testede datasæt har Raven id 9. Brug det aktuelle spiller-id, hvis kildedataene har ændret sig.
 
 ## 4. Ryd grafen før en ny test
 

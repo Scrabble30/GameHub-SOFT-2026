@@ -1,16 +1,16 @@
-package com.gamehub.controller;
+package com.gamehub.neo4j.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.gamehub.dto.PlayerTeamHistory;
-import com.gamehub.service.GraphPlayerService;
+import com.gamehub.neo4j.service.GraphPlayerService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/graph/players")
+@RequestMapping("/api/neo4j/players")
 @Tag(name = "Neo4j", description = "Player and team relationship data stored in Neo4j")
 public class GraphPlayerController {
     private final GraphPlayerService players;
