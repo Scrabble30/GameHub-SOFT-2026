@@ -38,7 +38,7 @@ public class SecurityConfig {
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**", "/api/mongodb/matches/**",
                                 "/api/neo4j/ai/**", "/api/neo4j/players/**", "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**", "/api/neo4j/games/**")
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**", "/api/neo4j/games/**","/api/mongodb/coaches/**","/api/mongodb/venues/**","/api/mongodb/items/**","/api/mongodb/patches/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/mysql/venues/**", "/api/mysql/patches/**",
                                 "/api/mysql/items/**")
@@ -52,7 +52,7 @@ public class SecurityConfig {
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**","/api/mongodb/matches/**")
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**","/api/mongodb/matches/**","/api/mongodb/coaches/**","/api/mongodb/venues/**","/api/mongodb/items/**","/api/mongodb/patches/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT,
                                 "/api/mysql/players/**", "/api/mysql/teams/**",
@@ -62,7 +62,7 @@ public class SecurityConfig {
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**","/api/mongodb/matches/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**")
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**","/api/mongodb/coaches/**","/api/mongodb/venues/**","/api/mongodb/items/**","/api/mongodb/patches/**")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE,
                                 "/api/mysql/players/**", "/api/mysql/teams/**",
@@ -72,7 +72,7 @@ public class SecurityConfig {
                                 "/api/mongodb/players/**", "/api/mongodb/teams/**",
                                 "/api/mongodb/tournaments/**","/api/mongodb/matches/**",
                                 "/api/neo4j/players/**", "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**")
+                                "/api/neo4j/tournaments/**", "/api/neo4j/matches/**","/api/mongodb/coaches/**","/api/mongodb/venues/**","/api/mongodb/items/**","/api/mongodb/patches/**")
                         .hasRole("ADMIN")
 
                         .requestMatchers("/api/**").authenticated()
