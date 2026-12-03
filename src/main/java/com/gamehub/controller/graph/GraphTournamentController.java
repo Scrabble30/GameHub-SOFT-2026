@@ -16,6 +16,7 @@ import com.gamehub.service.graph.GraphTournamentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -34,14 +35,15 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
 public class GraphTournamentController {
     private final GraphTournamentService tournaments;
+
     public GraphTournamentController(GraphTournamentService tournaments) {
         this.tournaments = tournaments;
     }
 
     @Operation(summary = "List Neo4j tournaments")
     @GetMapping
-    public Page<TournamentResponse> getAll(@ModelAttribute TournamentFilter filter,
-                       @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+    public Page<TournamentResponse> getAll(@ParameterObject @ModelAttribute TournamentFilter filter,
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return tournaments.getAll(filter, pageable);
     }
 

@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -40,8 +41,8 @@ public class GraphPlayerController {
 
     @Operation(summary = "List players from Neo4j")
     @GetMapping
-    public Page<PlayerResponse> getAll(@ModelAttribute PlayerFilter filter,
-                       @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+    public Page<PlayerResponse> getAll(@ParameterObject @ModelAttribute PlayerFilter filter,
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return players.getAll(filter, pageable);
     }
 

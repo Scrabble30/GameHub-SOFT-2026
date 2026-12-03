@@ -2,6 +2,7 @@ package com.gamehub.controller;
 
 import java.net.URI;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -53,7 +54,7 @@ public class VenueController {
     @Operation(summary = "List venues")
     @GetMapping
     public Page<VenueResponse> getAllVenues(
-            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return venueService.getAllVenues(pageable);
     }
 

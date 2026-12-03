@@ -2,6 +2,7 @@ package com.gamehub.controller;
 
 import java.net.URI;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -53,7 +54,7 @@ public class PatchController {
     @Operation(summary = "List patches")
     @GetMapping
     public Page<PatchResponse> getAllPatches(
-            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+            @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return patchService.getAllPatches(pageable);
     }
 
