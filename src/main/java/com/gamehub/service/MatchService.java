@@ -1,13 +1,12 @@
 
 package com.gamehub.service;
 
-import java.util.List;
-
 import com.gamehub.dto.MatchDetailsResponse;
 import com.gamehub.entity.jpa.Match;
 import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.repository.jpa.MatchRepository;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.jdbc.core.CallableStatementCallback;
 import org.springframework.jdbc.core.CallableStatementCreator;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -28,10 +27,8 @@ public class MatchService {
     }
 
     @Transactional(readOnly = true)
-    public List<MatchDetailsResponse> getMatches() {
-        return matchRepository.findAll(Sort.by(Sort.Direction.ASC, "id")).stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<MatchDetailsResponse> getMatches(Pageable pageable) {
+        return matchRepository.findAll(pageable).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
