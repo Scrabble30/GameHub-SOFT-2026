@@ -1,12 +1,12 @@
-package com.gamehub.neo4j.service;
-
-import com.gamehub.neo4j.repository.GraphUserRepository;
+package com.gamehub.service.graph;
 
 import java.util.Locale;
 import java.nio.charset.StandardCharsets;
 import com.gamehub.dto.RegistrationRequest;
 import com.gamehub.dto.RegistrationResponse;
 import com.gamehub.exception.BusinessValidationException;
+import com.gamehub.repository.graph.GraphUserRepository;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.core.Authentication;

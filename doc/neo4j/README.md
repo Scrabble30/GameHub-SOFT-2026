@@ -72,8 +72,8 @@ Når en indlogget bruger åbner `GET /api/neo4j/players/9/teams`, går kaldet ge
 
 | Trin | Klasse | Opgave |
 |---|---|---|
-| Modtag | [GraphPlayerController](../../src/main/java/com/gamehub/controller/GraphPlayerController.java) | Modtager spiller-id 9 fra browseren. |
-| Slå op | [GraphPlayerService](../../src/main/java/com/gamehub/service/GraphPlayerService.java) | Beder spillerens repository om holdhistorikken. |
+| Modtag | [GraphPlayerController](../../src/main/java/com/gamehub/controller/graph/GraphPlayerController.java) | Modtager spiller-id 9 fra browseren. |
+| Slå op | [GraphPlayerService](../../src/main/java/com/gamehub/service/graph/GraphPlayerService.java) | Beder spillerens repository om holdhistorikken. |
 | Læs grafen | [PlayerTeamHistoryReaderImpl](../../src/main/java/com/gamehub/graphrepository/PlayerTeamHistoryReaderImpl.java) | Følger medlemskaberne til holdene og sorterer efter startdato. |
 | Svar | [PlayerTeamHistory](../../src/main/java/com/gamehub/dto/PlayerTeamHistory.java) | Beskriver JSON-svaret med navn og medlemsperioder. |
 

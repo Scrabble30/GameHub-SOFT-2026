@@ -1,4 +1,4 @@
-package com.gamehub.neo4j.repository;
+package com.gamehub.repository.graph;
 
 import java.util.function.Function;
 import org.neo4j.driver.Driver;

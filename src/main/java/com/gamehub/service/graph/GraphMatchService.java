@@ -1,10 +1,10 @@
-package com.gamehub.neo4j.service;
-
-import com.gamehub.neo4j.repository.GraphMatchRepository;
+package com.gamehub.service.graph;
 
 import com.gamehub.dto.MatchDetailsResponse;
 import com.gamehub.dto.GameResultRequest;
 import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.repository.graph.GraphMatchRepository;
+
 import org.springframework.stereotype.Service;
 import java.util.List;
 

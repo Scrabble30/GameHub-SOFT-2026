@@ -1,9 +1,9 @@
-package com.gamehub.neo4j.controller;
-
-import com.gamehub.neo4j.service.GraphGameService;
+package com.gamehub.controller.graph;
 
 import com.gamehub.dto.PlayerGameItemResponse;
 import com.gamehub.dto.PlayerGameStatsResponse;
+import com.gamehub.service.graph.GraphGameService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +12,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/neo4j/games")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
-public class GraphGameEndpoints {
+public class GraphGameController {
     private final GraphGameService games;
-    public GraphGameEndpoints(GraphGameService games) {
+    public GraphGameController(GraphGameService games) {
         this.games = games;
     }
 

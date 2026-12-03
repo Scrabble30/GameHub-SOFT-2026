@@ -1,8 +1,8 @@
-package com.gamehub.neo4j.service;
-
-import com.gamehub.neo4j.repository.GraphAiRepository;
+package com.gamehub.service.graph;
 
 import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.repository.graph.GraphAiRepository;
+
 import org.springframework.stereotype.Service;
 
 @Service

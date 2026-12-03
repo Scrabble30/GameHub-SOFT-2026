@@ -1,4 +1,4 @@
-package com.gamehub.neo4j.repository;
+package com.gamehub.repository.graph;
 
 import java.util.Map;
 import java.util.Optional;

@@ -1,6 +1,4 @@
-package com.gamehub.neo4j.service;
-
-import com.gamehub.neo4j.repository.GraphTournamentRepository;
+package com.gamehub.service.graph;
 
 import com.gamehub.dto.TournamentFilter;
 import com.gamehub.dto.TournamentRequest;
@@ -11,6 +9,8 @@ import com.gamehub.exception.BusinessValidationException;
 import com.gamehub.dto.TournamentResponse;
 import com.gamehub.dto.TournamentStandingResponse;
 import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.repository.graph.GraphTournamentRepository;
+
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,11 +1,11 @@
-package com.gamehub.neo4j.controller;
-
-import com.gamehub.neo4j.service.GraphAuthService;
+package com.gamehub.controller.graph;
 
 import com.gamehub.dto.AuthenticatedUserResponse;
 import com.gamehub.dto.LoginRequest;
 import com.gamehub.dto.RegistrationRequest;
 import com.gamehub.dto.RegistrationResponse;
+import com.gamehub.service.graph.GraphAuthService;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -25,12 +25,12 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/neo4j/auth")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
-public class GraphAuthEndpoints {
+public class GraphAuthController {
     private final GraphAuthService auth;
     private final SecurityContextRepository contexts;
     private final SessionAuthenticationStrategy sessions;
 
-    public GraphAuthEndpoints(GraphAuthService auth, SecurityContextRepository contexts,
+    public GraphAuthController(GraphAuthService auth, SecurityContextRepository contexts,
                               SessionAuthenticationStrategy sessions) {
         this.auth = auth;
         this.contexts = contexts;

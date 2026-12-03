@@ -1,4 +1,4 @@
-package com.gamehub.neo4j.repository;
+package com.gamehub.repository.graph;
 
 import com.gamehub.exception.BusinessValidationException;
 import java.util.Map;

@@ -1,6 +1,4 @@
-package com.gamehub.neo4j.service;
-
-import com.gamehub.neo4j.repository.GraphTeamRepository;
+package com.gamehub.service.graph;
 
 import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamPlayerHistory;
@@ -9,6 +7,8 @@ import com.gamehub.dto.TeamRequestDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.repository.graph.GraphTeamRepository;
+
 import org.springframework.stereotype.Service;
 
 @Service

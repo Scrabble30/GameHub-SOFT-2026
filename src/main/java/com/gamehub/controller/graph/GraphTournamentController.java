@@ -1,6 +1,4 @@
-package com.gamehub.neo4j.controller;
-
-import com.gamehub.neo4j.service.GraphTournamentService;
+package com.gamehub.controller.graph;
 
 import com.gamehub.dto.MatchRequest;
 import com.gamehub.dto.MatchResponse;
@@ -13,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import com.gamehub.dto.TournamentFilter;
 import com.gamehub.dto.TournamentRequest;
 import com.gamehub.dto.TournamentTeamResponse;
+import com.gamehub.service.graph.GraphTournamentService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -32,9 +32,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/neo4j/tournaments")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
-public class GraphTournamentEndpoints {
+public class GraphTournamentController {
     private final GraphTournamentService tournaments;
-    public GraphTournamentEndpoints(GraphTournamentService tournaments) {
+    public GraphTournamentController(GraphTournamentService tournaments) {
         this.tournaments = tournaments;
     }
 

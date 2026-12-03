@@ -1,9 +1,8 @@
-package com.gamehub.neo4j.controller;
-
-import com.gamehub.neo4j.service.GraphTeamService;
+package com.gamehub.controller.graph;
 
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamRequestDto;
+import com.gamehub.service.graph.GraphTeamService;
 import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -21,10 +20,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/neo4j/teams")
 @Tag(name = "Neo4j", description = "GameHub resources stored in Neo4j")
-public class GraphTeamEndpoints {
+public class GraphTeamController {
     private final GraphTeamService teams;
 
-    public GraphTeamEndpoints(GraphTeamService teams) {
+    public GraphTeamController(GraphTeamService teams) {
         this.teams = teams;
     }
 

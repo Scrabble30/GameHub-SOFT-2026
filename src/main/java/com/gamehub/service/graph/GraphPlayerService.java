@@ -1,8 +1,8 @@
-package com.gamehub.neo4j.service;
+package com.gamehub.service.graph;
 
 import com.gamehub.dto.PlayerTeamHistory;
 import com.gamehub.exception.ResourceNotFoundException;
-import com.gamehub.neo4j.repository.GraphPlayerRepository;
+import com.gamehub.repository.graph.GraphPlayerRepository;
 import com.gamehub.dto.PlayerResponse;
 import com.gamehub.dto.PlayerRequest;
 import com.gamehub.dto.PlayerFilter;
