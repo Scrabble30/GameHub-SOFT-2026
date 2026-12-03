@@ -21,7 +21,7 @@
 --   - Game rows are created when their results are recorded.
 -- ============================================================
 
-CREATE DATABASE gameHub
+CREATE DATABASE IF NOT EXISTS gameHub
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_0900_ai_ci;
 
