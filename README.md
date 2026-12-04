@@ -4,7 +4,7 @@ GameHub is a League of Legends esports statistics backend built with Spring Boot
 
 ## Quick start
 
-Requirements: JDK 21 and Docker with Compose.
+Requirements: JDK 21 and Docker with Compose. The quick start below seeds MySQL only. MongoDB and Neo4j start empty and must be populated by running the migrator, as described in [Data and migration](#data-and-migration).
 
 ```bash
 cp .env.example .env      # set the MySQL root password and MongoDB password
@@ -16,7 +16,7 @@ docker compose up -d
 - Swagger UI: <http://localhost:8080/swagger-ui/index.html>
 - Neo4j Browser: <http://localhost:7474/> (user `neo4j`, password `gamehub-local-demo` by default)
 
-MySQL is created and seeded from `data/database/init` the first time its container starts. MongoDB and Neo4j start empty and are populated by the migrator, as described in [Data and migration](#data-and-migration). For a step-by-step walkthrough, including Windows commands, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
+MySQL is created and seeded from `data/database/init` the first time its container starts. For a step-by-step walkthrough, including Windows commands, see [PROJECT_SETUP.md](PROJECT_SETUP.md).
 
 ## Repository structure
 
@@ -63,7 +63,7 @@ The backend connects as `gamehub_app`. `root` is only used for maintenance. Neo4
 
 ## Data and migration
 
-MySQL is the source system and is seeded by the initialization scripts. MongoDB and Neo4j are filled by a one-time migration. It is not continuous synchronization: rerunning overwrites documents and nodes by ID, but rows deleted from MySQL are not removed from the targets.
+MySQL is the source system and is seeded by the initialization scripts. MongoDB and Neo4j are filled by a one-time migration. There are no separate seed scripts for MongoDB or Neo4j: the migrator is the data-loading step for both. It is not continuous synchronization: rerunning overwrites documents and nodes by ID, but rows deleted from MySQL are not removed from the targets.
 
 Run both migrations from one consistent MySQL snapshot:
 

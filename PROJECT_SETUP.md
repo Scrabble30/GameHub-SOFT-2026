@@ -1,6 +1,6 @@
 # GameHub project setup guide
 
-Use this guide to run GameHub on a new computer. The Spring Boot backend runs on your computer. Docker runs MySQL, MongoDB and Neo4j. On the first run, MySQL loads the sample data; migrating the data from MySQL to MongoDB and Neo4j is optional.
+Use this guide to run GameHub on a new computer. The Spring Boot backend runs on your computer. Docker runs MySQL, MongoDB and Neo4j. On the first run, MySQL loads the sample data. For the full three-database setup, run the migrator to load the same data into MongoDB and Neo4j.
 
 ## 1. Check your tools
 
@@ -83,9 +83,9 @@ Run the command for your operating system. Leave this terminal open while using 
 ./mvnw spring-boot:run
 ```
 
-## 6. Migrate the MySQL data to MongoDB and Neo4j (optional)
+## 6. Migrate the MySQL data to MongoDB and Neo4j
 
-GameHub works with MySQL alone. If you also want the document and graph databases, stop the backend with **Ctrl+C**, then run the two commands in your operating system's block **one at a time**.
+GameHub works with MySQL alone, but the full three-database setup requires this migration. MongoDB and Neo4j start empty, and the migrator is what loads the test data into them. There are no separate seed scripts for those databases. Stop the backend with **Ctrl+C**, then run the two commands in your operating system's block **one at a time**.
 
 1. The first command migrates MySQL data to Neo4j. Wait for `Neo4j migration completed and verified.` and the terminal prompt.
 2. The second migrates MySQL data to MongoDB. Wait for `Migration finished!`. If the server is still running, press **Ctrl+C**.
@@ -109,8 +109,8 @@ Afterwards, start the backend again with the command from step 5.
 ## 7. Check the installation
 
 - **GameHub and MySQL.** Open the [login page](http://localhost:8080/login.html), select **Create account**, register with an email and a password of at least eight characters, then sign in. Open the [player list](http://localhost:8080/api/mysql/players) in the same browser. The response should contain player records. Open the [home page](http://localhost:8080/) to use the frontend.
-- **Neo4j (after the optional migration).** Open [Neo4j Browser](http://localhost:7474), enter your Neo4j credentials and run `MATCH p = (:Player)-[:MEMBER_OF]->(:Team) RETURN p LIMIT 10`. The sample data should show players connected to teams. In the browser where you signed in to GameHub, open [player 9's team history](http://localhost:8080/api/neo4j/players/9/teams) to check the backend connection. Use a current player ID if you changed the sample data.
-- **MongoDB (after the optional migration).** The [MongoDB migration section](README.md#mongodb-migration) in the README shows how to inspect the migrated collections with `mongosh`.
+- **Neo4j (after the migration).** Open [Neo4j Browser](http://localhost:7474), enter your Neo4j credentials and run `MATCH p = (:Player)-[:MEMBER_OF]->(:Team) RETURN p LIMIT 10`. The sample data should show players connected to teams. In the browser where you signed in to GameHub, open [player 9's team history](http://localhost:8080/api/neo4j/players/9/teams) to check the backend connection. Use a current player ID if you changed the sample data.
+- **MongoDB (after the migration).** The [MongoDB migration section](README.md#mongodb-migration) in the README shows how to inspect the migrated collections with `mongosh`.
 
 ## 8. Stop and restart
 
