@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
-
 /**
  * Describes the fields of a player document in MongoDB.
  * Maps this Java class to its MongoDB collection.
@@ -19,11 +19,13 @@ public class PlayerDocument {
     @Id
     private Long id;
 
+    @Indexed(unique = true)
     private String nickname;
     private LocalDateTime createdAt;
 
     private List<TeamMembership> teamHistory;
     private PlayerStatistics statistics;
+    
 
     public PlayerDocument() {
     }
