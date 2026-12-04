@@ -209,10 +209,7 @@ void shouldRejectDeletingTeamWithPlayerMembershipHistory() {
     assertTrue(teamRepository.existsById(team.id()));
 
     // Verify that the player's embedded history is still persisted.
-    PlayerDocument savedPlayer = mongoTemplate.findById(
-            player.getId(),
-            PlayerDocument.class
-    );
+    PlayerDocument savedPlayer = mongoTemplate.findById(player.getId(),PlayerDocument.class);
 
     assertNotNull(savedPlayer);
     assertEquals(
