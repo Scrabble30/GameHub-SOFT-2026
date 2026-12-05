@@ -1,5 +1,7 @@
 package com.gamehub.entity.jpa;
 
+import com.gamehub.exception.BusinessValidationException;
+
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.Generated;
@@ -72,5 +74,16 @@ public class Match {
         this.format = format;
         this.status = status;
         this.scheduledAt = scheduledAt;
+    }
+
+    public Team participatingTeam(Long teamId) {
+        if (teamA.getId().equals(teamId)) return teamA;
+        if (teamB.getId().equals(teamId)) return teamB;
+        throw new BusinessValidationException("The team must participate in this match.");
+    }
+
+    public void finishOrContinue(Team seriesWinner) {
+        winnerTeam = seriesWinner;
+        status = seriesWinner == null ? MatchStatus.IN_PROGRESS : MatchStatus.COMPLETED;
     }
 }

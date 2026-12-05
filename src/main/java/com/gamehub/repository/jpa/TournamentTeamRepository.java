@@ -15,4 +15,6 @@ public interface TournamentTeamRepository
     List<TournamentTeam> findByTeam_Id(Long teamId);
 
     boolean existsByTournament_IdAndTeam_Id(Long tournamentId, Long teamId);
+
+    List<TournamentTeam> findByTournament_IdOrderByTeam_NameAscTeam_IdAsc(Long tournamentId);
 }

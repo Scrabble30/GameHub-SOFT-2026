@@ -71,4 +71,10 @@ public class Game {
         this.endedAt = endedAt;
         this.patch = patch;
     }
+
+    public void correctResult(Team winner, LocalDateTime start, LocalDateTime end) {
+        winnerTeam = winner;
+        startedAt = start;
+        endedAt = end;
+    }
 }

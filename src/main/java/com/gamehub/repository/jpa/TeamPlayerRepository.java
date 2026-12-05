@@ -10,6 +10,8 @@ import com.gamehub.entity.jpa.TeamPlayerId;
 public interface TeamPlayerRepository
         extends JpaRepository<TeamPlayer, TeamPlayerId> {
 
+    List<TeamPlayer> findByTeam_IdAndPlayer_Id(Long teamId, Long playerId);
+
     List<TeamPlayer> findByPlayer_Id(Long playerId);
 
     List<TeamPlayer> findByPlayer_IdOrderById_JoinedAtAsc(Long playerId);

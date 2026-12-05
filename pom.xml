@@ -20,26 +20,16 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>org.springframework.ai</groupId>
-				<artifactId>spring-ai-bom</artifactId>
-				<version>2.0.2</version>
+				<groupId>org.testcontainers</groupId>
+				<artifactId>testcontainers-bom</artifactId>
+				<version>2.0.5</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
-			<dependency>
-    	<groupId>org.testcontainers</groupId>
-    	<artifactId>testcontainers-bom</artifactId>
-    	<version>2.0.5</version>
-    	<type>pom</type>
-    	<scope>import</scope>
-		</dependency>
 		</dependencies>
 	</dependencyManagement>
 	<dependencies>
-		<dependency>
-			<groupId>org.springframework.ai</groupId>
-			<artifactId>spring-ai-starter-model-ollama</artifactId>
-		</dependency>
+
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -68,14 +58,7 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-mongodb</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-neo4j</artifactId>
-		</dependency>
+
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
@@ -102,64 +85,23 @@
 			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-mongodb-test</artifactId>
+			<artifactId>spring-boot-testcontainers</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-neo4j-test</artifactId>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-mysql</artifactId>
 			<scope>test</scope>
 		</dependency>
-	
-
-<!-- Spring Boot Testcontainers service connections -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-testcontainers</artifactId>
-    <scope>test</scope>
-</dependency>
-
-<!-- Testcontainers: MySQL -->
-<dependency>
-    <groupId>org.testcontainers</groupId>
-    <artifactId>testcontainers-mysql</artifactId>
-    <scope>test</scope>
-</dependency>
-
-<!-- Testcontainers: MongoDB -->
-<dependency>
-    <groupId>org.testcontainers</groupId>
-    <artifactId>testcontainers-mongodb</artifactId>
-    <scope>test</scope>
-</dependency>
-
-<!-- Testcontainers: Neo4j -->
-<dependency>
-    <groupId>org.testcontainers</groupId>
-    <artifactId>testcontainers-neo4j</artifactId>
-    <scope>test</scope>
-</dependency>
-
 
 	</dependencies>
 
 	<build>
 		<plugins>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>build-helper-maven-plugin</artifactId>
-				<version>3.6.1</version>
-				<executions>
-					<execution>
-						<id>add-neo4j-sources</id>
-						<phase>generate-sources</phase>
-						<goals><goal>add-source</goal></goals>
-						<configuration><sources><source>neo4j/src/main/java</source></sources></configuration>
-					</execution>
-				</executions>
-			</plugin>
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

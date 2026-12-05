@@ -1,6 +1,12 @@
 package com.gamehub.controller.jpa;
 
 import java.util.List;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.ResponseEntity;
 
 import com.gamehub.dto.PlayerGameItemResponse;
 import com.gamehub.dto.PlayerGameStatsResponse;
@@ -35,5 +41,16 @@ public class GameController {
     public List<PlayerGameItemResponse> getPlayerItems(
             @PathVariable Long gameId, @PathVariable Long playerId) {
         return gameService.getPlayerItems(gameId, playerId);
+    }
+
+    public record GameStats(@NotNull Long teamId, @NotNull Long championId, @NotNull @PositiveOrZero Integer kills,
+                            @NotNull @PositiveOrZero Integer deaths, @NotNull @PositiveOrZero Integer assists) {}
+
+    @PutMapping("/{gameId}/players/{playerId}/stats")
+    public ResponseEntity<Void> savePlayerStats(@PathVariable Long gameId, @PathVariable Long playerId,
+                                                @Valid @RequestBody GameStats stats) {
+        gameService.savePlayerStats(gameId, playerId, stats.teamId(), stats.championId(),
+                stats.kills(), stats.deaths(), stats.assists());
+        return ResponseEntity.noContent().build();
     }
 }

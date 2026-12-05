@@ -7,15 +7,13 @@ import org.springframework.web.client.RestClient;
 @Service
 public class CitoAPIService {
 
-    @Value("${cito.api-key}")
-    private String apiKey;
+    private final String apiKey;
 
     private final RestClient restClient;
 
-    public CitoAPIService() {
-        this.restClient = RestClient.builder()
-                .baseUrl("https://api.citoapi.com")
-                .build();
+    public CitoAPIService(RestClient citoClient, @Value("${cito.api-key}") String apiKey) {
+        this.restClient = citoClient;
+        this.apiKey = apiKey;
     }
 
     public String getPlayerStats(String playerIdOrSlug) {

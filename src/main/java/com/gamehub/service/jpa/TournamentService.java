@@ -9,7 +9,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.jdbc.core.JdbcTemplate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import com.gamehub.dto.MatchRequest;
@@ -46,7 +48,6 @@ public class TournamentService {
     private final TournamentTeamRepository tournamentTeamRepository;
     private final TeamRepository teamRepository;
     private final MatchRepository matchRepository;
-    private final JdbcTemplate jdbcTemplate;
     private final TournamentMapper tournamentMapper;
     private final VenueRepository venueRepository;
 
@@ -193,18 +194,28 @@ public class TournamentService {
                 savedMatch.getScheduledAt());
     }
 
+    @Transactional(readOnly = true)
     public List<TournamentStandingResponse> getTournamentStandings(Long tournamentId) {
-
-        return jdbcTemplate.query(
-                "CALL sp_get_tournament_standings(?)",
-                (rs, rowNum) -> new TournamentStandingResponse(
-                        rs.getLong("team_id"),
-                        rs.getString("team_name"),
-                        rs.getLong("matches_played"),
-                        rs.getLong("wins"),
-                        rs.getLong("losses"),
-                        rs.getBigDecimal("match_win_rate")),
-                tournamentId);
+        getTournamentOrThrow(tournamentId);
+        var matches = matchRepository.findByTournament_IdAndStatus(tournamentId, MatchStatus.COMPLETED);
+        var rows = new ArrayList<TournamentStandingResponse>();
+        // Fetch teams in database name/id order to preserve the tie-break for equal results.
+        for (var entry : tournamentTeamRepository.findByTournament_IdOrderByTeam_NameAscTeam_IdAsc(tournamentId)) {
+            Team team = entry.getTeam();
+            long played = 0;
+            long won = 0;
+            for (Match match : matches) {
+                if (team.getId().equals(match.getTeamA().getId()) || team.getId().equals(match.getTeamB().getId())) {
+                    played++;
+                    if (team.getId().equals(match.getWinnerTeam().getId())) won++;
+                }
+            }
+            rows.add(new TournamentStandingResponse(team.getId(), team.getName(), played, won,
+                    played - won, WinRate.percent(won, played)));
+        }
+        rows.sort(Comparator.comparing(TournamentStandingResponse::wins).reversed()
+                .thenComparing(TournamentStandingResponse::matchWinRate, Comparator.nullsLast(Comparator.reverseOrder())));
+        return rows;
     }
 
     private Tournament getTournamentOrThrow(Long id) {

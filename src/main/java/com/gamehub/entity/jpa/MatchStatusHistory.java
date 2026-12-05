@@ -46,4 +46,10 @@ public class MatchStatusHistory {
     @Generated(event = EventType.INSERT)
     @Column(name = "changed_at", insertable = false, updatable = false)
     private LocalDateTime changedAt;
+
+    public MatchStatusHistory(Match match, MatchStatus oldStatus, MatchStatus newStatus) {
+        this.match = match;
+        this.oldStatus = oldStatus;
+        this.newStatus = newStatus;
+    }
 }

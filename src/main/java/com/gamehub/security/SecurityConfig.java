@@ -1,4 +1,3 @@
-
 package com.gamehub.security;
 
 import org.springframework.context.annotation.Bean;
@@ -32,9 +31,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/csrf",
                                 "/api/auth/register",
-                                "/api/auth/login",
-                                "/api/neo4j/auth/login",
-                                "/api/neo4j/auth/register"
+                                "/api/auth/login"
                         ).permitAll()
 
                         // User account endpoints require authentication.
@@ -46,134 +43,25 @@ public class SecurityConfig {
                         // Public GET endpoints.
                         .requestMatchers(HttpMethod.GET,
                                 "/api/cito/**",
+                                "/api/mysql/tickets",
 
                                 "/api/mysql/players/**",
                                 "/api/mysql/teams/**",
                                 "/api/mysql/tournaments/**",
                                 "/api/mysql/matches/**",
                                 "/api/mysql/games/**",
-                                "/api/mysql/coaches/**",
-
-                                "/api/mongodb/players/**",
-                                "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**",
-                                "/api/mongodb/matches/**",
-                                "/api/mongodb/coaches/**",
-
-                                "/api/neo4j/ai/**",
-                                "/api/neo4j/players/**",
-                                "/api/neo4j/coaches/**",
-                                "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**",
-                                "/api/neo4j/matches/**",
-                                "/api/neo4j/games/**"
+                                "/api/mysql/coaches/**"
                         ).permitAll()
 
                         // GET endpoints restricted to ADMIN.
                         .requestMatchers(HttpMethod.GET,
                                 "/api/mysql/venues/**",
                                 "/api/mysql/patches/**",
-                                "/api/mysql/items/**",
-
-                                "/api/mongodb/venues/**",
-                                "/api/mongodb/items/**",
-                                "/api/mongodb/patches/**",
-
-                                "/api/neo4j/venues/**",
-                                "/api/neo4j/items/**",
-                                "/api/neo4j/patches/**"
+                                "/api/mysql/items/**"
                         ).hasRole("ADMIN")
 
-                        // POST endpoints restricted to ADMIN.
-                        .requestMatchers(HttpMethod.POST,
-                                "/api/mysql/players/**",
-                                "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**",
-                                "/api/mysql/matches/**",
-                                "/api/mysql/games/**",
-                                "/api/mysql/coaches/**",
-                                "/api/mysql/venues/**",
-                                "/api/mysql/patches/**",
-                                "/api/mysql/items/**",
-
-                                "/api/mongodb/players/**",
-                                "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**",
-                                "/api/mongodb/matches/**",
-                                "/api/mongodb/coaches/**",
-                                "/api/mongodb/venues/**",
-                                "/api/mongodb/items/**",
-                                "/api/mongodb/patches/**",
-
-                                "/api/neo4j/players/**",
-                                "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**",
-                                "/api/neo4j/matches/**",
-                                "/api/neo4j/coaches/**",
-                                "/api/neo4j/venues/**",
-                                "/api/neo4j/items/**",
-                                "/api/neo4j/patches/**"
-                        ).hasRole("ADMIN")
-
-                        // PUT endpoints restricted to ADMIN.
-                        .requestMatchers(HttpMethod.PUT,
-                                "/api/mysql/players/**",
-                                "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**",
-                                "/api/mysql/matches/**",
-                                "/api/mysql/coaches/**",
-                                "/api/mysql/venues/**",
-                                "/api/mysql/patches/**",
-                                "/api/mysql/items/**",
-
-                                "/api/mongodb/players/**",
-                                "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**",
-                                "/api/mongodb/matches/**",
-                                "/api/mongodb/coaches/**",
-                                "/api/mongodb/venues/**",
-                                "/api/mongodb/items/**",
-                                "/api/mongodb/patches/**",
-
-                                "/api/neo4j/players/**",
-                                "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**",
-                                "/api/neo4j/matches/**",
-                                "/api/neo4j/coaches/**",
-                                "/api/neo4j/venues/**",
-                                "/api/neo4j/items/**",
-                                "/api/neo4j/patches/**"
-                        ).hasRole("ADMIN")
-
-                        // DELETE endpoints restricted to ADMIN.
-                        .requestMatchers(HttpMethod.DELETE,
-                                "/api/mysql/players/**",
-                                "/api/mysql/teams/**",
-                                "/api/mysql/tournaments/**",
-                                "/api/mysql/matches/**",
-                                "/api/mysql/coaches/**",
-                                "/api/mysql/venues/**",
-                                "/api/mysql/patches/**",
-                                "/api/mysql/items/**",
-
-                                "/api/mongodb/players/**",
-                                "/api/mongodb/teams/**",
-                                "/api/mongodb/tournaments/**",
-                                "/api/mongodb/matches/**",
-                                "/api/mongodb/coaches/**",
-                                "/api/mongodb/venues/**",
-                                "/api/mongodb/items/**",
-                                "/api/mongodb/patches/**",
-
-                                "/api/neo4j/players/**",
-                                "/api/neo4j/teams/**",
-                                "/api/neo4j/tournaments/**",
-                                "/api/neo4j/matches/**",
-                                "/api/neo4j/coaches/**",
-                                "/api/neo4j/venues/**",
-                                "/api/neo4j/items/**",
-                                "/api/neo4j/patches/**"
-                        ).hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/mysql/tickets/*").authenticated()
+                        .requestMatchers("/api/mysql/**").hasRole("ADMIN")
 
                         // All other API endpoints require authentication.
                         .requestMatchers("/api/**").authenticated()

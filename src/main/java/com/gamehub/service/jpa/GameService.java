@@ -5,6 +5,11 @@ import java.util.List;
 import com.gamehub.dto.PlayerGameItemResponse;
 import com.gamehub.dto.PlayerGameStatsResponse;
 import com.gamehub.entity.jpa.Game;
+import com.gamehub.entity.jpa.Champion;
+import com.gamehub.exception.BusinessValidationException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import lombok.RequiredArgsConstructor;
 import com.gamehub.entity.jpa.Player;
 import com.gamehub.entity.jpa.PlayerGameStats;
 import com.gamehub.entity.jpa.PlayerGameStatsId;
@@ -17,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class GameService {
 
     private final GameRepository gameRepository;
@@ -24,12 +30,21 @@ public class GameService {
     private final PlayerGameStatsRepository playerGameStatsRepository;
     private final JdbcTemplate jdbcTemplate;
 
-    public GameService(GameRepository gameRepository, PlayerRepository playerRepository,
-                       PlayerGameStatsRepository playerGameStatsRepository, JdbcTemplate jdbcTemplate) {
-        this.gameRepository = gameRepository;
-        this.playerRepository = playerRepository;
-        this.playerGameStatsRepository = playerGameStatsRepository;
-        this.jdbcTemplate = jdbcTemplate;
+    private final EntityManager entities;
+
+    @Transactional
+    public void savePlayerStats(Long gameId, Long playerId, Long teamId, Long championId,
+                                int kills, int deaths, int assists) {
+        if (kills < 0 || deaths < 0 || assists < 0) {
+            throw new BusinessValidationException("Combat statistics must be non-negative.");
+        }
+        Game game = entities.find(Game.class, gameId, LockModeType.PESSIMISTIC_WRITE);
+        if (game == null) throw new ResourceNotFoundException("Game not found.");
+        var team = game.getMatch().participatingTeam(teamId);
+        Champion champion = entities.find(Champion.class, championId);
+        if (champion == null) throw new ResourceNotFoundException("Champion not found.");
+        playerGameStatsRepository.save(new PlayerGameStats(game, findPlayer(playerId), team, champion,
+                kills, deaths, assists));
     }
 
     @Transactional(readOnly = true)

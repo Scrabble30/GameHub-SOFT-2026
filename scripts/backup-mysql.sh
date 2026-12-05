@@ -21,9 +21,6 @@ docker compose exec -T gamehub_db sh -c '
     --user=root \
     --single-transaction \
     --quick \
-    --routines \
-    --events \
-    --triggers \
     --set-gtid-purged=OFF \
     --databases gameHub
 ' > "$TEMP_FILE"

@@ -4,14 +4,11 @@ import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
-import com.gamehub.entity.jpa.Player;
 import com.gamehub.entity.jpa.Team;
 import com.gamehub.entity.jpa.TeamPlayer;
-import com.gamehub.entity.jpa.TeamPlayerId;
 import com.gamehub.exception.ResourceConflictException;
 import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.mapper.TeamMapper;
-import com.gamehub.repository.jpa.PlayerRepository;
 import com.gamehub.repository.jpa.TeamRepository;
 import com.gamehub.specification.TeamSpecification;
 import com.gamehub.repository.jpa.TeamPlayerRepository;
@@ -23,19 +20,18 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 
 @Service
 public class TeamService {
     private final TeamRepository teamRepository;
-    private final PlayerRepository playerRepository;
+    private final MembershipService memberships;
     private final TeamPlayerRepository teamPlayers;
     private final TeamMapper teamMapper;
 
-    public TeamService(TeamRepository teamRepository, PlayerRepository playerRepository,
+    public TeamService(TeamRepository teamRepository, MembershipService memberships,
                        TeamPlayerRepository teamPlayers, TeamMapper mapper) {
         this.teamRepository = teamRepository;
-        this.playerRepository = playerRepository;
+        this.memberships = memberships;
         this.teamPlayers = teamPlayers;
         this.teamMapper = mapper;
     }
@@ -87,23 +83,9 @@ public class TeamService {
 
     @Transactional
     public TeamPlayerHistory.Membership addPlayer(Long teamId, Long playerId) {
-        Team team = findById(teamId);
-        Player player = playerRepository.findById(playerId)
-                .orElseThrow(() -> new ResourceNotFoundException("Player with id " + playerId + " not found."));
-
-        if (teamPlayers.existsByTeam_IdAndPlayer_IdAndLeftAtIsNull(teamId, playerId)) {
-            throw new ResourceConflictException("Player is already an active member of this team.");
-        }
-
-        LocalDateTime joinedAt = LocalDateTime.now().withNano(0);
-        TeamPlayerId membershipId = new TeamPlayerId(teamId, playerId, joinedAt);
-        while (teamPlayers.existsById(membershipId)) {
-            joinedAt = joinedAt.plusSeconds(1);
-            membershipId = new TeamPlayerId(teamId, playerId, joinedAt);
-        }
-
-        teamPlayers.save(new TeamPlayer(team, player, joinedAt, null));
-        return new TeamPlayerHistory.Membership(player.getId(), player.getNickname(), joinedAt, null);
+        TeamPlayer period = memberships.joinPlayer(teamId, playerId);
+        return new TeamPlayerHistory.Membership(playerId, period.getPlayer().getNickname(),
+                period.getId().getJoinedAt(), period.getLeftAt());
     }
 
     // Update the editable fields without changing the ID or creation date.

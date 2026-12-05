@@ -3,6 +3,11 @@ package com.gamehub.controller.jpa;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
+import java.time.LocalDateTime;
+import jakarta.validation.constraints.NotNull;
+import com.gamehub.service.jpa.MembershipService;
+import com.gamehub.service.jpa.TeamStatisticsService;
+import lombok.RequiredArgsConstructor;
 
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -31,14 +36,35 @@ import com.gamehub.service.jpa.TeamService;
 
 import jakarta.validation.Valid;
 
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/mysql/teams")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamController {
     private final TeamService teamService;
 
-    public TeamController(TeamService teamService) {
-        this.teamService = teamService;
+    private final MembershipService memberships;
+    private final TeamStatisticsService statistics;
+
+    @GetMapping("/{id}/win-rates")
+    public TeamStatisticsService.TeamWinRates winRates(@PathVariable Long id) {
+        return statistics.getTeamWinRates(id);
+    }
+
+    public record Period(@NotNull LocalDateTime joinedAt, LocalDateTime leftAt) {}
+
+    @PutMapping("/{teamId}/players/{playerId}/membership")
+    public ResponseEntity<Void> savePlayerPeriod(@PathVariable Long teamId, @PathVariable Long playerId,
+                                                 @Valid @RequestBody Period period) {
+        memberships.savePlayer(teamId, playerId, period.joinedAt(), period.leftAt());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{teamId}/coaches/{coachId}/membership")
+    public ResponseEntity<Void> saveCoachPeriod(@PathVariable Long teamId, @PathVariable Long coachId,
+                                                @Valid @RequestBody Period period) {
+        memberships.saveCoach(teamId, coachId, period.joinedAt(), period.leftAt());
+        return ResponseEntity.noContent().build();
     }
 
     // Return a filtered, sorted page of teams.

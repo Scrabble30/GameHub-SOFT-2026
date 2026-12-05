@@ -3,6 +3,8 @@ package com.gamehub;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
+import com.gamehub.testconfig.MySqlTestConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -10,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.gamehub.repository.jpa.AppUserRepository;
 
 /** Checks application startup, account lookup, and password hashing. */
+@Import(MySqlTestConfiguration.class)
 @SpringBootTest(properties = "cito.api-key=test-key")
 class GameHubApplicationTests {
 

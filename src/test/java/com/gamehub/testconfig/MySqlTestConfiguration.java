@@ -23,7 +23,8 @@ public class MySqlTestConfiguration {
     @SuppressWarnings("resource")
     public MySQLContainer mySQLContainer() {
         MySQLContainer container = new MySQLContainer("mysql:9.5.0")
-                .withDatabaseName("gameHub");
+                .withDatabaseName("gameHub")
+                .withUsername("gamehub_app");
 
         for (Path script : schemaScripts()) {
             container = container.withCopyFileToContainer(
@@ -35,7 +36,7 @@ public class MySqlTestConfiguration {
     }
 
     /**
-     * Loads the schema, procedures, triggers, views, events and users, but not
+     * Loads the schema and views, but not
      * the *populate* scripts. Tests create their own data instead of sharing
      * the production seed.
      */

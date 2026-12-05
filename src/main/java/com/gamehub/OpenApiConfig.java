@@ -8,6 +8,6 @@ import org.springframework.context.annotation.Configuration;
 @OpenAPIDefinition(info = @Info(
         title = "GameHub Database API",
         version = "1.0",
-        description = "Database-backed endpoints for MySQL and Neo4j."))
+        description = "Database-backed endpoints for MySQL."))
 public class OpenApiConfig {
 }
