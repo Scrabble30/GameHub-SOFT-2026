@@ -12,6 +12,9 @@ let registering = false;
 function showUser(user) {
     signedOut.hidden = Boolean(user);
     signedIn.hidden = !user;
+    document.querySelector(".registry").hidden = Boolean(user);
+    document.querySelector(".auth-page").classList.toggle("is-signed-in", Boolean(user));
+    document.querySelectorAll("[data-user]").forEach(element => { element.textContent = user ? "◉  " + user.email : "◉  Guest"; });
     document.querySelector("#auth-user").textContent = user?.email ?? "";
     authPassword.value = "";
 }
@@ -65,12 +68,12 @@ authForm.addEventListener("submit", event => {
     event.preventDefault();
     submitAuth(registering);
 });
-registerButton.addEventListener("click", () => {
+function switchMode() {
     registering = !registering;
-    document.querySelector("#auth-heading").textContent = registering ? "Create your account" : "Sign in to GameHub";
+    document.querySelector("#auth-heading").textContent = registering ? "Create your account" : "Sign in to your account";
     document.querySelector("#auth-kicker").textContent = registering ? "Join GameHub" : "Welcome back";
-    document.querySelector("#auth-intro").textContent = registering ? "Start building your esports registry." : "Access your player and team registry.";
-    document.querySelector("#auth-submit").textContent = registering ? "Create account →" : "Sign in →";
+    document.querySelector("#auth-intro").textContent = registering ? "It only takes a minute to get started." : "Enter your details to continue.";
+    document.querySelector("#auth-submit").textContent = registering ? "Create account" : "Sign in";
     document.querySelector("#switch-label").textContent = registering ? "Already have an account?" : "Don’t have an account?";
     registerButton.textContent = registering ? "Sign in" : "Create account";
     authPassword.minLength = registering ? 8 : 1;
@@ -78,8 +81,13 @@ registerButton.addEventListener("click", () => {
     authPassword.autocomplete = registering ? "new-password" : "current-password";
     authPassword.value = "";
     authStatus.textContent = "";
+    document.querySelector("#signin-tab").classList.toggle("active", !registering);
+    document.querySelector("#register-tab").classList.toggle("active", registering);
     authEmail.focus();
-});
+}
+registerButton.addEventListener("click", switchMode);
+document.querySelector("#signin-tab").addEventListener("click", () => { if (registering) switchMode(); });
+document.querySelector("#register-tab").addEventListener("click", () => { if (!registering) switchMode(); });
 logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
     try {

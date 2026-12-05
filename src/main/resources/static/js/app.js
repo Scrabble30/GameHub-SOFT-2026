@@ -48,19 +48,21 @@ function renderPlayer(name, stats) {
     show("handle", name);
     show("games", number(stats.gamesPlayed));
     show("rate", Number.isFinite(stats.winRate) ? number(stats.winRate) + "%" : "—");
-    show("record", number(stats.wins) + " wins · " + number(stats.losses) + " losses");
+    show("wins", number(stats.wins));
+    show("losses", number(stats.losses));
+    show("initial", name.charAt(0).toUpperCase());
     show("kills", number(stats.kills));
     show("deaths", number(stats.deaths));
     show("assists", number(stats.assists));
     const updated = stats.updatedAt ? new Date(stats.updatedAt) : null;
     show("stats-updated", updated && !Number.isNaN(updated.getTime()) ? updated.toLocaleString() : "—");
-    document.querySelector("#bar").style.width = Math.min(100, Math.max(0, stats.winRate ?? 0)) + "%";
+    document.querySelector("#circle").style.setProperty("--rate", Math.min(100, Math.max(0, stats.winRate ?? 0)) + "%");
 }
 
 function setLoading(isLoading) {
     submitButton.disabled = isLoading;
     example.disabled = isLoading;
-    submitButton.textContent = isLoading ? "Loading…" : "Get stats →";
+    submitButton.textContent = isLoading ? "Loading…" : "Search player →";
     if (isLoading) {
         result.hidden = true;
         statusMessage.textContent = "Loading player statistics…";

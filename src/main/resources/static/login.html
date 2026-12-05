@@ -7,43 +7,38 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header class="topbar">
-    <a class="brand" href="/" aria-label="GameHub home"><i aria-hidden="true">G</i>GAME<span>HUB</span></a>
-    <a class="lookup" href="/">Player lookup</a>
-    <a class="lookup" href="/tickets.html">Match tickets</a>
-    <a class="account" href="/login.html">Sign in</a>
-</header>
+<header class="topbar"><a class="brand" href="/"><i>G</i>Game<span>Hub</span></a><nav><a href="/">⌕ &nbsp;Player Lookup</a><a href="/tickets.html">♧ &nbsp;Match Tickets</a><a href="/login.html" aria-current="page">♙ &nbsp;Account</a></nav><a class="user-pill" href="/login.html" data-user>◉ &nbsp;Guest</a></header>
 <main class="page auth-page">
     <section class="registry">
-        <p class="eyebrow">GameHub registry</p>
-        <h1>Your roster.<br>Your records.</h1>
-        <p class="intro">Keep players, teams, and career histories organized in one reliable source.</p>
-        <div class="features"><div>Player registry<small>Track pro player profiles</small></div>
-        <div>Team management<small>Maintain your team directory</small></div></div>
+        <p class="eyebrow">Your GameHub account</p>
+        <h1>One account.<br><span class="gradient-text">Every match.</span></h1>
+        <p class="intro">Sign in to secure match tickets while player statistics stay open to everyone.</p>
+        <ul class="feature-list"><li>Buy up to four tickets per match</li><li>Get instant order confirmation</li><li>Access player statistics anytime</li></ul>
     </section>
     <section class="auth-card panel" aria-labelledby="auth-heading">
         <div id="auth-signed-out">
             <small class="accent" id="auth-kicker">Welcome back</small>
-            <h2 id="auth-heading">Sign in to GameHub</h2>
-            <p id="auth-intro">Access your player and team registry.</p>
-            <form id="auth-form">
+            <h2 id="auth-heading">Sign in to your account</h2>
+            <p id="auth-intro">Enter your details to continue.</p>
+            <div class="auth-tabs"><button type="button" class="active" id="signin-tab">Sign in</button><button type="button" id="register-tab">Register</button></div><form id="auth-form">
                 <label for="auth-email">Email address</label>
                 <input id="auth-email" placeholder="you@example.com" type="email" autocomplete="email" maxlength="254" required>
                 <label for="auth-password">Password</label>
-                <input id="auth-password" type="password" autocomplete="current-password" maxlength="72" required>
+                <input id="auth-password" placeholder="At least 8 characters" type="password" autocomplete="current-password" maxlength="72" required>
                 <div class="auth-actions">
-                    <button type="submit" id="auth-submit">Sign in →</button>
+                    <button type="submit" id="auth-submit">Sign in</button>
                 </div>
             </form>
             <p class="switch"><span id="switch-label">Don’t have an account?</span> <button type="button" class="text-button" id="register-button">Create account</button></p>
         </div>
-        <div id="auth-signed-in" hidden>
-            <p>Signed in as <strong id="auth-user"></strong></p>
+        <div id="auth-signed-in" class="signed-in" hidden>
+            <div class="signed-check">✓</div><small class="accent">Signed in</small><h2>Welcome to GameHub</h2><p>You're signed in as <strong id="auth-user"></strong></p>
             <button type="button" id="logout-button" class="secondary-button">Sign out</button>
         </div>
         <p id="auth-status" role="status" aria-live="polite"></p>
     </section>
 </main>
 <script src="/js/auth.js"></script>
+<script src="/js/navigation.js"></script>
 </body>
 </html>
