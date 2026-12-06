@@ -92,6 +92,8 @@ logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
     try {
         await authPost("/api/auth/logout", {});
+        const cart = readCart();
+        if (cart && !cart.pending) clearCart();
         showUser(null);
         authStatus.textContent = "Signed out.";
         authStatus.classList.remove("error");

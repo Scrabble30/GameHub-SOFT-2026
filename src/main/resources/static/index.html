@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><i>G</i>Game<span>Hub</span></a><nav><a href="/" aria-current="page">⌕ &nbsp;Player Lookup</a><a href="/tickets.html">♧ &nbsp;Match Tickets</a><a href="/login.html">♙ &nbsp;Account</a></nav><a class="user-pill" href="/login.html" data-user>◉ &nbsp;Guest</a></header>
+<header class="topbar"><a class="brand" href="/" aria-label="GameHub home"><i>G</i><span class="brand-name">Game<span>Hub</span></span></a><nav aria-label="Main navigation"><a href="/" aria-label="Player Lookup" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Player Lookup</span></a><a href="/tickets.html" aria-label="Match Tickets"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6Z"/><path d="M12 5v2m0 3v2m0 3v2"/></svg><span>Match Tickets</span></a><a href="/login.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Account</span></a></nav><div class="header-actions"><div data-currency-picker class="currency-picker"></div><a class="cart-link" href="/cart.html" aria-label="View cart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg><span data-cart-count>0</span></a><a class="user-pill" href="/login.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-user>Guest</span></a></div></header>
 <main class="page lookup-page">
     <section class="hero">
         <p class="eyebrow">Player statistics</p>
@@ -32,6 +32,8 @@
     </article>
 </main>
 <script src="/js/app.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/currency.js"></script>
 <script src="/js/navigation.js"></script>
 </body>
 </html>

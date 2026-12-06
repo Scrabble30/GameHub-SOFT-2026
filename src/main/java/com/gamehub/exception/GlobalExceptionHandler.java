@@ -8,6 +8,23 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(ExchangeRateUnavailableException.class)
+    public ProblemDetail handleUnavailableRate(ExchangeRateUnavailableException exception) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
+        problem.setTitle("Exchange rates unavailable");
+        problem.setDetail(exception.getMessage());
+        return problem;
+    }
+
+    @ExceptionHandler(ExchangeRateChangedException.class)
+    public ProblemDetail handleChangedRate(ExchangeRateChangedException exception) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setTitle("Price changed");
+        problem.setDetail(exception.getMessage());
+        problem.setProperty("quote", exception.getQuote());
+        return problem;
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
 

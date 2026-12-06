@@ -25,11 +25,22 @@ public class TicketOrder {
     @Column(name = "total_dkk", precision = 10, scale = 2)
     private BigDecimal totalDkk;
 
-    public TicketOrder(Match match, AppUser user, String requestId, int quantity, BigDecimal totalDkk) {
+    @Column(name = "holder_name", length = 150)
+    private String holderName;
+    @Column(name = "holder_address", length = 255)
+    private String holderAddress;
+    @Column(name = "holder_zip", length = 20)
+    private String holderZip;
+
+    public TicketOrder(Match match, AppUser user, String requestId, int quantity, BigDecimal totalDkk,
+                       String holderName, String holderAddress, String holderZip) {
         this.match = match;
         this.user = user;
         this.requestId = requestId;
         this.quantity = quantity;
         this.totalDkk = totalDkk;
+        this.holderName = holderName;
+        this.holderAddress = holderAddress;
+        this.holderZip = holderZip;
     }
 }

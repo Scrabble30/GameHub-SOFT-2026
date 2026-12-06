@@ -5,9 +5,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import com.gamehub.enums.Currency;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,7 +24,12 @@ import java.util.UUID;
 public class TicketController {
     private final TicketService tickets;
 
-    public record Purchase(@Positive int quantity, @NotNull UUID requestId) {}
+    public record Purchase(@Positive int quantity, @NotNull UUID requestId,
+                           @NotBlank @Size(max = 150) String holderName,
+                           @NotBlank @Size(max = 255) String holderAddress,
+                           @NotBlank @Pattern(regexp = "[0-9]{4}") String holderZip,
+                           @NotBlank String currency, @NotNull BigDecimal reviewedRate,
+                           LocalDate reviewedDate, @NotNull BigDecimal reviewedUnitDkk) {}
 
     @GetMapping
     public List<TicketService.Offer> offers() {
@@ -28,6 +39,9 @@ public class TicketController {
     @PostMapping("/{matchId}")
     public TicketService.Receipt buy(@PathVariable Long matchId, @Valid @RequestBody Purchase purchase,
                                      Principal user) {
-        return tickets.buy(matchId, user.getName(), purchase.quantity(), purchase.requestId());
+        return tickets.buy(matchId, user.getName(), purchase.quantity(), purchase.requestId(),
+                purchase.holderName(), purchase.holderAddress(), purchase.holderZip(),
+                Currency.parse(purchase.currency()), purchase.reviewedRate(),
+                purchase.reviewedDate(), purchase.reviewedUnitDkk());
     }
 }
