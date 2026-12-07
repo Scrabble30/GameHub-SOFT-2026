@@ -9,6 +9,7 @@ import com.gamehub.entity.jpa.TeamPlayerId;
 import com.gamehub.exception.BusinessValidationException;
 import com.gamehub.exception.ResourceConflictException;
 import com.gamehub.exception.ResourceNotFoundException;
+import com.gamehub.repository.jpa.TeamCoachRepository;
 import com.gamehub.repository.jpa.TeamPlayerRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
@@ -23,6 +24,7 @@ import java.time.LocalDateTime;
 public class MembershipService {
     private final EntityManager entities;
     private final TeamPlayerRepository players;
+    private final TeamCoachRepository coaches;
 
     public TeamPlayer joinPlayer(Long teamId, Long playerId) {
         Player player = lockMember(Player.class, playerId);
@@ -49,17 +51,14 @@ public class MembershipService {
         return players.save(new TeamPlayer(team, player, start, end));
     }
 
-    public void saveCoach(Long teamId, Long coachId, LocalDateTime start, LocalDateTime end) {
-        validateDates(start, end);
+    public void saveCoach(Long teamId, Long coachId, LocalDateTime joinedAt, LocalDateTime leftAt) {
+        validateDates(joinedAt, leftAt);
         Coach coach = lockMember(Coach.class, coachId);
         Team team = findTeam(teamId);
-        var periods = entities.createQuery("""
-                select c from TeamCoach c where c.team.id = :team and c.coach.id = :coach
-                """, TeamCoach.class).setParameter("team", teamId).setParameter("coach", coachId).getResultList();
-        for (var period : periods) {
-            checkOverlap(start, end, period.getId().getJoinedAt(), period.getLeftAt());
+        for (TeamCoach period : coaches.findByTeam_IdAndCoach_Id(teamId, coachId)) {
+            checkOverlap(joinedAt, leftAt, period.getId().getJoinedAt(), period.getLeftAt());
         }
-        entities.merge(new TeamCoach(team, coach, start, end));
+        entities.merge(new TeamCoach(team, coach, joinedAt, leftAt));
     }
 
     private Team findTeam(Long id) {
@@ -74,19 +73,20 @@ public class MembershipService {
         return member;
     }
 
-    static void validateDates(LocalDateTime start, LocalDateTime end) {
-        if ((start != null && start.getNano() != 0) || (end != null && end.getNano() != 0)) {
+    static void validateDates(LocalDateTime joinedAt, LocalDateTime leftAt) {
+        if ((joinedAt != null && joinedAt.getNano() != 0) || (leftAt != null && leftAt.getNano() != 0)) {
             throw new BusinessValidationException("Membership times use whole seconds.");
         }
-        if (start == null || (end != null && !end.isAfter(start))) {
+        if (joinedAt == null || (leftAt != null && !leftAt.isAfter(joinedAt))) {
             throw new BusinessValidationException("A membership needs a start and an optional later end.");
         }
     }
 
-    static void checkOverlap(LocalDateTime start, LocalDateTime end, LocalDateTime otherStart, LocalDateTime otherEnd) {
-        if (start.equals(otherStart)) return; // Updating this period's end.
-        boolean startsBeforeOtherEnds = otherEnd == null || start.isBefore(otherEnd);
-        boolean endsAfterOtherStarts = end == null || end.isAfter(otherStart);
+    static void checkOverlap(LocalDateTime joinedAt, LocalDateTime leftAt,
+                             LocalDateTime otherJoinedAt, LocalDateTime otherLeftAt) {
+        if (joinedAt.equals(otherJoinedAt)) return; // Updating this period's end.
+        boolean startsBeforeOtherEnds = otherLeftAt == null || joinedAt.isBefore(otherLeftAt);
+        boolean endsAfterOtherStarts = leftAt == null || leftAt.isAfter(otherJoinedAt);
         if (startsBeforeOtherEnds && endsAfterOtherStarts) {
             throw new BusinessValidationException("Membership periods overlap.");
         }
