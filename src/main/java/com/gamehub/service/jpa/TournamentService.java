@@ -1,5 +1,6 @@
 package com.gamehub.service.jpa;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -205,17 +206,26 @@ public class TournamentService {
             long played = 0;
             long won = 0;
             for (Match match : matches) {
-                if (team.getId().equals(match.getTeamA().getId()) || team.getId().equals(match.getTeamB().getId())) {
+                if (participated(team, match)) {
                     played++;
-                    if (team.getId().equals(match.getWinnerTeam().getId())) won++;
+                    if (team.getId().equals(match.getWinnerTeam().getId())) {
+                        won++;
+                    }
                 }
             }
+            long losses = played - won;
+            BigDecimal winRate = WinRate.percent(won, played);
             rows.add(new TournamentStandingResponse(team.getId(), team.getName(), played, won,
-                    played - won, WinRate.percent(won, played)));
+                    losses, winRate));
         }
         rows.sort(Comparator.comparing(TournamentStandingResponse::wins).reversed()
                 .thenComparing(TournamentStandingResponse::matchWinRate, Comparator.nullsLast(Comparator.reverseOrder())));
         return rows;
+    }
+
+    private boolean participated(Team team, Match match) {
+        return team.getId().equals(match.getTeamA().getId())
+                || team.getId().equals(match.getTeamB().getId());
     }
 
     private Tournament getTournamentOrThrow(Long id) {
