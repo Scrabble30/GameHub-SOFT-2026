@@ -1,27 +1,24 @@
 package com.gamehub.service.jpa;
 
-import java.math.BigDecimal;
 import java.util.List;
-import java.util.Collections;
-import com.gamehub.repository.jpa.GameRepository;
+
+import com.gamehub.dto.TeamWinRateResponse;
+import com.gamehub.exception.ResourceNotFoundException;
 import com.gamehub.repository.jpa.MatchRepository;
 import com.gamehub.repository.jpa.TeamRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.gamehub.exception.ResourceNotFoundException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class TeamStatisticsService {
 
-    private final JdbcTemplate jdbcTemplate;
+    private final MatchRepository matchRepository;
+    private final TeamRepository teamRepository;
 
-    private final MatchRepository matches;
-    private final GameRepository games;
-    private final TeamRepository teams;
+    private final JdbcTemplate jdbcTemplate;
 
     public List<PlayerStatistics> getStatistics(Long playerId, Long teamId) {
         Integer membershipCount = jdbcTemplate.queryForObject("""
@@ -49,20 +46,21 @@ public class TeamStatisticsService {
     }
 
     @Transactional(readOnly = true)
-    public TeamWinRates getTeamWinRates(Long teamId) {
-        if (!teams.existsById(teamId)) {
+    public TeamWinRateResponse getTeamWinRate(Long teamId) {
+        if (!teamRepository.existsById(teamId)) {
             throw new ResourceNotFoundException("Team not found.");
         }
-        List<Long> matchWinners = matches.completedMatchWinners(teamId);
-        List<Long> gameWinners = games.completedGameWinners(teamId);
-        return new TeamWinRates(WinRate.percent(Collections.frequency(matchWinners, teamId), matchWinners.size()),
-                WinRate.percent(Collections.frequency(gameWinners, teamId), gameWinners.size()));
-    }
 
-    public record TeamWinRates(BigDecimal matchWinRatePercent, BigDecimal gameWinRatePercent) {
+        long matchesPlayed = matchRepository.countCompletedMatches(teamId);
+        long matchesWon = matchRepository.countCompletedMatchWins(teamId);
+
+        return new TeamWinRateResponse(
+                matchesWon,
+                matchesPlayed,
+                new WinRate(matchesWon, matchesPlayed).percentage());
     }
 
     public record PlayerStatistics(Long playerId, String nickname, long gamesPlayed,
-                                   Double averageKills, Double averageDeaths, Double averageAssists) {
+            Double averageKills, Double averageDeaths, Double averageAssists) {
     }
 }

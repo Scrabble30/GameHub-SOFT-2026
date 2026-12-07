@@ -32,38 +32,39 @@ import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
+import com.gamehub.dto.TeamWinRateResponse;
 import com.gamehub.service.jpa.TeamService;
 
 import jakarta.validation.Valid;
 
-@RequiredArgsConstructor
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/mysql/teams")
 @Tag(name = "MySQL", description = "GameHub resources stored in the MySQL database")
 public class TeamController {
     private final TeamService teamService;
 
-    private final MembershipService memberships;
-    private final TeamStatisticsService statistics;
+    private final MembershipService membershipService;
+    private final TeamStatisticsService teamStatisticsService;
 
-    @GetMapping("/{id}/win-rates")
-    public TeamStatisticsService.TeamWinRates winRates(@PathVariable Long id) {
-        return statistics.getTeamWinRates(id);
+    @GetMapping("/{id}/win-rate")
+    public TeamWinRateResponse winRate(@PathVariable Long id) {
+        return teamStatisticsService.getTeamWinRate(id);
     }
 
     public record Period(@NotNull LocalDateTime joinedAt, LocalDateTime leftAt) {}
 
     @PutMapping("/{teamId}/players/{playerId}/membership")
     public ResponseEntity<Void> savePlayerPeriod(@PathVariable Long teamId, @PathVariable Long playerId,
-                                                 @Valid @RequestBody Period period) {
-        memberships.savePlayer(teamId, playerId, period.joinedAt(), period.leftAt());
+            @Valid @RequestBody Period period) {
+        membershipService.savePlayer(teamId, playerId, period.joinedAt(), period.leftAt());
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{teamId}/coaches/{coachId}/membership")
     public ResponseEntity<Void> saveCoachPeriod(@PathVariable Long teamId, @PathVariable Long coachId,
-                                                @Valid @RequestBody Period period) {
-        memberships.saveCoach(teamId, coachId, period.joinedAt(), period.leftAt());
+            @Valid @RequestBody Period period) {
+        membershipService.saveCoach(teamId, coachId, period.joinedAt(), period.leftAt());
         return ResponseEntity.noContent().build();
     }
 

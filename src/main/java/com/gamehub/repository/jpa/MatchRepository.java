@@ -35,8 +35,16 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
     List<Match> findByTournament_IdAndStatus(Long tournamentId, MatchStatus status);
 
     @Query("""
-            select m.winnerTeam.id from Match m where m.status = com.gamehub.enums.MatchStatus.COMPLETED
+            select count(m) from Match m
+            where m.status = com.gamehub.enums.MatchStatus.COMPLETED
             and (m.teamA.id = :teamId or m.teamB.id = :teamId)
             """)
-    List<Long> completedMatchWinners(Long teamId);
+    long countCompletedMatches(Long teamId);
+
+    @Query("""
+            select count(m) from Match m
+            where m.status = com.gamehub.enums.MatchStatus.COMPLETED
+            and m.winnerTeam.id = :teamId
+            """)
+    long countCompletedMatchWins(Long teamId);
 }

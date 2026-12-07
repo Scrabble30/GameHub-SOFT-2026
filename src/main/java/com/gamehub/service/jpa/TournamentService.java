@@ -211,7 +211,7 @@ public class TournamentService {
                 }
             }
             rows.add(new TournamentStandingResponse(team.getId(), team.getName(), played, won,
-                    played - won, WinRate.percent(won, played)));
+                    played - won, new WinRate(won, played).percentage()));
         }
         rows.sort(Comparator.comparing(TournamentStandingResponse::wins).reversed()
                 .thenComparing(TournamentStandingResponse::matchWinRate, Comparator.nullsLast(Comparator.reverseOrder())));

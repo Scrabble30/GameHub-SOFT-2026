@@ -23,7 +23,7 @@ Alle kan hente kommende kampe med `GET /api/mysql/tickets` og priser med `GET /a
 ## Kode og test
 
 - `SeriesResult.winner` afgør BO1/BO3/BO5 ud fra vinderne i rækkefølge. `MatchService` gemmer rettelser, kampstatus og statushistorik i samme transaktion.
-- `WinRate.percent` beregner procent med to decimaler. Et hold uden relevante resultater har ingen win rate. `TournamentService` medtager også tilmeldte hold uden kampe i stillingen.
+- `WinRate.percentage` beregner procent med to decimaler. Et hold uden kampe har ingen win rate. `TournamentService` medtager også tilmeldte hold uden kampe i stillingen.
 - `MembershipService` validerer medlemsperioder for spillere og trænere. En periode må begynde præcis, når den forrige slutter. `GameService` gemmer spillerstatistik per game.
 - `TicketService.priceFor` kontrollerer antal, ledige pladser og grænsen pr. bruger og beregner prisen. Metoden kan kaldes direkte fra en unit-test i samme pakke.
 - CitoAPI bruges fortsat til eksterne LoL-data under `/api/cito/lol/**`. Livekald kræver `CITO_API_KEY`; HTTP-klienten kan udskiftes til test.
