@@ -32,9 +32,18 @@ async function showPricesInDkk() {
     document.querySelectorAll(".match-rate").forEach(note => { note.textContent = ""; });
 }
 
+function quantityInCart() {
+    const cart = readCart();
+    return cart?.owner === user.email ? cart.items.find(item => item.matchId === selectedOffer.matchId)?.quantity || 0 : 0;
+}
+
 async function updateDialog() {
     const version = ++dialogVersion;
-    const max = Math.min(selectedOffer.available, selectedOffer.limitPerUser);
+    const max = Math.max(0, Math.min(selectedOffer.available, selectedOffer.limitPerUser) - quantityInCart());
+    document.querySelector("#add-cart").disabled = max === 0;
+    if (max === 0) {
+        document.querySelector("#dialog-error").textContent = "You already have the maximum number of tickets for this match in your cart.";
+    }
     document.querySelector("#dialog-quantity").textContent = quantity;
     document.querySelector("#dialog-availability").textContent = selectedOffer.available + " seats available";
     document.querySelector("#dialog-total").textContent = "Loading…";
@@ -63,11 +72,20 @@ document.querySelector("#increase").addEventListener("click", () => { quantity++
 document.querySelector("#cancel").addEventListener("click", () => dialog.close());
 document.querySelector("#add-cart").addEventListener("click", () => {
     const existing = readCart();
-    if (existing?.pending) {
+    if (existing?.owner === user.email && existing.pending) {
         document.querySelector("#dialog-error").textContent = "Finish or retry your pending purchase before changing the cart.";
         return;
     }
-    saveCart({ owner: user.email, matchId: selectedOffer.matchId, quantity });
+    const total = quantityInCart() + quantity;
+    if (total > Math.min(selectedOffer.available, selectedOffer.limitPerUser)) {
+        document.querySelector("#dialog-error").textContent = "You cannot add more tickets for this match.";
+        return;
+    }
+    const cart = existing?.owner === user.email ? existing : { owner: user.email, items: [] };
+    const item = cart.items.find(item => item.matchId === selectedOffer.matchId);
+    if (item) item.quantity = total;
+    else cart.items.push({ matchId: selectedOffer.matchId, quantity: total });
+    saveCart(cart);
     dialog.close();
     window.location.href = "/cart.html";
 });

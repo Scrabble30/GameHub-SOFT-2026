@@ -6,7 +6,7 @@ GameHub bruger Java 21, Maven Wrapper og Docker Compose. Backend serverer også 
 
 1. Kopiér `.env.example` til `.env` (PowerShell: `Copy-Item .env.example .env`). Sæt `MYSQL_ROOT_PASSWORD` og `MYSQL_APP_PASSWORD` til forskellige lokale adgangskoder.
 2. Kør `docker compose up -d`. Følg opstarten med `docker compose logs -f gamehub_db`. Vent på, at MySQL har afsluttet initialiseringen af tabeller, appkonto og demodata.
-3. Start `./mvnw spring-boot:run` eller `.\mvnw.cmd spring-boot:run` på Windows. Åbn [GameHub](http://localhost:8080/), og søg efter Frost. På [billetsiden](http://localhost:8080/tickets.html) vises den kommende opvisningskamp.
+3. Start `./mvnw spring-boot:run` eller `.\mvnw.cmd spring-boot:run` på Windows. Åbn [GameHub](http://localhost:8080/), og søg efter Frost. På [billetsiden](http://localhost:8080/tickets.html) vises tre kommende opvisningskampe.
 4. Registrér en bruger via [Sign in](http://localhost:8080/login.html). Efter login kan brugeren gennemføre et demo-checkout. Administrative ændringer af hold og kampe kræver rollen `ADMIN`. En databaseadministrator kan tildele rollen til en konkret registreret demobruger i `app_users`. Nye brugere får `USER`.
 5. Til eksterne LoL-opslag sæt `CITO_API_KEY` og genstart appen. Swagger til MySQL findes på [/api-docs.html](http://localhost:8080/api-docs.html).
 
@@ -26,4 +26,21 @@ Kør `./mvnw clean verify` (Windows: `.\mvnw.cmd clean verify`). Integrationstes
 
 En database, der blev oprettet før checkout-flowet, skal opgraderes én gang med `data/database/migrations/09_add_ticket_holder.sql` af en databaseadministrator, før den nye backend startes. Tag en backup først. Scriptet ændrer den eksisterende tabel og bevarer tidligere ordrer. Nye databaser får kolonnerne via init-scripts automatisk. Kør ikke opgraderingsscriptet på en ny database, hvor kolonnerne allerede findes.
 
-Billetkurven gemmes i den aktuelle browser. Den indeholder én kamp ad gangen, og demo-checkout gemmer ingen ordre og reducerer ikke ledige pladser. Der bruges danske postnumre med fire cifre. Navn og adresse vises i bekræftelsen.
+Billetkurven gemmes i den aktuelle browser. Den kan indeholde flere kampe med op til fire billetter pr. kamp, og demo-checkout gemmer ingen ordre og reducerer ikke ledige pladser. Der bruges danske postnumre med fire cifre. Navn og adresse vises i bekræftelsen.
+
+
+For at tilføje de to ekstra opvisningskampe til en eksisterende Compose-database kan du køre:
+
+```sh
+docker compose exec -T gamehub_db sh -c 'exec mysql -u root -p"$MYSQL_ROOT_PASSWORD" gameHub' < data/database/migrations/10_add_ticket_matches.sql
+```
+
+Scriptet kan køres igen uden at oprette kampene flere gange. Nye databaser får dem automatisk ved første opstart.
+
+For at bruge forskellige venues i en eksisterende database, kør også:
+
+```sh
+docker compose exec -T gamehub_db sh -c 'exec mysql -u root -p"$MYSQL_ROOT_PASSWORD" gameHub' < data/database/migrations/11_ticket_venues.sql
+```
+
+Demoarenaen har otte pladser, så lav tilgængelighed kan vises uden fiktive ordrer.

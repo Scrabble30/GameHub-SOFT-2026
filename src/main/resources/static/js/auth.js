@@ -14,7 +14,7 @@ function showUser(user) {
     signedIn.hidden = !user;
     document.querySelector(".registry").hidden = Boolean(user);
     document.querySelector(".auth-page").classList.toggle("is-signed-in", Boolean(user));
-    document.querySelectorAll("[data-user]").forEach(element => { element.textContent = user ? "◉  " + user.email : "◉  Guest"; });
+    document.querySelectorAll("[data-user]").forEach(element => { element.textContent = user ? user.email : "Guest"; });
     document.querySelector("#auth-user").textContent = user?.email ?? "";
     authPassword.value = "";
 }

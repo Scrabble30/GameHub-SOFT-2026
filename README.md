@@ -18,7 +18,7 @@ docker compose up -d
 
 En ny database indeholder en opvisningskamp 30 dage efter installationen. En billet koster som standard 100 DKK, og en bruger kan vælge højst fire billetter pr. kamp. Salget kræver en planlagt kamp med fremtidig start og en turnering med kendt venue-kapacitet. Hver kamp har sin egen beholdning. Checkout viser en demobekræftelse uden betaling og uden at gemme en ny ordre.
 
-Alle kan hente kommende kampe med `GET /api/mysql/tickets` og priser med `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. Svaret indeholder kursdato, kurs og afrundede beløb som tekst. En indlogget bruger sender demo-checkout til `POST /api/mysql/tickets/{matchId}` med antal, UUID, billetindehaver samt den viste valuta, kurs, kursdato og DKK-enhedspris. Backend beregner totalen igen. Ændrer kursen eller prisen sig, returneres HTTP 409 med et nyt tilbud, som brugeren skal godkende.
+Alle kan hente kommende kampe med `GET /api/mysql/tickets` og priser med `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. Svaret indeholder kursdato, kurs og afrundede beløb som tekst. En indlogget bruger kan sende demo-checkout for flere kampe til `POST /api/mysql/tickets/checkout` med antal og UUID pr. kamp samt billetindehaver, valuta og de viste kurser og DKK-enhedspriser. Det eksisterende endpoint `POST /api/mysql/tickets/{matchId}` kan fortsat bruges til én kamp. Backend beregner totalen igen. Ændrer kursen eller prisen sig, returneres HTTP 409 med et nyt tilbud, som brugeren skal godkende.
 
 ## Kode og test
 

@@ -6,14 +6,24 @@
 </head><body>
 <header class="topbar"><a class="brand" href="/" aria-label="GameHub home"><i>G</i><span class="brand-name">Game<span>Hub</span></span></a><nav aria-label="Main navigation"><a href="/" aria-label="Player Lookup"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Player Lookup</span></a><a href="/tickets.html" aria-label="Match Tickets"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6Z"/><path d="M12 5v2m0 3v2m0 3v2"/></svg><span>Match Tickets</span></a><a href="/login.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Account</span></a></nav><div class="header-actions"><div data-currency-picker class="currency-picker"></div><a class="cart-link" href="/cart.html" aria-label="View cart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg><span data-cart-count>0</span></a><a class="user-pill" href="/login.html" aria-label="Account"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span data-user>Guest</span></a></div></header>
 <main class="page checkout-page">
-    <div class="checkout-steps"><span id="step-cart"><b>1</b><span>Cart</span></span><span id="step-checkout"><b>2</b><span>Checkout</span></span><span id="step-confirmation"><b>3</b><span>Confirmation</span></span></div>
+    <div class="checkout-steps" aria-label="Checkout progress"><span id="step-cart" class="active" aria-current="step"><b>1</b><span>Cart</span></span><span id="step-checkout"><b>2</b><span>Checkout</span></span><span id="step-confirmation"><b>3</b><span>Confirmation</span></span></div>
     <p class="eyebrow" id="page-kicker">Your cart</p><h1 id="page-heading">Tickets in your lineup.</h1><p class="intro" id="page-intro">Review your match tickets and quantity before checkout.</p>
     <p data-rate-warning class="rate-warning" role="status" hidden></p><p id="page-message" role="status" aria-live="polite">Loading cart…</p>
     <div id="cart-content" class="checkout-layout" hidden>
-        <section class="panel checkout-card">
-            <div class="cart-match"><div class="cart-team-icons" aria-hidden="true"><span id="cart-team-a" class="team-avatar"></span><span id="cart-team-b" class="team-avatar"></span></div><div class="cart-match-info"><small>Upcoming match</small><h2 id="match-title"></h2><p id="match-date" class="muted"></p><p id="match-venue" class="muted"></p></div><button id="remove" class="text-button" type="button">Remove</button></div>
-            <div class="quantity-row"><div class="stepper"><button id="minus" type="button" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button id="plus" type="button" aria-label="Increase quantity">+</button></div><span id="unit-price" class="muted"></span><div><strong id="line-total"></strong><p id="cart-rate" class="rate-note"></p></div></div>
-        </section>
+        <div id="cart-items" class="cart-items"></div>
+        <template id="cart-item-template">
+            <section class="panel checkout-card">
+                <div class="cart-match">
+                    <div class="cart-team-icons" aria-hidden="true"><span class="team-avatar team-a"></span><span class="team-avatar team-b"></span></div>
+                    <div class="cart-match-info"><small>Upcoming match</small><h2 class="match-title"></h2><p class="match-date muted"></p><p class="match-venue muted"></p></div>
+                    <button class="remove text-button" type="button">Remove</button>
+                </div>
+                <div class="quantity-row">
+                    <div class="stepper"><button class="minus" type="button" aria-label="Decrease quantity">−</button><span class="quantity"></span><button class="plus" type="button" aria-label="Increase quantity">+</button></div>
+                    <span class="unit-price muted"></span><div><strong class="line-total"></strong><div class="item-rate rate-note"></div></div>
+                </div>
+            </section>
+        </template>
         <aside class="panel checkout-card summary"><h2>Order summary</h2><div><span>Tickets</span><strong id="summary-count"></strong></div><div><span>Service fee</span><strong class="accent">0 DKK</strong></div><div class="summary-total"><strong>Total</strong><strong id="summary-total"></strong></div><button id="checkout-button" type="button">Proceed to checkout →</button><a href="/tickets.html">Continue shopping</a></aside>
     </div>
     <div id="checkout-content" class="checkout-layout" hidden>
@@ -24,7 +34,7 @@
             <label for="holder-zip">ZIP code</label><input id="holder-zip" name="holderZip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Danish ZIP code" required>
             <div class="dialog-actions"><button type="button" class="secondary-button" id="back">Back to cart</button><button type="submit" id="complete">Complete purchase</button></div>
         </form>
-        <aside class="panel checkout-card summary"><h2>Order summary</h2><div data-currency-picker class="currency-picker"></div><div><span id="checkout-match"></span><strong id="checkout-total"></strong></div><p id="checkout-quantity" class="muted"></p><p id="checkout-rate" class="rate-note"></p><p class="muted">The exchange rate is locked when you complete the purchase.</p><div class="summary-total"><strong>Total</strong><strong id="checkout-grand-total"></strong></div></aside>
+        <aside class="panel checkout-card summary"><h2>Order summary</h2><div data-currency-picker class="currency-picker"></div><div id="checkout-items" class="checkout-items"></div><p id="checkout-rate" class="rate-note"></p><p class="muted">The exchange rate is locked when you complete the purchase.</p><div class="summary-total"><strong>Total</strong><strong id="checkout-grand-total"></strong></div></aside>
     </div>
-    <section id="confirmation" class="panel" hidden><div class="confirmation-heading"><div class="signed-check">✓</div><p class="eyebrow">Demo complete</p><h2>Your ticket selection is ready.</h2><p id="receipt-number"></p></div><div class="confirmation-details"><div><small>Your tickets</small><p id="receipt-match"></p><p id="receipt-rate" class="rate-note"></p></div><div><small>Ticket holder</small><p id="receipt-address"></p></div></div><div class="confirmation-actions"><a class="button-link" href="/tickets.html">Back to Match Tickets →</a></div></section>
+    <section id="confirmation" class="panel" hidden><div class="confirmation-heading"><div class="signed-check">✓</div><p class="eyebrow">Demo complete</p><h2>Your ticket selection is ready.</h2><p id="receipt-number"></p></div><div class="confirmation-details"><div><small>Your tickets</small><p id="receipt-match"></p><p id="receipt-total"></p><p id="receipt-rate" class="rate-note"></p></div><div><small>Ticket holder</small><p id="receipt-address"></p></div></div><div class="confirmation-actions"><a class="button-link" href="/tickets.html">Back to Match Tickets →</a></div></section>
 </main></body></html>

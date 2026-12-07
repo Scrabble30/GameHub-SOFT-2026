@@ -23,6 +23,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import java.util.Objects;
+import java.util.HashSet;
 
 @Service
 @RequiredArgsConstructor
@@ -40,6 +41,23 @@ public class TicketService {
                           String teamA, String teamB, String venue, LocalDateTime startsAt,
                           String holderName, String holderAddress, String holderZip,
                           CurrencyService.Quote quote, boolean demo) {}
+
+    public record CheckoutItem(Long matchId, int quantity, UUID requestId,
+                               BigDecimal reviewedRate, LocalDate reviewedDate, BigDecimal reviewedUnitDkk) {}
+
+    @Transactional(readOnly = true)
+    public List<Receipt> checkout(List<CheckoutItem> items, String email, String name, String address,
+                                  String zip, Currency currency) {
+        if (items.isEmpty()) throw new BusinessValidationException("The cart is empty.");
+        var matchIds = new HashSet<Long>();
+        for (CheckoutItem item : items) {
+            if (!matchIds.add(item.matchId())) {
+                throw new BusinessValidationException("Each match can only appear once in the cart.");
+            }
+        }
+        return items.stream().map(item -> buy(item.matchId(), email, item.quantity(), item.requestId(),
+                name, address, zip, currency, item.reviewedRate(), item.reviewedDate(), item.reviewedUnitDkk())).toList();
+    }
 
     @Transactional(readOnly = true)
     public List<Offer> upcoming() {

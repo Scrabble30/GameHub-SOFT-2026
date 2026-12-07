@@ -211,3 +211,22 @@ h2 { font-size:1.25rem; }
     .topbar nav a { font-size:.875rem; }
     .match-details { grid-template-columns:1fr; }
 }
+
+/* Checkout progress and ticket quantity controls. */
+.checkout-steps > span > span { flex:0 0 auto; border:0; padding:0; }
+.checkout-steps > span.completed b { background:var(--accent); border-color:var(--accent); color:#041e22; }
+.checkout-steps > span.completed::after { background:var(--accent); }
+.checkout-card .quantity-row { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; }
+.checkout-card .stepper { flex:none; width:max-content; }
+.checkout-card .stepper button { flex:none; }
+.checkout-card .quantity-row > div:last-child { margin-left:0; }
+@media (max-width:640px) {
+    .checkout-card .quantity-row { grid-template-columns:auto minmax(0, 1fr); }
+    .checkout-card .quantity-row > div:last-child { grid-column:1 / -1; width:auto; text-align:right; }
+}
+.cart-items { display:grid; gap:1rem; min-width:0; }
+.cart-match .remove { flex:none; }
+.summary .checkout-items { display:grid; gap:1rem; }
+.checkout-items > div { display:flex; justify-content:space-between; gap:1rem; }
+.checkout-items > div span { min-width:0; }
+#receipt-match span { display:block; margin-bottom:.5rem; }

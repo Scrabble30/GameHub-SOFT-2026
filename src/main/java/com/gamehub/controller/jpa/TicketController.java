@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
@@ -30,6 +31,25 @@ public class TicketController {
                            @NotBlank @Pattern(regexp = "[0-9]{4}") String holderZip,
                            @NotBlank String currency, @NotNull BigDecimal reviewedRate,
                            LocalDate reviewedDate, @NotNull BigDecimal reviewedUnitDkk) {}
+
+    public record CartItem(@NotNull @Positive Long matchId, @Positive int quantity, @NotNull UUID requestId,
+                           @NotNull BigDecimal reviewedRate, LocalDate reviewedDate,
+                           @NotNull BigDecimal reviewedUnitDkk) {}
+
+    public record Checkout(@NotEmpty List<@Valid @NotNull CartItem> items,
+                           @NotBlank @Size(max = 150) String holderName,
+                           @NotBlank @Size(max = 255) String holderAddress,
+                           @NotBlank @Pattern(regexp = "[0-9]{4}") String holderZip,
+                           @NotBlank String currency) {}
+
+    @PostMapping("/checkout")
+    public List<TicketService.Receipt> checkout(@Valid @RequestBody Checkout checkout, Principal user) {
+        var items = checkout.items().stream().map(item -> new TicketService.CheckoutItem(
+                item.matchId(), item.quantity(), item.requestId(), item.reviewedRate(),
+                item.reviewedDate(), item.reviewedUnitDkk())).toList();
+        return tickets.checkout(items, user.getName(), checkout.holderName(), checkout.holderAddress(),
+                checkout.holderZip(), Currency.parse(checkout.currency()));
+    }
 
     @GetMapping
     public List<TicketService.Offer> offers() {
