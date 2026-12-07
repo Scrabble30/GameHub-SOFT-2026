@@ -6,7 +6,6 @@ import java.net.URI;
 import java.time.LocalDateTime;
 import jakarta.validation.constraints.NotNull;
 import com.gamehub.service.jpa.MembershipService;
-import com.gamehub.service.jpa.TeamStatisticsService;
 import lombok.RequiredArgsConstructor;
 
 import org.springdoc.core.annotations.ParameterObject;
@@ -32,7 +31,6 @@ import com.gamehub.dto.TeamDto;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamPlayerHistory;
 import com.gamehub.dto.TeamRequestDto;
-import com.gamehub.dto.TeamWinRateResponse;
 import com.gamehub.service.jpa.TeamService;
 
 import jakarta.validation.Valid;
@@ -45,12 +43,6 @@ public class TeamController {
     private final TeamService teamService;
 
     private final MembershipService membershipService;
-    private final TeamStatisticsService teamStatisticsService;
-
-    @GetMapping("/{id}/win-rate")
-    public TeamWinRateResponse winRate(@PathVariable Long id) {
-        return teamStatisticsService.getTeamWinRate(id);
-    }
 
     public record Period(@NotNull LocalDateTime joinedAt, LocalDateTime leftAt) {}
 

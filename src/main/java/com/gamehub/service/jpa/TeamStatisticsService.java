@@ -2,21 +2,14 @@ package com.gamehub.service.jpa;
 
 import java.util.List;
 
-import com.gamehub.dto.TeamWinRateResponse;
 import com.gamehub.exception.ResourceNotFoundException;
-import com.gamehub.repository.jpa.MatchRepository;
-import com.gamehub.repository.jpa.TeamRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class TeamStatisticsService {
-
-    private final MatchRepository matchRepository;
-    private final TeamRepository teamRepository;
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -43,21 +36,6 @@ public class TeamStatisticsService {
                 rs.getLong("id"), rs.getString("nickname"), rs.getLong("games_played"),
                 rs.getObject("avg_kills", Double.class), rs.getObject("avg_deaths", Double.class),
                 rs.getObject("avg_assists", Double.class)), teamId, teamId);
-    }
-
-    @Transactional(readOnly = true)
-    public TeamWinRateResponse getTeamWinRate(Long teamId) {
-        if (!teamRepository.existsById(teamId)) {
-            throw new ResourceNotFoundException("Team not found.");
-        }
-
-        long matchesPlayed = matchRepository.countCompletedMatches(teamId);
-        long matchesWon = matchRepository.countCompletedMatchWins(teamId);
-
-        return new TeamWinRateResponse(
-                matchesWon,
-                matchesPlayed,
-                new WinRate(matchesWon, matchesPlayed).percentage());
     }
 
     public record PlayerStatistics(Long playerId, String nickname, long gamesPlayed,
