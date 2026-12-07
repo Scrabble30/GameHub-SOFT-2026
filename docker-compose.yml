@@ -12,5 +12,15 @@ services:
       - gamehub_db_data:/var/lib/mysql
       - ./data/database/init:/docker-entrypoint-initdb.d
 
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+
 volumes:
   gamehub_db_data:
+  sonarqube_data:
