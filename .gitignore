@@ -238,3 +238,4 @@ $RECYCLE.BIN/
 # End of https://www.toptal.com/developers/gitignore/api/java,maven,visualstudiocode,intellij+all,dotenv,windows,macos,linux
 
 Cloud_Deployment.txt
+SonarQube.txt
