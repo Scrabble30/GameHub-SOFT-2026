@@ -24,7 +24,6 @@ Alle kan hente kommende kampe med `GET /api/mysql/tickets` og priser med `GET /a
 
 - `MembershipService` opretter nye spillere-medlemsperioder med starttidspunktet. `GameService` henter spillerstatistik og items per game.
 - `TicketService.priceFor` kontrollerer antal, ledige pladser og grænsen pr. bruger og beregner prisen. Metoden kan kaldes direkte fra en unit-test i samme pakke.
-- CitoAPI bruges fortsat til eksterne LoL-data under `/api/cito/lol/**`. Livekald kræver `CITO_API_KEY`; HTTP-klienten kan udskiftes til test.
 
 Kør `./mvnw clean verify` med Docker startet for at bygge projektet og køre de eksisterende tests. Integrationstestene bruger deres egne MySQL-containere. Se [lokal opsætning](PROJECT_SETUP.md) og [seeddata](data/database/README.md).
 

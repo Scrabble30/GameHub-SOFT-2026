@@ -13,7 +13,7 @@ import com.gamehub.repository.jpa.AppUserRepository;
 
 /** Checks application startup, account lookup, and password hashing. */
 @Import(MySqlTestConfiguration.class)
-@SpringBootTest(properties = "cito.api-key=test-key")
+@SpringBootTest
 class GameHubApplicationTests {
 
 	@Autowired

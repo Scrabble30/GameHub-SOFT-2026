@@ -26,8 +26,7 @@ import com.gamehub.service.jpa.RegistrationService;
 import com.gamehub.testconfig.MySqlTestConfiguration;
 
 @SpringBootTest(
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-    properties = "cito.api-key=test-key"
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 @Import(MySqlTestConfiguration.class)
 class AuthFlowIntegrationTests {

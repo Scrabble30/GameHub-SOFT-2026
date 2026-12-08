@@ -42,7 +42,6 @@ public class SecurityConfig {
 
                         // Public GET endpoints.
                         .requestMatchers(HttpMethod.GET,
-                                "/api/cito/**",
                                 "/api/mysql/tickets",
                                 "/api/mysql/currency/**",
 
