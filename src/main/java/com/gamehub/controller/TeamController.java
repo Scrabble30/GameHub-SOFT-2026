@@ -27,10 +27,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.gamehub.dto.TeamDto;
+import com.gamehub.dto.TeamResponse;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamPlayerHistory;
-import com.gamehub.dto.TeamRequestDto;
+import com.gamehub.dto.TeamRequest;
 import com.gamehub.service.TeamService;
 
 import jakarta.validation.Valid;
@@ -44,7 +44,8 @@ public class TeamController {
 
     private final MembershipService membershipService;
 
-    public record Period(@NotNull LocalDateTime joinedAt, LocalDateTime leftAt) {}
+    public record Period(@NotNull LocalDateTime joinedAt, LocalDateTime leftAt) {
+    }
 
     @PutMapping("/{teamId}/players/{playerId}/membership")
     public ResponseEntity<Void> savePlayerPeriod(@PathVariable Long teamId, @PathVariable Long playerId,
@@ -63,7 +64,7 @@ public class TeamController {
     // Return a filtered, sorted page of teams.
     @Operation(summary = "List teams")
     @GetMapping
-    public Page<TeamDto> getAllTeams(
+    public Page<TeamResponse> getAllTeams(
             @ParameterObject @ModelAttribute TeamFilter filter,
             @ParameterObject @PageableDefault(size = 20, sort = "id") Pageable pageable) {
         return teamService.getAll(filter, pageable);
@@ -72,7 +73,7 @@ public class TeamController {
     // Return a single team by its ID.
     @Operation(summary = "Get a team by ID")
     @GetMapping("/{id}")
-    public TeamDto getTeamById(@PathVariable Long id) {
+    public TeamResponse getTeamById(@PathVariable Long id) {
         return teamService.getById(id);
     }
 
@@ -92,16 +93,16 @@ public class TeamController {
     // Create a team and return its new URL.
     @Operation(summary = "Create a team")
     @PostMapping
-    public ResponseEntity<TeamDto> createTeam(@Valid @RequestBody TeamRequestDto dto) {
-        TeamDto team = teamService.create(dto);
+    public ResponseEntity<TeamResponse> createTeam(@Valid @RequestBody TeamRequest request) {
+        TeamResponse team = teamService.create(request);
         return ResponseEntity.created(URI.create("/api/mysql/teams/" + team.id())).body(team);
     }
 
     // Replace the team's editable fields.
     @Operation(summary = "Update a team")
     @PutMapping("/{id}")
-    public TeamDto updateTeam(@PathVariable Long id, @Valid @RequestBody TeamRequestDto dto) {
-        return teamService.update(id, dto);
+    public TeamResponse updateTeam(@PathVariable Long id, @Valid @RequestBody TeamRequest request) {
+        return teamService.update(id, request);
     }
 
     // Delete a team and return an empty response.

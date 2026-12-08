@@ -1,9 +1,9 @@
 package com.gamehub.service;
 
-import com.gamehub.dto.TeamDto;
+import com.gamehub.dto.TeamResponse;
 import com.gamehub.dto.TeamFilter;
 import com.gamehub.dto.TeamPlayerHistory;
-import com.gamehub.dto.TeamRequestDto;
+import com.gamehub.dto.TeamRequest;
 import com.gamehub.entity.Team;
 import com.gamehub.entity.TeamPlayer;
 import com.gamehub.exception.ResourceConflictException;
@@ -37,7 +37,7 @@ public class TeamService {
     }
 
     // Save a new team; the database also enforces unique names.
-    public TeamDto create(TeamRequestDto dto) {
+    public TeamResponse create(TeamRequest dto) {
         String name = dto.name().trim();
         if (teamRepository.existsByName(name)) {
             throw new ResourceConflictException("A team with this name already exists.");
@@ -50,12 +50,12 @@ public class TeamService {
     }
 
     // Fetch one team or report that it is missing.
-    public TeamDto getById(Long id) {
+    public TeamResponse getById(Long id) {
         return teamMapper.toDto(findById(id));
     }
 
     // Return a filtered, sorted page of teams.
-    public Page<TeamDto> getAll(TeamFilter filter, Pageable pageable) {
+    public Page<TeamResponse> getAll(TeamFilter filter, Pageable pageable) {
         Specification<Team> spec = Specification.unrestricted();
 
         if (filter.name() != null && !filter.name().isBlank()) {
@@ -89,7 +89,7 @@ public class TeamService {
     }
 
     // Update the editable fields without changing the ID or creation date.
-    public TeamDto update(Long id, TeamRequestDto dto) {
+    public TeamResponse update(Long id, TeamRequest dto) {
         Team team = findById(id);
         String name = dto.name().trim();
         if (teamRepository.existsByNameAndIdNot(name, id)) {
