@@ -263,7 +263,7 @@ async function start() {
         document.querySelector("#holder-address").value = cart.pending.holderAddress;
         document.querySelector("#holder-zip").value = cart.pending.holderZip;
     } else {
-        const response = await fetch("/api/mysql/tickets");
+        const response = await fetch("/api/mysql/tickets/offers");
         if (!response.ok) throw new Error("Could not load match availability.");
         offers = await response.json();
     }

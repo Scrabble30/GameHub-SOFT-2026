@@ -127,7 +127,7 @@ async function start() {
     const response = await fetch("/api/auth/me");
     user = response.ok ? await response.json() : null;
     if (user) document.querySelector("#account-status").textContent = "Signed in as " + user.email;
-    const offersResponse = await fetch("/api/mysql/tickets");
+    const offersResponse = await fetch("/api/mysql/tickets/offers");
     if (!offersResponse.ok) throw new Error("Could not load upcoming matches.");
     const offers = await offersResponse.json();
     feedback.textContent = offers.length ? "" : "No upcoming matches with tickets.";
