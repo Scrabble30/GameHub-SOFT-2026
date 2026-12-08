@@ -1,24 +1,28 @@
 package com.gamehub.currency_api;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import com.gamehub.service.ExchangeRateClient.Rate;
 import com.gamehub.service.FrankfurterClient;
 
-/** Calls the real Frankfurter API; run explicitly when internet access is available. */
-@EnabledIfSystemProperty(named = "currency.live.tests", matches = "true")
+
+/* Testing if our "services/FrankfurterClient" can fetch exchange rates from the Frankfurter API */
+
+@DisplayName("Frankfurter API integration")
+@Tag("integration")
 class FrankfurterIntegrationTest {
-
+    // Checks that Frankfurter returns the currencies and rate data GameHub needs.
     @Test
-    void returnsFiveExchangeRates() {
+    @DisplayName("Fetches exchange rates from Frankfurter")
+    void fetchesExchangeRates() {
         // Arrange
         FrankfurterClient client = new FrankfurterClient("https://api.frankfurter.dev");
 
@@ -26,55 +30,14 @@ class FrankfurterIntegrationTest {
         List<Rate> rates = client.latest();
 
         // Assert
+        assertNotNull(rates);
         assertEquals(5, rates.size());
-    }
-
-    @Test
-    void returnsTheExpectedCurrencies() {
-        // Arrange
-        FrankfurterClient client = new FrankfurterClient("https://api.frankfurter.dev");
-        Set<String> expected = Set.of("EUR", "USD", "GBP", "SEK", "NOK");
-
-        // Act
-        List<Rate> rates = client.latest();
-
-        // Assert
-        assertEquals(expected, rates.stream().map(Rate::quote).collect(Collectors.toSet()));
-    }
-
-    @Test
-    void allRatesUseDkkAsBaseCurrency() {
-        // Arrange
-        FrankfurterClient client = new FrankfurterClient("https://api.frankfurter.dev");
-
-        // Act
-        List<Rate> rates = client.latest();
-
-        // Assert
-        assertTrue(!rates.isEmpty() && rates.stream().allMatch(rate -> "DKK".equals(rate.base())));
-    }
-
-    @Test
-    void allRatesHaveADate() {
-        // Arrange
-        FrankfurterClient client = new FrankfurterClient("https://api.frankfurter.dev");
-
-        // Act
-        List<Rate> rates = client.latest();
-
-        // Assert
-        assertTrue(!rates.isEmpty() && rates.stream().allMatch(rate -> rate.date() != null));
-    }
-
-    @Test
-    void allRatesArePositive() {
-        // Arrange
-        FrankfurterClient client = new FrankfurterClient("https://api.frankfurter.dev");
-
-        // Act
-        List<Rate> rates = client.latest();
-
-        // Assert
-        assertTrue(!rates.isEmpty() && rates.stream().allMatch(rate -> rate.rate() != null && rate.rate().signum() > 0));
+        assertThat(rates).extracting(Rate::quote)
+                .containsExactlyInAnyOrder("EUR", "USD", "GBP", "SEK", "NOK");
+        assertThat(rates).extracting(Rate::base).containsOnly("DKK");
+        assertThat(rates).extracting(Rate::date).doesNotContainNull();
+        assertThat(rates).extracting(Rate::rate)
+                .doesNotContainNull()
+                .allMatch(rate -> rate.signum() > 0);
     }
 }
