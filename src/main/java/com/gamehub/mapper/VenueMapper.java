@@ -2,7 +2,7 @@ package com.gamehub.mapper;
 
 import com.gamehub.dto.VenueRequest;
 import com.gamehub.dto.VenueResponse;
-import com.gamehub.entity.jpa.Venue;
+import com.gamehub.entity.Venue;
 
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,7 @@ package com.gamehub.mapper;
 
 import com.gamehub.dto.PatchRequest;
 import com.gamehub.dto.PatchResponse;
-import com.gamehub.entity.jpa.Patch;
+import com.gamehub.entity.Patch;
 
 import org.springframework.stereotype.Component;
 

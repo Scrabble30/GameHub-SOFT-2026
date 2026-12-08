@@ -2,9 +2,9 @@ package com.gamehub.testconfig;
 
 import java.time.LocalDateTime;
 
-import com.gamehub.entity.jpa.Player;
-import com.gamehub.entity.jpa.Team;
-import com.gamehub.entity.jpa.Tournament;
+import com.gamehub.entity.Player;
+import com.gamehub.entity.Team;
+import com.gamehub.entity.Tournament;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
