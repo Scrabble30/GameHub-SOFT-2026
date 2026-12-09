@@ -34,3 +34,49 @@ Billetkøb foregår via valg af antal, kurv og checkout. Kurven rummer én kamp 
 Ticket prices use DKK as their base. The currency selector displays DKK, EUR, USD, GBP, SEK or NOK using ECB reference rates from the public Frankfurter API. Rates are cached in memory for one hour. If the API is unavailable, the last cached rates remain available with their rate date; after a restart without a cached rate, prices fall back to DKK.
 
 Checkout is a school demonstration. No payment is made and no new ticket order is saved, so a demo checkout does not reduce availability. `TICKET_PRICE_DKK`, `CURRENCY_API_URL` and `CURRENCY_CACHE_DURATION` can be set in `.env`.
+
+## E2E-test med Playwright
+
+GameHub bruger Playwrights Java-API til end-to-end-tests (E2E). Playwright bruges til at automatisere en browser og teste applikationen gennem brugergrænsefladen.
+
+### Forudsætninger
+
+- JDK 21.
+- Projektets Maven Wrapper (`mvnw.cmd`).
+- Playwright Java-dependency i `pom.xml`.
+- Docker Desktop installeret og startet, da integrationstests og E2E-tests bruger MySQL via Testcontainers.
+
+### Installation af Chromium
+
+Playwright kræver en separat browserinstallation. Chromium skal installeres lokalt på hver udviklers computer.
+
+Åbn terminalen i projektets rodmappe, hvor `pom.xml` ligger, og kør:
+
+**Windows (PowerShell):**
+
+```powershell
+.\mvnw.cmd -D exec.classpathScope=test exec:java -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install chromium"
+```
+
+**macOS/Linux:**
+
+```bash
+./mvnw -D exec.classpathScope=test exec:java -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install chromium"
+```
+
+Chromium behøver normalt kun at blive installeret én gang pr. computer. Hvis Playwright-versionen i `pom.xml` ændres, skal browseren muligvis installeres igen.
+
+
+### Kør alle tests
+
+**Windows:**
+
+```powershell
+.\mvnw.cmd test
+```
+
+**macOS/Linux:**
+
+```bash
+./mvnw test
+```
