@@ -11,13 +11,16 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
@@ -262,5 +265,46 @@ class TicketServiceTests {
         assertThat(exception)
                 .isInstanceOf(ResourceNotFoundException.class)
                 .hasMessage("Match not found.");
+    }
+
+    // TC-MATCH-02, TC-MATCH-03, TC-MATCH-04
+    @ParameterizedTest(name = "rejects ineligible match: {0}")
+    @DisplayName("checkout rejects ineligible matches")
+    @MethodSource("ineligibleMatchesProvider")
+    void rejectsIneligibleMatch(Match match) {
+        // Arrange
+        CheckoutRequest request = new CheckoutRequest(
+                List.of(new CheckoutItemRequest(
+                        MATCH_ID, 1, UUID.randomUUID(),
+                        BigDecimal.ONE, null, UNIT_DKK)),
+                "Test Holder", "Test Street 1", "2200", "DKK");
+
+        when(matchRepository.findById(MATCH_ID)).thenReturn(Optional.of(match));
+
+        // Act
+        Throwable exception = catchThrowable(() -> ticketService.checkout(request));
+
+        // Assert
+        assertThat(exception)
+                .isInstanceOf(ResourceConflictException.class)
+                .hasMessage("Tickets are unavailable for this match.");
+    }
+
+    private static Stream<Named<Match>> ineligibleMatchesProvider() {
+        Venue venue = TestEntities.venue(100);
+        Venue noCapacityVenue = TestEntities.venue(null);
+        Tournament tournament = TestEntities.tournament("Test Cup", venue);
+        Tournament noCapTournament = TestEntities.tournament("Test Cup", noCapacityVenue);
+
+        return Stream.of(
+                Named.of(
+                        "match starting now", // TC-MATCH-02 (today)
+                        TestEntities.match(tournament, MatchStatus.SCHEDULED, NOW)),
+                Named.of(
+                        "match in the past", // TC-MATCH-03 (past)
+                        TestEntities.match(tournament, MatchStatus.SCHEDULED, NOW.minusDays(1))),
+                Named.of(
+                        "match without venue capacity", // TC-MATCH-04 (no capacity)
+                        TestEntities.match(noCapTournament, MatchStatus.SCHEDULED, NOW.plusDays(1))));
     }
 }
