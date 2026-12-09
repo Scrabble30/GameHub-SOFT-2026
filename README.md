@@ -18,12 +18,12 @@ docker compose up -d
 
 En ny database indeholder en opvisningskamp 30 dage efter installationen. En billet koster som standard 100 DKK, og en bruger kan vælge højst fire billetter pr. kamp. Salget kræver en planlagt kamp med fremtidig start og en turnering med kendt venue-kapacitet. Hver kamp har sin egen beholdning. Checkout viser en demobekræftelse uden betaling og uden at gemme en ny ordre.
 
-Alle kan hente kommende kampe med `GET /api/mysql/tickets` og priser med `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. Svaret indeholder kursdato, kurs og afrundede beløb som tekst. En indlogget bruger kan sende demo-checkout for flere kampe til `POST /api/mysql/tickets/checkout` med antal og UUID pr. kamp samt billetindehaver, valuta og de viste kurser og DKK-enhedspriser. Det eksisterende endpoint `POST /api/mysql/tickets/{matchId}` kan fortsat bruges til én kamp. Backend beregner totalen igen. Ændrer kursen eller prisen sig, returneres HTTP 409 med et nyt tilbud, som brugeren skal godkende.
+Alle kan hente kommende kampe med `GET /api/mysql/tickets/offers` og priser med `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. Svaret indeholder kursdato, kurs og afrundede beløb som tekst. En indlogget bruger kan sende demo-checkout for flere kampe til `POST /api/mysql/tickets/checkout` med antal og UUID pr. kamp samt billetindehaver, valuta og de viste kurser og DKK-enhedspriser. Backend beregner totalen igen. Ændrer kursen eller prisen sig, returneres HTTP 409 med et nyt tilbud, som brugeren skal godkende.
 
 ## Kode og test
 
 - `MembershipService` opretter nye spillere-medlemsperioder med starttidspunktet. `GameService` henter spillerstatistik og items per game.
-- `TicketService.priceFor` kontrollerer antal, ledige pladser og grænsen pr. bruger og beregner prisen. Metoden kan kaldes direkte fra en unit-test i samme pakke.
+- `TicketService.checkout` kontrollerer kurvens indhold, antal, ledige pladser og de viste kurser, før den bygger demobekræftelsen.
 
 Kør `./mvnw clean verify` med Docker startet for at bygge projektet og køre de eksisterende tests. Integrationstestene bruger deres egne MySQL-containere. Se [lokal opsætning](PROJECT_SETUP.md) og [seeddata](data/database/README.md).
 
@@ -33,4 +33,4 @@ Billetkøb foregår via valg af antal, kurv og checkout. Kurven rummer én kamp 
 
 Ticket prices use DKK as their base. The currency selector displays DKK, EUR, USD, GBP, SEK or NOK using ECB reference rates from the public Frankfurter API. Rates are cached in memory for one hour. If the API is unavailable, the last cached rates remain available with their rate date; after a restart without a cached rate, prices fall back to DKK.
 
-Checkout is a school demonstration. No payment is made and no new ticket order is saved, so a demo checkout does not reduce availability. Existing orders continue to count towards availability. `TICKET_PRICE_DKK`, `CURRENCY_API_URL` and `CURRENCY_CACHE_DURATION` can be set in `.env`.
+Checkout is a school demonstration. No payment is made and no new ticket order is saved, so a demo checkout does not reduce availability. `TICKET_PRICE_DKK`, `CURRENCY_API_URL` and `CURRENCY_CACHE_DURATION` can be set in `.env`.

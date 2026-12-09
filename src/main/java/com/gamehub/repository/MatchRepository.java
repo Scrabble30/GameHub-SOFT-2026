@@ -23,7 +23,7 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
             where m.status = com.gamehub.enums.MatchStatus.SCHEDULED
             and m.scheduledAt > :now and v.capacity > 0 order by m.scheduledAt, m.id
             """)
-    List<Match> upcomingWithVenue(LocalDateTime now);
+    List<Match> findUpcomingWithVenue(LocalDateTime now);
 
     List<Match> findByTournament_IdAndStatus(Long tournamentId, MatchStatus status);
 

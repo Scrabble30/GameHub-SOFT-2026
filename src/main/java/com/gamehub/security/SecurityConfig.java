@@ -42,7 +42,7 @@ public class SecurityConfig {
 
                         // Public GET endpoints.
                         .requestMatchers(HttpMethod.GET,
-                                "/api/mysql/tickets",
+                                "/api/mysql/tickets/offers",
                                 "/api/mysql/currency/**",
 
                                 "/api/mysql/players/**",
@@ -60,7 +60,7 @@ public class SecurityConfig {
                                 "/api/mysql/items/**"
                         ).hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.POST, "/api/mysql/tickets/*").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/mysql/tickets/checkout").authenticated()
                         .requestMatchers("/api/mysql/**").hasRole("ADMIN")
 
                         // All other API endpoints require authentication.
