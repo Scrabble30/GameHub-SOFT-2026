@@ -2,7 +2,7 @@ package com.gamehub.specification;
 
 import org.springframework.data.jpa.domain.Specification;
 
-import com.gamehub.entity.jpa.Team;
+import com.gamehub.entity.Team;
 
 public class TeamSpecification {
 

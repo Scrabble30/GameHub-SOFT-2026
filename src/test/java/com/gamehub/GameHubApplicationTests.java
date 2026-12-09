@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.gamehub.repository.jpa.AppUserRepository;
+import com.gamehub.repository.AppUserRepository;
 
 /** Checks application startup, account lookup, and password hashing. */
 @Import(MySqlTestConfiguration.class)

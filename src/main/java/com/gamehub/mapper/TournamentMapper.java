@@ -4,7 +4,7 @@ import org.springframework.stereotype.Component;
 
 import com.gamehub.dto.TournamentRequest;
 import com.gamehub.dto.TournamentResponse;
-import com.gamehub.entity.jpa.Tournament;
+import com.gamehub.entity.Tournament;
 
 import lombok.RequiredArgsConstructor;
 

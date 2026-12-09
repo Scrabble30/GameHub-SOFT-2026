@@ -2,7 +2,7 @@ package com.gamehub.mapper;
 
 import com.gamehub.dto.CoachRequest;
 import com.gamehub.dto.CoachResponse;
-import com.gamehub.entity.jpa.Coach;
+import com.gamehub.entity.Coach;
 
 import org.springframework.stereotype.Component;
 

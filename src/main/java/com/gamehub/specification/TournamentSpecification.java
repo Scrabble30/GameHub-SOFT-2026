@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 import org.springframework.data.jpa.domain.Specification;
 
-import com.gamehub.entity.jpa.Tournament;
+import com.gamehub.entity.Tournament;
 
 public class TournamentSpecification {
 
