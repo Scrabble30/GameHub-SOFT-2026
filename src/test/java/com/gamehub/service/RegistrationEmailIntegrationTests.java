@@ -1,4 +1,4 @@
-package com.gamehub.controller;
+package com.gamehub.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
