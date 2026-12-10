@@ -1,0 +1,60 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/players/{{playerId}}"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"nickname\": \"{{updatedPlayerNickname}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const player = pm.response.json();
+
+      pm.test("Player was updated correctly", function () {
+          pm.expect(player.id).to.eql(
+              parseInt(pm.environment.get("playerId"))
+          );
+
+          // Use the actual value from the environment variable
+          pm.expect(player.nickname).to.eql(
+              pm.environment.get("updatedPlayerNickname")
+          );
+      });
+
+
+      // Update the stored nickname after a successful update.
+      if (
+          pm.response.code === 200 &&
+          player.id === parseInt(pm.environment.get("playerId")) &&
+          player.nickname === pm.environment.get("updatedPlayerNickname")
+      ) {
+          pm.environment.set("playerNickname", player.nickname);
+      }
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.environment.set(\r
+
+      \    \"updatedPlayerNickname\",\r
+
+      \    \"UpdatedPlayer-\" + \"Postman2\"\r
+
+      );"
+    language: text/javascript
+order: 1000
