@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/players/1/statistics"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response is JSON",function(){
+          pm.response.to.be.json;
+      });
+      pm.test("Response body has required fields", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("playerId");
+          pm.expect(jsonData).to.have.property("gamesPlayed");
+          pm.expect(jsonData).to.have.property("wins");
+          pm.expect(jsonData).to.have.property("losses");
+          pm.expect(jsonData).to.have.property("winRate");
+          pm.expect(jsonData).to.have.property("kills");
+          pm.expect(jsonData).to.have.property("deaths");
+          pm.expect(jsonData).to.have.property("assists");
+          pm.expect(jsonData).to.have.property("updatedAt");
+      });
+
+      pm.test("Statistics fields have valid values", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.playerId).to.be.a("number");
+          pm.expect(data.gamesPlayed).to.be.a("number");
+          pm.expect(data.wins).to.be.a("number");
+          pm.expect(data.losses).to.be.a("number");
+          pm.expect(data.winRate).to.be.a("number");
+          pm.expect(data.kills).to.be.a("number");
+          pm.expect(data.deaths).to.be.a("number");
+          pm.expect(data.assists).to.be.a("number");
+
+          pm.expect(data.updatedAt).to.be.a("string");
+          pm.expect(data.updatedAt).to.not.equal("");
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+    language: text/javascript
+order: 5000

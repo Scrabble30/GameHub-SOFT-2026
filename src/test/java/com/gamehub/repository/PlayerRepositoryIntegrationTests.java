@@ -37,6 +37,7 @@ class PlayerRepositoryIntegrationTests {
     }
 
     @Test
+    @DisplayName("TC-PS-02: Partial nickname does not match full nickname")
     void findByNicknameIgnoreCaseFindsPlayer() {
         assertTrue(playerRepository
                 .findByNicknameIgnoreCase("TEST-PLAYER")
