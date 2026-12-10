@@ -3,17 +3,17 @@ package com.gamehub.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Named;
@@ -23,7 +23,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.gamehub.dto.CheckoutItemRequest;
@@ -48,8 +47,6 @@ class TicketServiceTests {
     private static final BigDecimal UNIT_DKK = new BigDecimal("100.00");
     private static final long MATCH_ID = 1L;
 
-    private MockedStatic<LocalDateTime> clock;
-
     @Mock
     private CurrencyService currencyService;
 
@@ -60,15 +57,10 @@ class TicketServiceTests {
 
     @BeforeEach
     void setUp() {
-        clock = mockStatic(LocalDateTime.class);
-        clock.when(LocalDateTime::now).thenReturn(NOW);
+        Clock clock = Clock.fixed(NOW.toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
 
-        ticketService = new TicketService(currencyService, matchRepository, new TicketMapper());
-    }
-
-    @AfterEach
-    void tearDown() {
-        clock.close();
+        ticketService = new TicketService(
+                currencyService, matchRepository, new TicketMapper(), clock);
     }
 
     @Test
