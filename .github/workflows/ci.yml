@@ -173,6 +173,7 @@ jobs:
 
       - name: Run Postman API tests
         run: |
+          set -o pipefail
           postman collection run postman/collections/GameHub \
             --environment postman/environments/GameHub.environment.yaml \
             --env-var baseUrl=http://localhost:8080 \
