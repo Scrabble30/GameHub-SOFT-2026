@@ -1,4 +1,4 @@
-package com.gamehub.controller;
+package com.gamehub.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -16,10 +16,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import com.gamehub.entity.AppUser;
+import com.gamehub.enums.UserRole;
 import com.gamehub.repository.AppUserRepository;
 import com.gamehub.testconfig.MySqlTestConfiguration;
 
@@ -32,7 +34,7 @@ import com.gamehub.testconfig.MySqlTestConfiguration;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(MySqlTestConfiguration.class)
-class RegistrationEmailIntegrationTests {
+class RegistrationIntegrationTests {
 
     private static final String REGISTER_URL = "/api/auth/register";
     private static final String PASSWORD = "integration-test-password";
@@ -42,6 +44,9 @@ class RegistrationEmailIntegrationTests {
 
     @Autowired
     private AppUserRepository appUserRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     // A unique email per test keeps tests independent of each other and of execution order.
     private final String email = "register-test-" + UUID.randomUUID() + "@example.com";
@@ -54,37 +59,39 @@ class RegistrationEmailIntegrationTests {
     @Test
     @DisplayName("A valid email that is not in the database creates an account")
     void validNewEmailCreatesAccount() throws Exception {
-        // Given: no account exists for this email
+        // Arrange
         assertThat(appUserRepository.existsByEmail(email)).isFalse();
 
-        // When
+        // Act
         ResultActions response = register(email);
 
-        // Then: the API reports the new account...
+        // Assert: the API reports the new account
         response.andExpect(status().isCreated())
-                .andExpect(jsonPath("$.email").value(email));
+                .andExpect(jsonPath("$.email").value(email))
+                .andExpect(jsonPath("$.role").value(UserRole.USER.name()));
 
-        // ...and it has been stored in the database
-        assertThat(appUserRepository.findByEmail(email))
-                .get()
-                .extracting(AppUser::getEmail)
-                .isEqualTo(email);
+        // Assert: the account is stored with the expected role and an encoded password
+        AppUser savedUser = appUserRepository.findByEmail(email).orElseThrow();
+        assertThat(savedUser.getEmail()).isEqualTo(email);
+        assertThat(savedUser.getRole()).isEqualTo(UserRole.USER);
+        assertThat(savedUser.getPasswordHash()).isNotEqualTo(PASSWORD);
+        assertThat(passwordEncoder.matches(PASSWORD, savedUser.getPasswordHash())).isTrue();
     }
 
     @Test
     @DisplayName("An email that is already in the database is rejected as a duplicate")
     void duplicateEmailIsRejectedWithDuplicateMessage() throws Exception {
-        // Given: an account with this email already exists
+        // Arrange: create an account with this email
         register(email).andExpect(status().isCreated());
 
-        // When
+        // Act
         ResultActions response = register(email);
 
-        // Then: the user is told the email is a duplicate...
+        // Assert: the user is told the email is a duplicate
         response.andExpect(status().isConflict())
                 .andExpect(status().reason("Email is already registered"));
 
-        // ...and no second account was created
+        // Assert: no second account was created
         assertThat(appUserRepository.findAll())
                 .filteredOn(user -> email.equals(user.getEmail()))
                 .hasSize(1);

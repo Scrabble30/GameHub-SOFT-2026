@@ -2,7 +2,7 @@ $kind: http-request
 url: "{{baseUrl}}/api/mysql/coaches/{{coachId}}"
 method: DELETE
 headers:
-  X-CSRF-TOKEN: "{{csrfToken}}"
+  X-CSRF-TOKEN: '{{csrfToken}}'
 scripts:
   - type: afterResponse
     code: |-

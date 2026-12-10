@@ -3,7 +3,7 @@ url: "{{baseUrl}}/api/mysql/coaches"
 method: POST
 headers:
   Content-Type: application/json
-  X-CSRF-TOKEN: "{{csrfToken}}"
+  X-CSRF-TOKEN: '{{csrfToken}}'
 body:
   type: json
   content: |-
