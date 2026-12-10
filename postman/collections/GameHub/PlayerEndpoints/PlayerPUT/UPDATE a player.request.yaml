@@ -49,12 +49,10 @@ scripts:
       }
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
-
-      \    \"updatedPlayerNickname\",\r
-
-      \    \"UpdatedPlayer-\" + \"Postman2\"\r
-
-      );"
+    code: |-
+      pm.environment.set(
+          "updatedPlayerNickname",
+          "UpdatedPlayer-" + "Postman2"
+      );
     language: text/javascript
 order: 1000

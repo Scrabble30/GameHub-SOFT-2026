@@ -1,2 +1,9 @@
+# Default: normalize text files to LF
+* text=auto eol=lf
+
+# Unix wrapper
 /mvnw text eol=lf
+
+# Windows scripts
 *.cmd text eol=crlf
+*.bat text eol=crlf
