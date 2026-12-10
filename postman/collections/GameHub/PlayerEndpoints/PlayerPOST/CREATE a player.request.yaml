@@ -38,12 +38,10 @@ scripts:
       pm.environment.set("playerId", player.id);
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
-
-      \    \"playerNickname\",\r
-
-      \    \"PostmanPlayer-\" + \"Postman1\"\r
-
-      );"
+    code: |-
+      pm.environment.set(
+          "playerNickname",
+          "PostmanPlayer-" + "Postman1"
+      );
     language: text/javascript
 order: 1000
