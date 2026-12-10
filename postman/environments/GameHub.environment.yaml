@@ -10,11 +10,3 @@ values:
     value: ''
   - key: coachId
     value: ''
-  - key: adminEmail
-    value: ""
-  - key: adminPassword
-    value: ""
-  - key: csrfToken
-    value: ""
-  - key: coachId
-    value: ""
