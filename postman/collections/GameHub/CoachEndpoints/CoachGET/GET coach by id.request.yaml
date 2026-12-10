@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/coaches/255"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const coach = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Coach ID is correct", function () {
+          pm.expect(coach.id).to.eql(255);
+      });
+
+      pm.test("Coach name is correct", function () {
+          pm.expect(coach.name).to.eql("Mads Eriksen");
+      });
+
+      pm.test("Coach nickname is correct", function () {
+          pm.expect(coach.nickname).to.eql("Wolfheart");
+      });
+
+      pm.test("Coach nationality is correct", function () {
+          pm.expect(coach.nationality).to.eql("Denmark");
+      });
+    language: text/javascript
+order: 2000

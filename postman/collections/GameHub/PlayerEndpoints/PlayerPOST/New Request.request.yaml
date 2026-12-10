@@ -3,10 +3,9 @@ url: "{{baseUrl}}/api/mysql/players"
 method: POST
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
-
-      \    pm.response.to.have.status(201);\r
-
-      });"
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
     language: text/javascript
 order: 1000

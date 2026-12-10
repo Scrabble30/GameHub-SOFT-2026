@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/csrf"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      // Save the CSRF token so other requests can send it in the X-CSRF-TOKEN header
+      pm.environment.set("csrfToken", pm.response.json().token);
+    language: text/javascript
+order: 1000

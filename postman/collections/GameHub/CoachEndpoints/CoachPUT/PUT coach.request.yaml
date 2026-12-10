@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/coaches/{{coachId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Updated Coach",
+      "nickname": "UpdatedCoach",
+      "nationality": "Sweden"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const coach = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Coach ID is unchanged", function () {
+          pm.expect(coach.id).to.eql(Number(pm.environment.get("coachId")));
+      });
+
+      pm.test("Coach data is updated", function () {
+          pm.expect(coach.name).to.eql("Updated Coach");
+          pm.expect(coach.nickname).to.eql("UpdatedCoach");
+          pm.expect(coach.nationality).to.eql("Sweden");
+      });
+    language: text/javascript
+order: 1000

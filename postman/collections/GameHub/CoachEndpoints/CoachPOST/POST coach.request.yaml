@@ -1,0 +1,38 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/coaches"
+method: POST
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Coach",
+      "nickname": "TestCoach",
+      "nationality": "Denmark"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const coach = pm.response.json();
+
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Location header points to the new coach", function () {
+          pm.expect(pm.response.headers.get("Location"))
+              .to.include("/api/mysql/coaches/" + coach.id);
+      });
+
+      pm.test("Coach data is correct", function () {
+          pm.expect(coach.name).to.eql("Test Coach");
+          pm.expect(coach.nickname).to.eql("TestCoach");
+          pm.expect(coach.nationality).to.eql("Denmark");
+      });
+
+      // Save the id so the DELETE request can remove this coach
+      pm.environment.set("coachId", coach.id);
+    language: text/javascript
+order: 1000

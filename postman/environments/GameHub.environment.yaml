@@ -2,3 +2,11 @@ name: GameHub
 values:
   - key: baseUrl
     value: ''
+  - key: adminEmail
+    value: ''
+  - key: adminPassword
+    value: ''
+  - key: csrfToken
+    value: ''
+  - key: coachId
+    value: ''
