@@ -71,7 +71,7 @@ class PlayerSearchE2ETests {
 
         browser = playwright.chromium().launch(
                 new BrowserType.LaunchOptions().setHeadless(true));
-
+        
         page = browser.newPage();
 
         page.navigate(BASE_URL + port + "/");
