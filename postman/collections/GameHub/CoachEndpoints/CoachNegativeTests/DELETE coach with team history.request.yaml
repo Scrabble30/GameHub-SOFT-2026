@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/coaches/256"
+method: DELETE
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 409", function () {
+          pm.response.to.have.status(409);
+      });
+
+      pm.test("Error explains the coach has team history", function () {
+          pm.expect(pm.response.json().detail)
+              .to.eql("The coach cannot be deleted because they have team history.");
+      });
+    language: text/javascript
+order: 5000

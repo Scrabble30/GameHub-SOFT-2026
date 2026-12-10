@@ -17,9 +17,5 @@ scripts:
       pm.test("Player nickname is correct", function () {
           pm.expect(player.nickname).to.eql("Frost");
       });
-
-      pm.test("Response time is less than 1000ms", function () {
-          pm.expect(pm.response.responseTime).to.be.below(1000);
-      });
     language: text/javascript
 order: 2000

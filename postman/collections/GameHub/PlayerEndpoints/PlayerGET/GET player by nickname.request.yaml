@@ -1,34 +1,23 @@
 $kind: http-request
-url: "\t{{baseUrl}}/api/mysql/players/lookup?nickname=Frost"
+url: "{{baseUrl}}/api/mysql/players/lookup?nickname=Frost"
 method: GET
 queryParams:
   nickname: Frost
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 200\", function () {\r
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("nickname is Frost", function () {
+          pm.expect(pm.response.json().nickname).to.eql("Frost");
+      });
 
-      });\r
-
-      \r
-
-      pm.test(\"nickname is Frost\", function () {\r
-
-      \    pm.expect(pm.response.json().nickname).to.eql(\"Frost\");\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response has required fields\", function () {\r
-
-      \    const jsonData = pm.response.json();\r
-
-      \    pm.expect(jsonData).to.have.property(\"id\");\r
-
-      \    pm.expect(jsonData).to.have.property(\"nickname\");\r
-
-      });"
+      pm.test("Response has required fields", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("id");
+          pm.expect(jsonData).to.have.property("nickname");
+      });
     language: text/javascript
 order: 3000

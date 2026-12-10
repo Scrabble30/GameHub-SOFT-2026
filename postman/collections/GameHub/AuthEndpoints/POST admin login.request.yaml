@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{adminEmail}}",
+      "password": "{{adminPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      // The session may rotate the CSRF token after login, so fetch a fresh one
+      pm.sendRequest({
+          url: pm.environment.get("baseUrl") + "/api/auth/csrf",
+          method: "GET"
+      }, function (err, res) {
+          if (!err) {
+              pm.environment.set("csrfToken", res.json().token);
+          }
+      });
+    language: text/javascript
+order: 2000
