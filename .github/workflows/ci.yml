@@ -1,0 +1,193 @@
+name: CI
+
+on:
+  push:
+    # Skip builds for documentation-only changes.
+    paths-ignore:
+      - "**/*.md"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per branch. A branch push and its open pull request share a group, 
+# so the newer run cancels the older one instead of both running.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  # Unit, integration and end-to-end tests all run here. Its outputs feed the
+  # two other jobs.
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 21 and Maven cache
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Install Playwright Chromium
+        run: ./mvnw --batch-mode --no-transfer-progress exec:java -Dexec.classpathScope=test -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+
+      - name: Run unit, integration and end-to-end tests
+        run: ./mvnw --batch-mode --no-transfer-progress clean verify
+
+      # Uploaded even when tests fail, so the reports can be inspected.
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+          if-no-files-found: warn
+
+      # The static-analysis job runs on a fresh runner and needs these files.
+      - name: Upload compiled classes and coverage
+        uses: actions/upload-artifact@v7
+        with:
+          name: compiled-classes-and-coverage
+          path: |
+            target/classes/
+            target/site/jacoco/
+          if-no-files-found: error
+
+      # The API job runs on a separate runner, so pass the tested jar along.
+      - name: Upload application jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: gamehub-jar
+          path: target/gamehub-*.jar
+          if-no-files-found: error
+
+  static-analysis:
+    name: SonarQube Cloud
+    needs: build-and-test
+    # Fork pull requests do not receive repository secrets, so skip the scan.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download compiled classes and coverage
+        uses: actions/download-artifact@v8
+        with:
+          name: compiled-classes-and-coverage
+          path: target
+
+      # The project key and organization are repository variables, set under
+      # Settings > Secrets and variables > Actions > Variables.
+      - name: Analyze with SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.sources=src/main/java
+            -Dsonar.tests=src/test/java
+            -Dsonar.java.binaries=target/classes
+            -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+
+  # Runs the Postman collection against the real application and database.
+  api-tests:
+    name: API tests
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      MYSQL_ROOT_PASSWORD: ci-root-password
+      MYSQL_APP_PASSWORD: ci-app-password
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: 3307
+      MYSQL_DATABASE: gameHub
+      MYSQL_APP_USERNAME: gamehub_app
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download application jar
+        uses: actions/download-artifact@v8
+        with:
+          name: gamehub-jar
+          path: app
+
+      - name: Start MySQL
+        run: docker compose up -d gamehub_db
+
+      - name: Wait for MySQL
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec -T gamehub_db \
+              mysqladmin ping -h 127.0.0.1 -u root -p"$MYSQL_ROOT_PASSWORD" --silent; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs gamehub_db
+          exit 1
+
+      - name: Start application
+        run: |
+          nohup java -jar app/gamehub-*.jar > application.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --output /dev/null http://localhost:8080/api/mysql/players; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat application.log
+          exit 1
+
+      - name: Install Postman CLI
+        run: curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
+
+      - name: Run Postman API tests
+        run: |
+          postman collection run postman/collections/GameHub \
+            --environment postman/environments/GameHub.environment.yaml \
+            --env-var baseUrl=http://localhost:8080 \
+            -i PlayerGET \
+            --reporters cli 2>&1 | tee postman-results.log
+
+      - name: Upload Postman results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: postman-results
+          path: |
+            postman-results.log
+            application.log
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
