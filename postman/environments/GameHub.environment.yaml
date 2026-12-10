@@ -1,0 +1,4 @@
+name: GameHub
+values:
+  - key: baseUrl
+    value: ''

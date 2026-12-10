@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/players/1"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const player = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Player ID is correct", function () {
+          pm.expect(player.id).to.eql(1);
+      });
+
+      pm.test("Player nickname is correct", function () {
+          pm.expect(player.nickname).to.eql("Frost");
+      });
+    language: text/javascript
+order: 2000

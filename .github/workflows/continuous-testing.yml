@@ -27,6 +27,9 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Install Playwright Chromium
+        run: ./mvnw --batch-mode -D exec.classpathScope=test exec:java -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps chromium"
+
       - name: Kør tests og byg projektet
         run: ./mvnw --batch-mode clean verify
 

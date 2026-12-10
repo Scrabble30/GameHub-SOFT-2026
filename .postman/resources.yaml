@@ -1,0 +1,18 @@
+# Use this workspace to collaborate
+workspace:
+  id: 48cbdd10-80fb-4ca2-8d53-75bba12d0ee2
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/GameHub: 60816320-d67515cd-2ffe-4476-9894-c6e3cf066209
+  environments:
+    ../postman/environments/GameHub.environment.yaml: 60816320-0a7b62dd-a8e9-43d1-afdd-505e1b4b6f5c
+  globals:
+    ../postman/globals/workspace.globals.yaml: 9faad61a-aec0-4260-8914-a2b374015cf6
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
