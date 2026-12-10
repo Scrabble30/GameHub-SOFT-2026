@@ -1,8 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/api/mysql/players/lookup?nickname=Frost"
+url: "{{baseUrl}}/api/mysql/players/lookup?nickname={{playerNickname}}"
 method: GET
 queryParams:
-  nickname: Frost
+  nickname: "{{playerNickname}}"
 scripts:
   - type: afterResponse
     code: |-
@@ -10,8 +10,10 @@ scripts:
           pm.response.to.have.status(200);
       });
 
-      pm.test("nickname is Frost", function () {
-          pm.expect(pm.response.json().nickname).to.eql("Frost");
+      const playerNickname = pm.environment.get("playerNickname");
+
+      pm.test("nickname matches requested nickname", function () {
+          pm.expect(pm.response.json().nickname).to.eql(playerNickname);
       });
 
       pm.test("Response has required fields", function () {

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}"
+method: GET
+order: 2000
