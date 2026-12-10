@@ -47,10 +47,20 @@ public final class TestEntities {
     }
 
     public static Match match(Tournament tournament, MatchStatus status, LocalDateTime scheduledAt) {
-        return new Match(
+        return match(
                 tournament,
                 team("Team Alpha", "ALP"),
                 team("Team Beta", "BET"),
+                status,
+                scheduledAt);
+    }
+
+    public static Match match(Tournament tournament, Team teamA, Team teamB, MatchStatus status,
+            LocalDateTime scheduledAt) {
+        return new Match(
+                tournament,
+                teamA,
+                teamB,
                 MatchFormat.BO3,
                 status,
                 scheduledAt);

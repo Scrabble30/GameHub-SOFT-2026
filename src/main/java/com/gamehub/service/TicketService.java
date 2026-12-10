@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
@@ -34,10 +35,11 @@ public class TicketService {
     private final CurrencyService currencyService;
     private final MatchRepository matchRepository;
     private final TicketMapper ticketMapper;
+    private final Clock clock;
 
     @Transactional(readOnly = true)
     public List<TicketOfferResponse> getUpcomingOffers() {
-        return matchRepository.findUpcomingWithVenue(LocalDateTime.now()).stream()
+        return matchRepository.findUpcomingWithVenue(LocalDateTime.now(clock)).stream()
                 .map(match -> ticketMapper.toOfferResponse(
                         match, currencyService.unitDkk(), MAX_TICKETS_PER_USER))
                 .toList();
@@ -91,7 +93,7 @@ public class TicketService {
         Venue venue = match.getTournament().getVenue();
         boolean unavailable = match.getStatus() != MatchStatus.SCHEDULED
                 || match.getScheduledAt() == null
-                || !match.getScheduledAt().isAfter(LocalDateTime.now())
+                || !match.getScheduledAt().isAfter(LocalDateTime.now(clock))
                 || venue == null
                 || venue.getCapacity() == null;
 
