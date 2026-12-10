@@ -22,6 +22,7 @@ import com.gamehub.testconfig.MySqlTestConfiguration;
 import com.gamehub.testconfig.TestEntities;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -99,6 +100,27 @@ class PlayerSearchE2ETests {
             playerRepository.deleteById(player.getId());
         }
     }
+
+@Test
+@DisplayName("TC-PS-06 - Empty player search is rejected")
+void emptyPlayerSearchIsRejected() {
+
+    // Arrange
+    Locator playerName = page.locator("#player-name");
+    Locator searchButton = page.locator("#player-form button[type='submit']");
+
+    playerName.fill("");
+
+    // Act
+    searchButton.click();
+
+    // Assert
+    assertAll(
+            () -> assertThat(playerName).hasValue(""),
+            () -> assertThat(page.locator("#player-name:invalid"))
+                    .hasCount(1)
+    );
+}
 
     @Test
     @DisplayName("TC-PS-08: Player statistics are displayed on the search page")
