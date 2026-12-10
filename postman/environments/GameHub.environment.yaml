@@ -2,3 +2,7 @@ name: GameHub
 values:
   - key: baseUrl
     value: ''
+  - key: playerNickname
+    value: ''
+  - key: playerId
+    value: ''

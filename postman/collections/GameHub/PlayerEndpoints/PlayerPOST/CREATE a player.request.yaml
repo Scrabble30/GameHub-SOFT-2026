@@ -1,0 +1,69 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/players"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"nickname\":\"{{playerNickname}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const player = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Player was created correctly\", function () {\r
+
+      \    pm.expect(player.id).to.exist;\r
+
+      \    pm.expect(player.nickname).to.eql(\r
+
+      \        pm.environment.get(\"playerNickname\")\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.environment.set(\"playerId\", player.id);"
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.environment.set(\r
+
+      \    \"playerNickname\",\r
+
+      \    \"PostmanPlayer-\" + Date.now()\r
+
+      );"
+    language: text/javascript
+order: 1000
