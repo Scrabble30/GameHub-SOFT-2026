@@ -1,0 +1,44 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/matches'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const page = pm.response.json();
+
+      pm.test("Response is a page with a content array", function () {
+          pm.expect(page.content).to.be.an("array");
+          pm.expect(page.content.length).to.be.above(0);
+      });
+
+      pm.test("Default page size is 20", function () {
+          pm.expect(page.size).to.eql(20);
+          pm.expect(page.content.length).to.be.at.most(20);
+      });
+
+      pm.test("Matches have the expected fields", function () {
+          page.content.forEach(function (match) {
+              pm.expect(match).to.have.property("id");
+              pm.expect(match).to.have.property("tournamentId");
+              pm.expect(match).to.have.property("teamAName");
+              pm.expect(match).to.have.property("teamBName");
+              pm.expect(match).to.have.property("format");
+              pm.expect(match).to.have.property("status");
+              pm.expect(match).to.have.property("scheduledAt");
+          });
+      });
+
+      // Save the first match so GET match by id can use it
+      pm.environment.set("matchId", page.content[0].id);
+      pm.environment.set("matchTeamAName", page.content[0].teamAName);
+      pm.environment.set("matchTeamBName", page.content[0].teamBName);
+    language: text/javascript
+order: 1000

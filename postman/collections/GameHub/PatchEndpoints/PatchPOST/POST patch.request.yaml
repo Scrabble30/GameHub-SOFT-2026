@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/patches"
+method: POST
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "version": "{{patchVersion}}",
+      "releaseDate": "{{patchReleaseDate}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const patch = pm.response.json();
+
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Location header points to the new patch", function () {
+          pm.expect(pm.response.headers.get("Location"))
+              .to.include("/api/mysql/patches/" + patch.id);
+      });
+
+      pm.test("Patch data is correct", function () {
+          pm.expect(patch.version).to.eql(pm.environment.get("patchVersion"));
+          pm.expect(patch.releaseDate).to.eql(pm.environment.get("patchReleaseDate"));
+      });
+
+      // Save the id so the PUT and DELETE requests can use this patch
+      pm.environment.set("patchId", patch.id);
+    language: text/javascript
+order: 1000

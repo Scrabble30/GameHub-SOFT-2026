@@ -1,0 +1,58 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/tickets/checkout'
+method: POST
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "matchId": {{ticketMatchId}},
+          "quantity": 2,
+          "requestId": "{{$guid}}",
+          "reviewedRate": 1,
+          "reviewedDate": null,
+          "reviewedUnitDkk": 100.00
+        }
+      ],
+      "holderName": "Test Holder",
+      "holderAddress": "Testvej 1",
+      "holderZip": "2100",
+      "currency": "DKK"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const receipts = pm.response.json();
+
+      pm.test("Response contains one receipt", function () {
+          pm.expect(receipts).to.be.an("array").with.lengthOf(1);
+      });
+
+      pm.test("Receipt data is correct", function () {
+          const receipt = receipts[0];
+          pm.expect(receipt.quantity).to.eql(2);
+          pm.expect(receipt.holderName).to.eql("Test Holder");
+          pm.expect(receipt.holderAddress).to.eql("Testvej 1");
+          pm.expect(receipt.holderZip).to.eql("2100");
+          pm.expect(receipt.demo).to.be.true;
+      });
+
+      pm.test("Quote is in DKK and total is correct", function () {
+          const receipt = receipts[0];
+          pm.expect(receipt.quote.currency).to.eql("DKK");
+          pm.expect(Number(receipt.totalDkk)).to.eql(200);
+      });
+    language: text/javascript
+order: 1000

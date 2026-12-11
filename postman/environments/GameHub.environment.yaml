@@ -14,6 +14,38 @@ values:
     value: ''
   - key: updatedPlayerNickname
     value: ''
+  - key: coachName
+    value: Test Coach
+  - key: coachNickname
+    value: TestCoach
+  - key: coachNationality
+    value: Denmark
+  - key: updatedCoachName
+    value: Updated Coach
+  - key: updatedCoachNickname
+    value: UpdatedCoach
+  - key: updatedCoachNationality
+    value: Sweden
+  - key: blankNameCoachNickname
+    value: NoName
+  - key: patchId
+    value: ''
+  - key: patchVersion
+    value: '99.01'
+  - key: patchReleaseDate
+    value: '2026-12-01'
+  - key: updatedPatchVersion
+    value: '99.02'
+  - key: updatedPatchReleaseDate
+    value: '2026-12-15'
+  - key: ticketMatchId
+    value: ''
+  - key: matchId
+    value: ''
+  - key: matchTeamAName
+    value: ''
+  - key: matchTeamBName
+    value: ''
   - key: teamName
     value: ''
   - key: teamShortName

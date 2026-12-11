@@ -1,0 +1,29 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/currency/quote'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const quote = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Currency defaults to DKK", function () {
+          pm.expect(quote.currency).to.eql("DKK");
+      });
+
+      pm.test("Quantity defaults to 1", function () {
+          pm.expect(quote.quantity).to.eql(1);
+      });
+
+      pm.test("Total equals unit price", function () {
+          pm.expect(Number(quote.totalDkk)).to.eql(Number(quote.unitDkk));
+      });
+    language: text/javascript
+order: 3000
