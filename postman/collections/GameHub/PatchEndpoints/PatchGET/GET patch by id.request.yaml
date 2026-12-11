@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/patches/31"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const patch = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Patch ID is correct", function () {
+          pm.expect(patch.id).to.eql(31);
+      });
+
+      pm.test("Patch version is correct", function () {
+          pm.expect(patch.version).to.eql("26.16");
+      });
+
+      pm.test("Patch release date is correct", function () {
+          pm.expect(patch.releaseDate).to.eql("2026-08-19");
+      });
+    language: text/javascript
+order: 2000

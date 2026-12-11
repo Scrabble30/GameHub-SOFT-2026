@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/patches/999999"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Error mentions the patch was not found", function () {
+          pm.expect(pm.response.json().detail).to.include("not found");
+      });
+    language: text/javascript
+order: 1000

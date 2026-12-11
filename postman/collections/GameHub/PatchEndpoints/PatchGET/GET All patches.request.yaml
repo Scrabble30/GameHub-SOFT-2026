@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/patches"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.expect(pm.response.headers.get("Content-Type"))
+              .to.include("application/json");
+      });
+
+      pm.test("Patches are returned in a list", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.content).to.be.an("array");
+      });
+
+      pm.test("Each patch has an id, version and release date", function () {
+          const patch = pm.response.json().content[0];
+
+          pm.expect(patch).to.have.property("id");
+          pm.expect(patch).to.have.property("version");
+          pm.expect(patch).to.have.property("releaseDate");
+      });
+    language: text/javascript
+order: 1000
