@@ -252,3 +252,9 @@ SonarQube.txt
 # http://www.sonarlint.org/commandline/
 # SonarLint working directories, configuration files (including credentials)
 .sonarlint/
+
+### JMeter ###
+# JMeter CLI run output: raw .jtl results and generated HTML dashboards.
+# Not committed - regenerate from jmeter/gamehub-stress-performance.jmx using
+# the commands documented in doc/jmeter/ once the performance runs are recorded.
+jmeter/results/
