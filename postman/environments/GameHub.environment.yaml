@@ -1,7 +1,5 @@
 name: GameHub
 values:
-  - key: baseUrl
-    value: ''
   - key: adminEmail
     value: ''
   - key: adminPassword
@@ -9,4 +7,10 @@ values:
   - key: csrfToken
     value: ''
   - key: coachId
+    value: ''
+  - key: playerNickname
+    value: ''
+  - key: playerId
+    value: ''
+  - key: updatedPlayerNickname
     value: ''
