@@ -2,6 +2,37 @@ $kind: http-request
 url: "{{baseUrl}}/api/auth/csrf"
 method: GET
 scripts:
+  - type: beforeRequest
+    code: |-
+      // Older local Postman environments can be missing variables added to Git.
+      // Preserve configured values (including CI overrides) and fill only gaps.
+      const defaults = {
+          baseUrl: "http://localhost:8080",
+          adminEmail: "admin@gmail.com",
+          adminPassword: "12345678",
+          coachName: "Test Coach",
+          coachNickname: "TestCoach",
+          coachNationality: "Denmark",
+          updatedCoachName: "Updated Coach",
+          updatedCoachNickname: "UpdatedCoach",
+          updatedCoachNationality: "Sweden",
+          patchReleaseDate: "2026-12-01",
+          updatedPatchReleaseDate: "2026-12-15",
+          standingsTournamentId: "4"
+      };
+      Object.entries(defaults).forEach(([key, fallback]) => {
+          if (!pm.environment.get(key)) {
+              pm.environment.set(key, pm.variables.get(key) || fallback);
+          }
+      });
+
+      // Never reuse ids from an earlier or interrupted collection run.
+      ["csrfToken", "playerId", "playerRunId", "teamId", "teamRunId",
+       "playerTournamentId", "membershipJoinedAt", "membershipLeftAt", "deletionTeamId",
+       "tournamentId", "venueId", "usedVenueId", "usedTournamentId",
+       "itemId", "duplicateItemId", "coachId", "patchId", "ticketMatchId", "matchId"]
+          .forEach(key => pm.environment.unset(key));
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Status code is 200", function () {

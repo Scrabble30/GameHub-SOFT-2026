@@ -34,9 +34,13 @@ scripts:
           });
       });
 
-      // Save the first match id so the checkout request can use it
-      if (offers.length > 0) {
-          pm.environment.set("ticketMatchId", offers[0].matchId);
+      // The checkout test buys two tickets; choose a match with enough seats.
+      const checkoutOffer = offers.find(offer => offer.available >= 2);
+      pm.test("A match has at least two seats for the checkout test", function () {
+          pm.expect(checkoutOffer).to.exist;
+      });
+      if (checkoutOffer) {
+          pm.environment.set("ticketMatchId", checkoutOffer.matchId);
       }
     language: text/javascript
 order: 1000

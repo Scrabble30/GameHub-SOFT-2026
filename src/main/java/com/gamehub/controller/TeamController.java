@@ -12,6 +12,7 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +26,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gamehub.dto.TeamResponse;
@@ -51,6 +53,13 @@ public class TeamController {
     public ResponseEntity<Void> savePlayerPeriod(@PathVariable Long teamId, @PathVariable Long playerId,
             @Valid @RequestBody Period period) {
         membershipService.savePlayer(teamId, playerId, period.joinedAt(), period.leftAt());
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{teamId}/players/{playerId}/membership")
+    public ResponseEntity<Void> deletePlayerPeriod(@PathVariable Long teamId, @PathVariable Long playerId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime joinedAt) {
+        membershipService.deletePlayerPeriod(teamId, playerId, joinedAt);
         return ResponseEntity.noContent().build();
     }
 

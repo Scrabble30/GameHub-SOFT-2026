@@ -1,0 +1,16 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/teams/{{teamId}}'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Deleted test team cannot be found", function () {
+          const teamId = pm.environment.get("teamId");
+          pm.expect(teamId, "teamId").to.exist;
+          pm.response.to.have.status(404);
+          const response = pm.response.json();
+          pm.expect(response.detail).to.eql("Team with id " + teamId + " not found.");
+          pm.expect(response.instance).to.eql("/api/mysql/teams/" + teamId);
+      });
+    language: text/javascript
+order: 6500

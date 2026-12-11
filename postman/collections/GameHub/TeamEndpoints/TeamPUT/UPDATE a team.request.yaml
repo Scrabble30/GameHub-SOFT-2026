@@ -58,12 +58,12 @@ scripts:
     code: |-
       pm.environment.set(
           "updatedTeamName",
-          "UpdatedTeam-" + "Postman2"
+          "UpdatedTeam-" + pm.environment.get("teamRunId")
       );
 
       pm.environment.set(
           "updatedTeamShortName",
-          "UT2"
+          "UT" + pm.environment.get("teamRunId")
       );
     language: text/javascript
 order: 1000

@@ -34,13 +34,15 @@ scripts:
           );
       });
 
-      pm.environment.set("playerTournamentId", player.id);
+      if (pm.response.code === 201) {
+          pm.environment.set("playerTournamentId", player.id);
+      }
     language: text/javascript
   - type: beforeRequest
     code: |-
       pm.environment.set(
           "playerTournamentNickname",
-          "PostmanPlayer-Postman2"
+          "PostmanPlayer-" + pm.environment.get("teamRunId")
       );
     language: text/javascript
 order: 1622

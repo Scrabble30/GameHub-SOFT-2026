@@ -17,7 +17,7 @@ scripts:
     code: |-
       pm.environment.set(
           "deletionTeamName",
-          "PostmanDeletionTeam"
+          "PostmanDeletionTeam-" + pm.environment.get("teamRunId")
       );
 
       pm.environment.set(
@@ -43,6 +43,8 @@ scripts:
           );
       });
 
-      pm.environment.set("deletionTeamId", team.id);
+      if (pm.response.code === 201) {
+          pm.environment.set("deletionTeamId", team.id);
+      }
     language: text/javascript
 order: 3000
