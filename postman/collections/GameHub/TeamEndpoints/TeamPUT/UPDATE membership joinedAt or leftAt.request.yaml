@@ -5,17 +5,13 @@ headers:
   X-CSRF-TOKEN: "{{csrfToken}}"
 body:
   type: json
-  content: "\r
-
-    {\r
+  content: "{\r
 
     \    \"joinedAt\": \"{{membershipJoinedAt}}\",\r
 
     \    \"leftAt\": \"{{membershipLeftAt}}\"\r
 
-    }\r
-
-    \  "
+    }"
 scripts:
   - type: afterResponse
     code: "\r
