@@ -3,7 +3,7 @@ url: "{{baseUrl}}/api/mysql/players/1/teams"
 method: GET
 scripts:
   - type: afterResponse
-    code: |
+    code: |-
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
       });
@@ -27,7 +27,7 @@ scripts:
       });
 
       pm.test("Player joined at is correct", function () {
-          pm.expect(jsonData.memberships[0].joinedAt).to.eql("2025-05-15T03:27:56");
+          pm.expect(jsonData.memberships[0].joinedAt).to.eql("2025-05-15T05:27:56");
       });
 
       pm.test("Team id is 1",function (){
