@@ -21,52 +21,30 @@ scripts:
     code: pm.environment.set("venueName", "Postman Venue");
     language: text/javascript
   - type: afterResponse
-    code: "\r
+    code: |
+      
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      pm.test(\"Status code is 201\", function () {\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      });\r
+      const venue = pm.response.json();
 
-      \r
+      pm.test("Venue name is correct", function () {
+          pm.expect(venue.name).to.eql(pm.environment.get("venueName"));
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Venue ID exists", function () {
+          pm.expect(venue.id).to.exist;
+      });
 
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const venue = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Venue name is correct\", function () {\r
-
-      \    pm.expect(venue.name).to.eql(pm.environment.get(\"venueName\"));\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Venue ID exists\", function () {\r
-
-      \    pm.expect(venue.id).to.exist;\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"venueId\", venue.id);\r\n"
+      pm.environment.set("venueId", venue.id);
     language: text/javascript
 order: 1000

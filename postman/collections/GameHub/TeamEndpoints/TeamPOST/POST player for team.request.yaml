@@ -12,57 +12,35 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \r
+      const player = pm.response.json();
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Player was created correctly", function () {
+          pm.expect(player.id).to.exist;
+          pm.expect(player.nickname).to.eql(
+              pm.environment.get("playerTournamentNickname")
+          );
+      });
 
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const player = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Player was created correctly\", function () {\r
-
-      \    pm.expect(player.id).to.exist;\r
-
-      \    pm.expect(player.nickname).to.eql(\r
-
-      \        pm.environment.get(\"playerTournamentNickname\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"playerTournamentId\", player.id);"
+      pm.environment.set("playerTournamentId", player.id);
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
-
-      \    \"playerTournamentNickname\",\r
-
-      \    \"PostmanPlayer-Postman2\"\r
-
-      );"
+    code: |-
+      pm.environment.set(
+          "playerTournamentNickname",
+          "PostmanPlayer-Postman2"
+      );
     language: text/javascript
 order: 1622

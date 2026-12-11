@@ -1,11 +1,9 @@
 $kind: http-request
-url: '{{baseUrl}}/api/mysql/matches?page=0&size=2'
+url: "{{baseUrl}}/api/mysql/matches?page=0&size=2"
 method: GET
 queryParams:
-  - key: page
-    value: '0'
-  - key: size
-    value: '2'
+  page: "0"
+  size: "2"
 scripts:
   - type: afterResponse
     code: |-

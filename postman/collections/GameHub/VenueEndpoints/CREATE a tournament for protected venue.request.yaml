@@ -18,47 +18,30 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      const tournament = pm.response.json();
 
-      \r
+      pm.test("Tournament name is correct", function () {
+          pm.expect(tournament.name).to.eql(
+              pm.environment.get("usedTournamentName")
+          );
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
-
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      const tournament = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Tournament name is correct\", function () {\r
-
-      \    pm.expect(tournament.name).to.eql(\r
-
-      \        pm.environment.get(\"usedTournamentName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"usedTournamentId\", tournament.id);"
+      pm.environment.set("usedTournamentId", tournament.id);
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
-
-      \    \"usedTournamentName\",\r
-
-      \    \"Postman Venue Conflict Tournament\"\r
-
-      );"
+    code: |-
+      pm.environment.set(
+          "usedTournamentName",
+          "Postman Venue Conflict Tournament"
+      );
     language: text/javascript
 order: 5740

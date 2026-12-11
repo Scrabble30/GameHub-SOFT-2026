@@ -18,63 +18,38 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 200\", function () {\r
+    code: |
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \r
+      const tournament = pm.response.json();
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Tournament name was updated", function () {
+          pm.expect(tournament.name).to.eql(
+              pm.environment.get("updatedTournamentName")
+          );
+      });
 
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const tournament = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Tournament name was updated\", function () {\r
-
-      \    pm.expect(tournament.name).to.eql(\r
-
-      \        pm.environment.get(\"updatedTournamentName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Tournament ID remains unchanged\", function () {\r
-
-      \    pm.expect(String(tournament.id)).to.eql(\r
-
-      \        String(pm.environment.get(\"tournamentId\"))\r
-
-      \    );\r
-
-      });\r\n"
+      pm.test("Tournament ID remains unchanged", function () {
+          pm.expect(String(tournament.id)).to.eql(
+              String(pm.environment.get("tournamentId"))
+          );
+      });
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
-
-      \    \"updatedTournamentName\",\r
-
-      \    \"Postman Tournament Updated\"\r
-
-      );"
+    code: |-
+      pm.environment.set(
+          "updatedTournamentName",
+          "Postman Tournament Updated"
+      );
     language: text/javascript
 order: 4000

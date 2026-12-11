@@ -18,53 +18,37 @@ body:
     \  "
 scripts:
   - type: afterResponse
-    code: "\r
+    code: |-
+      
+      pm.test("Status code is 204", function () {
+          pm.response.to.have.status(204);
+      });
 
-      pm.test(\"Status code is 204\", function () {\r
+      pm.test("Response body is empty", function () {
+          pm.expect(pm.response.text()).to.eql("");
+      });
 
-      \    pm.response.to.have.status(204);\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response body is empty\", function () {\r
-
-      \    pm.expect(pm.response.text()).to.eql(\"\");\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });"
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
     language: text/javascript
   - type: beforeRequest
-    code: "\r
+    code: |-
+      const joinedAt = pm.environment.get("membershipJoinedAt");
 
-      const now = new Date();\r
+      if (!joinedAt) {
+          throw new Error("membershipJoinedAt is missing");
+      }
 
-      \r
+      const joinedAtDate = new Date(`${joinedAt}Z`);
+      const leftAtDate = new Date(joinedAtDate.getTime() + 1000);
 
-      const pad = (value) => String(value).padStart(2, \"0\");\r
+      const pad = (value) => String(value).padStart(2, "0");
 
-      \r
+      const leftAt =
+          `${leftAtDate.getUTCFullYear()}-${pad(leftAtDate.getUTCMonth() + 1)}-${pad(leftAtDate.getUTCDate())}` +
+          `T${pad(leftAtDate.getUTCHours())}:${pad(leftAtDate.getUTCMinutes())}:${pad(leftAtDate.getUTCSeconds())}`;
 
-      const leftAt =\r
-
-      \    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +\r
-
-      \    `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;\r
-
-      \r
-
-      pm.environment.set(\"membershipLeftAt\", leftAt);\r
-
-      \r
-
-      \  "
+      pm.environment.set("membershipLeftAt", leftAt);
     language: text/javascript
 order: 2000

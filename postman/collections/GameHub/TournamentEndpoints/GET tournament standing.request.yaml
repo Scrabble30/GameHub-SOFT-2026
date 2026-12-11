@@ -3,100 +3,54 @@ url: "{{baseUrl}}/api/mysql/tournaments/{{standingsTournamentId}}/standings"
 method: GET
 scripts:
   - type: afterResponse
-    code: "\r
+    code: |
+      
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      pm.test(\"Status code is 200\", function () {\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      });\r
+      const standings = pm.response.json();
 
-      \r
+      pm.test("Response contains all registered teams", function () {
+          pm.expect(standings).to.have.lengthOf(8);
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("HMBLE standings are correct", function () {
+          const team = standings.find(team => team.teamId === 13);
 
-      \    pm.response.to.be.json;\r
+          pm.expect(team).to.include({
+              teamName: "HMBLE",
+              matchesPlayed: 4,
+              wins: 4,
+              losses: 0,
+              matchWinRate: 100
+          });
+      });
 
-      });\r
+      pm.test("GONGJI standings are correct", function () {
+          const team = standings.find(team => team.teamId === 14);
 
-      \r
+          pm.expect(team).to.include({
+              teamName: "GONGJI",
+              matchesPlayed: 6,
+              wins: 4,
+              losses: 2,
+              matchWinRate: 66.67
+          });
+      });
 
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const standings = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Response contains all registered teams\", function () {\r
-
-      \    pm.expect(standings).to.have.lengthOf(8);\r
-
-      });\r
-
-      \r
-
-      pm.test(\"HMBLE standings are correct\", function () {\r
-
-      \    const team = standings.find(team => team.teamId === 13);\r
-
-      \r
-
-      \    pm.expect(team).to.include({\r
-
-      \        teamName: \"HMBLE\",\r
-
-      \        matchesPlayed: 4,\r
-
-      \        wins: 4,\r
-
-      \        losses: 0,\r
-
-      \        matchWinRate: 100\r
-
-      \    });\r
-
-      });\r
-
-      \r
-
-      pm.test(\"GONGJI standings are correct\", function () {\r
-
-      \    const team = standings.find(team => team.teamId === 14);\r
-
-      \r
-
-      \    pm.expect(team).to.include({\r
-
-      \        teamName: \"GONGJI\",\r
-
-      \        matchesPlayed: 6,\r
-
-      \        wins: 4,\r
-
-      \        losses: 2,\r
-
-      \        matchWinRate: 66.67\r
-
-      \    });\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Standings are sorted correctly\", function () {\r
-
-      \    pm.expect(standings.map(team => team.teamId)).to.eql([\r
-
-      \        13, 14, 63, 15, 93, 106, 88, 99\r
-
-      \    ]);\r
-
-      });\r\n"
+      pm.test("Standings are sorted correctly", function () {
+          pm.expect(standings.map(team => team.teamId)).to.eql([
+              13, 14, 63, 15, 93, 106, 88, 99
+          ]);
+      });
     language: text/javascript
 order: 7000

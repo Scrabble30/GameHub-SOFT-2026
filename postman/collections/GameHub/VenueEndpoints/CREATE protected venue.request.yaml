@@ -18,39 +18,24 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      const venue = pm.response.json();
 
-      \r
+      pm.test("Venue name is correct", function () {
+          pm.expect(venue.name).to.eql(
+              pm.environment.get("usedVenueName")
+          );
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
-
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      const venue = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Venue name is correct\", function () {\r
-
-      \    pm.expect(venue.name).to.eql(\r
-
-      \        pm.environment.get(\"usedVenueName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"usedVenueId\", venue.id);"
+      pm.environment.set("usedVenueId", venue.id);
     language: text/javascript
   - type: beforeRequest
     code: pm.environment.set("usedVenueName", "Postman Protected Venue");

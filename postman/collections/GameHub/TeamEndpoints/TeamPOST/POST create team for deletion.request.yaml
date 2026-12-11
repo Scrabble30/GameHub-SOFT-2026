@@ -14,57 +14,35 @@ body:
     }"
 scripts:
   - type: beforeRequest
-    code: "pm.environment.set(\r
+    code: |-
+      pm.environment.set(
+          "deletionTeamName",
+          "PostmanDeletionTeam"
+      );
 
-      \    \"deletionTeamName\",\r
-
-      \    \"PostmanDeletionTeam\"\r
-
-      );\r
-
-      \r
-
-      pm.environment.set(\r
-
-      \    \"deletionTeamShortName\",\r
-
-      \    \"PDT\"\r
-
-      );"
+      pm.environment.set(
+          "deletionTeamShortName",
+          "PDT"
+      );
     language: text/javascript
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      const team = pm.response.json();
 
-      \r
+      pm.test("Deletion team was created correctly", function () {
+          pm.expect(team.name).to.eql(
+              pm.environment.get("deletionTeamName")
+          );
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
-
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      const team = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Deletion team was created correctly\", function () {\r
-
-      \    pm.expect(team.name).to.eql(\r
-
-      \        pm.environment.get(\"deletionTeamName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"deletionTeamId\", team.id);"
+      pm.environment.set("deletionTeamId", team.id);
     language: text/javascript
 order: 3000

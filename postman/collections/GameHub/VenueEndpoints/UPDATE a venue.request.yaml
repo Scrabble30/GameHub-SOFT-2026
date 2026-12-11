@@ -21,72 +21,40 @@ scripts:
     code: pm.environment.set("updatedVenueName", "Postman Venue Updated");
     language: text/javascript
   - type: afterResponse
-    code: "\r
+    code: |
+      
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      pm.test(\"Status code is 200\", function () {\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      });\r
+      const venue = pm.response.json();
 
-      \r
+      pm.test("Venue name was updated", function () {
+          pm.expect(venue.name).to.eql(
+              pm.environment.get("updatedVenueName")
+          );
+      });
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Venue city was updated", function () {
+          pm.expect(venue.city).to.eql("Aarhus");
+      });
 
-      \    pm.response.to.be.json;\r
+      pm.test("Venue capacity was updated", function () {
+          pm.expect(venue.capacity).to.eql(7500);
+      });
 
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const venue = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Venue name was updated\", function () {\r
-
-      \    pm.expect(venue.name).to.eql(\r
-
-      \        pm.environment.get(\"updatedVenueName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Venue city was updated\", function () {\r
-
-      \    pm.expect(venue.city).to.eql(\"Aarhus\");\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Venue capacity was updated\", function () {\r
-
-      \    pm.expect(venue.capacity).to.eql(7500);\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Venue ID remains unchanged\", function () {\r
-
-      \    pm.expect(String(venue.id)).to.eql(\r
-
-      \        String(pm.environment.get(\"venueId\"))\r
-
-      \    );\r
-
-      });\r\n"
+      pm.test("Venue ID remains unchanged", function () {
+          pm.expect(String(venue.id)).to.eql(
+              String(pm.environment.get("venueId"))
+          );
+      });
     language: text/javascript
 order: 4000

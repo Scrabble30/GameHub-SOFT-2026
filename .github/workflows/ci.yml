@@ -169,6 +169,68 @@ jobs:
           cat application.log
           exit 1
 
+      - name: Generate CI admin credentials
+        run: |
+           echo "CI_ADMIN_EMAIL=gamehub-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}@example.test" >> "$GITHUB_ENV"
+
+           PASSWORD=$(openssl rand -hex 24)
+           echo "::add-mask::$PASSWORD"
+            echo "CI_ADMIN_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+        
+            
+      - name: Register CI admin user
+        run: |
+          set -euo pipefail
+
+          COOKIE_JAR=$(mktemp)
+          trap 'rm -f "$COOKIE_JAR"' EXIT
+
+          CSRF_TOKEN=$(curl --fail --silent --show-error \
+          --cookie-jar "$COOKIE_JAR" \
+          http://localhost:8080/api/auth/csrf | jq -r '.token')
+
+          REGISTER_BODY=$(jq -n \
+          --arg email "$CI_ADMIN_EMAIL" \
+          --arg password "$CI_ADMIN_PASSWORD" \
+          '{email: $email, password: $password}')
+
+          curl --fail --silent --show-error \
+          --cookie "$COOKIE_JAR" \
+          --cookie-jar "$COOKIE_JAR" \
+          -H "X-CSRF-TOKEN: $CSRF_TOKEN" \
+          -H "Content-Type: application/json" \
+          -d "$REGISTER_BODY" \
+          http://localhost:8080/api/auth/register > /dev/null     
+            
+
+      - name: Promote CI user to ADMIN
+        run: |
+            set -euo pipefail
+
+            docker compose exec -T gamehub_db mysql \
+              --user=root \
+              --password="$MYSQL_ROOT_PASSWORD" \
+              "$MYSQL_DATABASE" \
+              --execute="UPDATE app_users
+                        SET role = 'ADMIN'
+                        WHERE email = '${CI_ADMIN_EMAIL}'
+                        AND role = 'USER';"
+
+            ROLE=$(docker compose exec -T gamehub_db mysql \
+              --user=root \
+              --password="$MYSQL_ROOT_PASSWORD" \
+              --database="$MYSQL_DATABASE" \
+              --batch --skip-column-names \
+              --execute="SELECT role FROM app_users
+                        WHERE email = '${CI_ADMIN_EMAIL}';" | tr -d '\r')
+
+            if [ "$ROLE" != "ADMIN" ]; then
+              echo "Failed to promote CI user to ADMIN"
+              exit 1
+            fi
+
+            echo "CI user successfully promoted to ADMIN"
+            
       - name: Install Postman CLI
         run: curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
 
@@ -176,9 +238,11 @@ jobs:
         run: |
           set -o pipefail
           postman collection run postman/collections/GameHub \
-            --environment postman/environments/GameHub.environment.yaml \
-            --env-var baseUrl=http://localhost:8080 \
-            --reporters cli 2>&1 | tee postman-results.log
+          --environment postman/environments/GameHub.environment.yaml \
+          --env-var "baseUrl=http://localhost:8080" \
+          --env-var "adminEmail=${CI_ADMIN_EMAIL}" \
+          --env-var "adminPassword=${CI_ADMIN_PASSWORD}" \
+          --reporters cli 2>&1 | tee postman-results.log
 
       - name: Upload Postman results
         if: always()
