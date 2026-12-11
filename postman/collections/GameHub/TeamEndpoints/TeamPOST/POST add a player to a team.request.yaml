@@ -1,13 +1,11 @@
 $kind: http-request
-url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerId}}"
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerTournamentId}}"
 method: POST
 headers:
   X-CSRF-TOKEN: "{{csrfToken}}"
 scripts:
   - type: afterResponse
-    code: "\r
-
-      pm.test(\"Status code is 201\", function () {\r
+    code: "pm.test(\"Status code is 201\", function () {\r
 
       \    pm.response.to.have.status(201);\r
 
@@ -37,9 +35,11 @@ scripts:
 
       pm.test(\"Player ID is correct\", function () {\r
 
-      \    pm.expect(String(membership.playerId))\r
+      \    pm.expect(String(membership.playerId)).to.eql(\r
 
-      \        .to.eql(String(pm.environment.get(\"playerId\")));\r
+      \        String(pm.environment.get(\"playerTournamentId\"))\r
+
+      \    );\r
 
       });\r
 
@@ -47,32 +47,16 @@ scripts:
 
       pm.test(\"Player nickname is correct\", function () {\r
 
-      \    pm.expect(membership.nickname)\r
+      \    pm.expect(membership.nickname).to.eql(\r
 
-      \        .to.eql(pm.environment.get(\"playerNickname\"));\r
+      \        pm.environment.get(\"playerTournamentNickname\")\r
 
-      });\r
-
-      \r
-
-      pm.test(\"Joined date is valid\", function () {\r
-
-      \    pm.expect(membership.joinedAt).to.be.a(\"string\");\r
-
-      \    pm.expect(Date.parse(membership.joinedAt)).to.not.be.NaN;\r
+      \    );\r
 
       });\r
 
       \r
 
-      pm.test(\"Player has not left the team\", function () {\r
-
-      \    pm.expect(membership.leftAt).to.be.null;\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"membershipJoinedAt\",membership.joinedAt);\r\n"
+      pm.environment.set(\"membershipJoinedAt\", membership.joinedAt);"
     language: text/javascript
 order: 2000

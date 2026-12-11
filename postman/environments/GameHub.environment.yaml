@@ -50,3 +50,13 @@ values:
     value: ''
   - key: usedTournamentId
     value: ''
+  - key: playerTournamentNickname
+    value: ''
+  - key: playerTournamentId
+    value: ''
+  - key: deletionTeamId
+    value: ''
+  - key: deletionTeamName
+    value: ''
+  - key: deletionTeamShortName
+    value: ''

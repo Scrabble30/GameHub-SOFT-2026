@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/mysql/teams/{{teamId}}"
+url: "{{baseUrl}}/api/mysql/teams/{{deletionTeamId}}"
 method: DELETE
 headers:
   X-CSRF-TOKEN: "{{csrfToken}}"

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerId}}/membership"
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerTournamentId}}/membership"
 method: PUT
 headers:
   X-CSRF-TOKEN: "{{csrfToken}}"

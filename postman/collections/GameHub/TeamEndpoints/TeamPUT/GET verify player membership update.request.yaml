@@ -25,7 +25,7 @@ scripts:
 
       const membership = team.players.find(function (player) {\r
 
-      \    return String(player.playerId) === String(pm.environment.get(\"playerId\"))\r
+      \    return String(player.playerId) === String(pm.environment.get(\"playerTournamentId\"))\r
 
       \        && player.joinedAt === pm.environment.get(\"membershipJoinedAt\");\r
 

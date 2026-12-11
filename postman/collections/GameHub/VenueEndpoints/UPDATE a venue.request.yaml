@@ -1,6 +1,8 @@
 $kind: http-request
 url: "{{baseUrl}}/api/mysql/venues/{{venueId}}"
-method: GET
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
 body:
   type: json
   content: "{\r
