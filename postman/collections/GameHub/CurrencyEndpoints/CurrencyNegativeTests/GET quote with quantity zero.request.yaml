@@ -1,0 +1,24 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/currency/quote?currency=DKK&quantity=0'
+method: GET
+queryParams:
+  - key: currency
+    value: DKK
+  - key: quantity
+    value: '0'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Error mentions ticket limits", function () {
+          pm.expect(pm.response.json().detail).to.include("between 1 and 4");
+      });
+    language: text/javascript
+order: 2000
