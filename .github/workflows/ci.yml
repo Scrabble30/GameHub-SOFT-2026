@@ -109,6 +109,7 @@ jobs:
             -Dsonar.tests=src/test/java
             -Dsonar.java.binaries=target/classes
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+            -Dsonar.coverage.exclusions=src/main/resources/static/**
 
   # Runs the Postman collection against the real application and database.
   api-tests:
