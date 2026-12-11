@@ -46,9 +46,12 @@ class RegistrationIntegrationTests {
     private AppUserRepository appUserRepository;
 
     @Autowired
+    private RegistrationService registrationService;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // A unique email per test keeps tests independent of each other and of execution order.
+    // Arrange: A unique email per test keeps tests independent of each other and of execution order.
     private final String email = "register-test-" + UUID.randomUUID() + "@example.com";
 
     @AfterEach
@@ -56,12 +59,11 @@ class RegistrationIntegrationTests {
         appUserRepository.findByEmail(email).ifPresent(appUserRepository::delete);
     }
 
+    // Checks that a new account is created and stored with a hashed password.
     @Test
     @DisplayName("A valid email that is not in the database creates an account")
     void validNewEmailCreatesAccount() throws Exception {
-        // Arrange
-        assertThat(appUserRepository.existsByEmail(email)).isFalse();
-
+        
         // Act
         ResultActions response = register(email);
 
@@ -78,11 +80,12 @@ class RegistrationIntegrationTests {
         assertThat(passwordEncoder.matches(PASSWORD, savedUser.getPasswordHash())).isTrue();
     }
 
+    // Checks that registering an existing email is rejected without creating another account.
     @Test
     @DisplayName("An email that is already in the database is rejected as a duplicate")
     void duplicateEmailIsRejectedWithDuplicateMessage() throws Exception {
         // Arrange: create an account with this email
-        register(email).andExpect(status().isCreated());
+        registrationService.register(email, PASSWORD);
 
         // Act
         ResultActions response = register(email);
@@ -96,7 +99,7 @@ class RegistrationIntegrationTests {
                 .filteredOn(user -> email.equals(user.getEmail()))
                 .hasSize(1);
     }
-
+    // Helper method to register with an HTTP request through MockMvc
     private ResultActions register(String emailToRegister) throws Exception {
         String body = """
                 {"email": "%s", "password": "%s"}
