@@ -14,3 +14,17 @@ values:
     value: ''
   - key: updatedPlayerNickname
     value: ''
+  - key: coachName
+    value: Test Coach
+  - key: coachNickname
+    value: TestCoach
+  - key: coachNationality
+    value: Denmark
+  - key: updatedCoachName
+    value: Updated Coach
+  - key: updatedCoachNickname
+    value: UpdatedCoach
+  - key: updatedCoachNationality
+    value: Sweden
+  - key: blankNameCoachNickname
+    value: NoName
