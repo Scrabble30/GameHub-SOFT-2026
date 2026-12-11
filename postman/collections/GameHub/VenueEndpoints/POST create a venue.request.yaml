@@ -1,0 +1,50 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/venues"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{venueName}}\",\r
+
+    \    \"city\": \"Copenhagen\",\r
+
+    \    \"country\": \"Denmark\",\r
+
+    \    \"capacity\": 5000\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set("venueName", "Postman Venue");
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const venue = pm.response.json();
+
+      pm.test("Venue name is correct", function () {
+          pm.expect(venue.name).to.eql(pm.environment.get("venueName"));
+      });
+
+      pm.test("Venue ID exists", function () {
+          pm.expect(venue.id).to.exist;
+      });
+
+      pm.environment.set("venueId", venue.id);
+    language: text/javascript
+order: 1000

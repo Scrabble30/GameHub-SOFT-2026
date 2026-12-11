@@ -1,0 +1,54 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerTournamentId}}/membership"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"joinedAt\": \"{{membershipJoinedAt}}\",\r
+
+    \    \"leftAt\": \"{{membershipLeftAt}}\"\r
+
+    }\r
+
+    \  "
+scripts:
+  - type: afterResponse
+    code: |-
+      
+      pm.test("Status code is 204", function () {
+          pm.response.to.have.status(204);
+      });
+
+      pm.test("Response body is empty", function () {
+          pm.expect(pm.response.text()).to.eql("");
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const joinedAt = pm.environment.get("membershipJoinedAt");
+
+      if (!joinedAt) {
+          throw new Error("membershipJoinedAt is missing");
+      }
+
+      const joinedAtDate = new Date(`${joinedAt}Z`);
+      const leftAtDate = new Date(joinedAtDate.getTime() + 1000);
+
+      const pad = (value) => String(value).padStart(2, "0");
+
+      const leftAt =
+          `${leftAtDate.getUTCFullYear()}-${pad(leftAtDate.getUTCMonth() + 1)}-${pad(leftAtDate.getUTCDate())}` +
+          `T${pad(leftAtDate.getUTCHours())}:${pad(leftAtDate.getUTCMinutes())}:${pad(leftAtDate.getUTCSeconds())}`;
+
+      pm.environment.set("membershipLeftAt", leftAt);
+    language: text/javascript
+order: 2000

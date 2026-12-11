@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{deletionTeamId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const team = pm.response.json();
+      const teamId = pm.environment.get("deletionTeamId");
+      pm.test("Status code is 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Response body contains correct detail", function () {
+          pm.expect(team.detail).to.eql("Team with id " + teamId + " not found.");
+          pm.expect(team.instance).to.eql("/api/mysql/teams/" + teamId);
+          pm.expect(team.status).to.eql(404);
+          pm.expect(team.title).to.eql("Resource not found");
+      });
+    language: text/javascript
+order: 2000

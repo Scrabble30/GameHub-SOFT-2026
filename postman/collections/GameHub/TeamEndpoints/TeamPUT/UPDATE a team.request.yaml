@@ -1,0 +1,69 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{updatedTeamName}}\",\r
+
+    \    \"shortName\": \"{{updatedTeamShortName}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const team = pm.response.json();
+
+      pm.test("Team was updated correctly", function () {
+          pm.expect(team.id).to.eql(
+              parseInt(pm.environment.get("teamId"))
+          );
+
+          // Use the actual value from the environment variable
+          pm.expect(team.name).to.eql(
+              pm.environment.get("updatedTeamName")
+          );
+          pm.expect(team.shortName).to.eql(
+              pm.environment.get("updatedTeamShortName")
+              );
+      });
+
+
+      // Update the stored nickname after a successful update.
+      if (
+          pm.response.code === 200 &&
+          team.id === parseInt(pm.environment.get("teamId")) &&
+          team.name === pm.environment.get("updatedTeamName") &&
+          team.shortName === pm.environment.get("updatedTeamShortName")
+      ) {
+          pm.environment.set("teamName", team.name);
+      }
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      pm.environment.set(
+          "updatedTeamName",
+          "UpdatedTeam-" + "Postman2"
+      );
+
+      pm.environment.set(
+          "updatedTeamShortName",
+          "UT2"
+      );
+    language: text/javascript
+order: 1000

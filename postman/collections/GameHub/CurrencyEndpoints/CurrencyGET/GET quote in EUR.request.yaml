@@ -1,0 +1,42 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/currency/quote?currency=EUR&quantity=2"
+method: GET
+queryParams:
+  currency: EUR
+  quantity: "2"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const quote = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Currency is EUR", function () {
+          pm.expect(quote.currency).to.eql("EUR");
+      });
+
+      pm.test("Rate is positive and has a rate date", function () {
+          pm.expect(Number(quote.rate)).to.be.above(0);
+          pm.expect(quote.rateDate).to.be.a("string").and.not.empty;
+      });
+
+      pm.test("Quantity is correct", function () {
+          pm.expect(quote.quantity).to.eql(2);
+      });
+
+      pm.test("Total DKK equals unit price times quantity", function () {
+          pm.expect(Number(quote.totalDkk)).to.eql(Number(quote.unitDkk) * 2);
+      });
+
+      pm.test("Amounts are present", function () {
+          pm.expect(Number(quote.unitAmount)).to.be.above(0);
+          pm.expect(Number(quote.totalAmount)).to.be.above(0);
+      });
+    language: text/javascript
+order: 2000

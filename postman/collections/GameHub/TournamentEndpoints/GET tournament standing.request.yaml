@@ -1,0 +1,56 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/tournaments/{{standingsTournamentId}}/standings"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |
+      
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const standings = pm.response.json();
+
+      pm.test("Response contains all registered teams", function () {
+          pm.expect(standings).to.have.lengthOf(8);
+      });
+
+      pm.test("HMBLE standings are correct", function () {
+          const team = standings.find(team => team.teamId === 13);
+
+          pm.expect(team).to.include({
+              teamName: "HMBLE",
+              matchesPlayed: 4,
+              wins: 4,
+              losses: 0,
+              matchWinRate: 100
+          });
+      });
+
+      pm.test("GONGJI standings are correct", function () {
+          const team = standings.find(team => team.teamId === 14);
+
+          pm.expect(team).to.include({
+              teamName: "GONGJI",
+              matchesPlayed: 6,
+              wins: 4,
+              losses: 2,
+              matchWinRate: 66.67
+          });
+      });
+
+      pm.test("Standings are sorted correctly", function () {
+          pm.expect(standings.map(team => team.teamId)).to.eql([
+              13, 14, 63, 15, 93, 106, 88, 99
+          ]);
+      });
+    language: text/javascript
+order: 7000

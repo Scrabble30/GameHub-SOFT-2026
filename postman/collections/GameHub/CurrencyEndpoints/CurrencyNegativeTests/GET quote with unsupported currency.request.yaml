@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/currency/quote?currency=XYZ&quantity=1"
+method: GET
+queryParams:
+  currency: XYZ
+  quantity: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Error mentions unsupported currency", function () {
+          pm.expect(pm.response.json().detail).to.include("Unsupported currency");
+      });
+    language: text/javascript
+order: 1000

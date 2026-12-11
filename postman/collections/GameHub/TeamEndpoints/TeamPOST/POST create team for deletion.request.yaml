@@ -1,0 +1,48 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{deletionTeamName}}\",\r
+
+    \    \"shortName\": \"{{deletionTeamShortName}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set(
+          "deletionTeamName",
+          "PostmanDeletionTeam"
+      );
+
+      pm.environment.set(
+          "deletionTeamShortName",
+          "PDT"
+      );
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      const team = pm.response.json();
+
+      pm.test("Deletion team was created correctly", function () {
+          pm.expect(team.name).to.eql(
+              pm.environment.get("deletionTeamName")
+          );
+      });
+
+      pm.environment.set("deletionTeamId", team.id);
+    language: text/javascript
+order: 3000

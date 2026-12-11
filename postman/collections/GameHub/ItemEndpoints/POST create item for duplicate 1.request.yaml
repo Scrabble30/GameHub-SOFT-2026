@@ -1,0 +1,52 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/items"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"externalItemId\": {{duplicateExternalItemId}},\r
+
+    \    \"name\": \"{{duplicateItemName}}\",\r
+
+    \    \"description\": \"Original item for duplicate test\",\r
+
+    \    \"goldCost\": 350\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set(
+          "duplicateExternalItemId",
+          Math.floor(1000000000 + Math.random() * 1000000000)
+      );
+
+      pm.environment.set(
+          "duplicateItemName",
+          "Postman Duplicate Test Item"
+      );
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      const item = pm.response.json();
+
+      pm.test("Original item was created correctly", function () {
+          pm.expect(item.externalItemId).to.eql(
+              Number(pm.environment.get("duplicateExternalItemId"))
+          );
+      });
+
+      pm.environment.set("duplicateItemId", item.id);
+    language: text/javascript
+order: 7000

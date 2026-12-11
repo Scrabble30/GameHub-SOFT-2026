@@ -8,13 +8,17 @@ body:
   type: json
   content: |-
     {
-      "name": "Test Coach",
-      "nickname": "TestCoach",
-      "nationality": "Denmark"
+      "name": "{{coachName}}",
+      "nickname": "{{coachNickname}}",
+      "nationality": "{{coachNationality}}"
     }
 scripts:
   - type: afterResponse
     code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
       const coach = pm.response.json();
 
       pm.test("Status code is 201", function () {
@@ -27,9 +31,9 @@ scripts:
       });
 
       pm.test("Coach data is correct", function () {
-          pm.expect(coach.name).to.eql("Test Coach");
-          pm.expect(coach.nickname).to.eql("TestCoach");
-          pm.expect(coach.nationality).to.eql("Denmark");
+          pm.expect(coach.name).to.eql(pm.environment.get("coachName"));
+          pm.expect(coach.nickname).to.eql(pm.environment.get("coachNickname"));
+          pm.expect(coach.nationality).to.eql(pm.environment.get("coachNationality"));
       });
 
       // Save the id so the DELETE request can remove this coach

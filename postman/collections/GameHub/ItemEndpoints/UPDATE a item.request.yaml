@@ -1,0 +1,59 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/items/{{itemId}}"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"externalItemId\": {{itemExternalId}},\r
+
+    \    \"name\": \"{{updatedItemName}}\",\r
+
+    \    \"description\": \"Updated through Postman API tests\",\r
+
+    \    \"goldCost\": 500\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set(
+          "updatedItemName",
+          "Postman Item Updated"
+      );
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const item = pm.response.json();
+
+      pm.test("Item name was updated", function () {
+          pm.expect(item.name).to.eql(
+              pm.environment.get("updatedItemName")
+          );
+      });
+
+      pm.test("Item gold cost was updated", function () {
+          pm.expect(item.goldCost).to.eql(500);
+      });
+
+      pm.test("Item ID remains unchanged", function () {
+          pm.expect(String(item.id)).to.eql(
+              String(pm.environment.get("itemId"))
+          );
+      });
+    language: text/javascript
+order: 4000

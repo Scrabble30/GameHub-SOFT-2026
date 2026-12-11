@@ -1,0 +1,46 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/players"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"nickname\": \"{{playerTournamentNickname}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const player = pm.response.json();
+
+      pm.test("Player was created correctly", function () {
+          pm.expect(player.id).to.exist;
+          pm.expect(player.nickname).to.eql(
+              pm.environment.get("playerTournamentNickname")
+          );
+      });
+
+      pm.environment.set("playerTournamentId", player.id);
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      pm.environment.set(
+          "playerTournamentNickname",
+          "PostmanPlayer-Postman2"
+      );
+    language: text/javascript
+order: 1622

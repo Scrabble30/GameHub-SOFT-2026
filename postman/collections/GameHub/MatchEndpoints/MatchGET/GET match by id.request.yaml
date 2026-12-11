@@ -1,0 +1,33 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/matches/{{matchId}}'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const match = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Match ID is correct", function () {
+          pm.expect(match.id).to.eql(Number(pm.environment.get("matchId")));
+      });
+
+      pm.test("Team names are correct", function () {
+          pm.expect(match.teamAName).to.eql(pm.environment.get("matchTeamAName"));
+          pm.expect(match.teamBName).to.eql(pm.environment.get("matchTeamBName"));
+      });
+
+      pm.test("Match has format, status and timestamps", function () {
+          pm.expect(match.format).to.be.a("string");
+          pm.expect(match.status).to.be.a("string");
+          pm.expect(match.scheduledAt).to.be.a("string");
+          pm.expect(match.createdAt).to.be.a("string");
+      });
+    language: text/javascript
+order: 3000

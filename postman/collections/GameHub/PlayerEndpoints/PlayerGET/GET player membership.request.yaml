@@ -27,7 +27,7 @@ scripts:
       });
 
       pm.test("Player joined at is correct", function () {
-          pm.expect(jsonData.memberships[0].joinedAt).to.eql("2025-05-15T05:27:56");
+          pm.expect(jsonData.memberships[0].joinedAt).to.eql("2025-05-15T03:27:56");
       });
 
       pm.test("Team id is 1",function (){

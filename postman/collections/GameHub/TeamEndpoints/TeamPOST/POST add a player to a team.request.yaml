@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerTournamentId}}"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const membership = pm.response.json();
+
+      pm.test("Player ID is correct", function () {
+          pm.expect(String(membership.playerId)).to.eql(
+              String(pm.environment.get("playerTournamentId"))
+          );
+      });
+
+      pm.test("Player nickname is correct", function () {
+          pm.expect(membership.nickname).to.eql(
+              pm.environment.get("playerTournamentNickname")
+          );
+      });
+
+      pm.environment.set("membershipJoinedAt", membership.joinedAt);
+    language: text/javascript
+order: 2000

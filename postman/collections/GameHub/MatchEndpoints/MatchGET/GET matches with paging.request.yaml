@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/matches?page=0&size=2"
+method: GET
+queryParams:
+  page: "0"
+  size: "2"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const page = pm.response.json();
+
+      pm.test("Page size is respected", function () {
+          pm.expect(page.size).to.eql(2);
+          pm.expect(page.content.length).to.be.at.most(2);
+      });
+
+      pm.test("First page number is 0", function () {
+          pm.expect(page.number).to.eql(0);
+      });
+
+      pm.test("Matches are sorted by id", function () {
+          const ids = page.content.map(function (match) { return match.id; });
+          const sorted = ids.slice().sort(function (a, b) { return a - b; });
+          pm.expect(ids).to.eql(sorted);
+      });
+    language: text/javascript
+order: 2000

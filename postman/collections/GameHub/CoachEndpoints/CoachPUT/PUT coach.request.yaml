@@ -8,13 +8,17 @@ body:
   type: json
   content: |-
     {
-      "name": "Updated Coach",
-      "nickname": "UpdatedCoach",
-      "nationality": "Sweden"
+      "name": "{{updatedCoachName}}",
+      "nickname": "{{updatedCoachNickname}}",
+      "nationality": "{{updatedCoachNationality}}"
     }
 scripts:
   - type: afterResponse
     code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
       const coach = pm.response.json();
 
       pm.test("Status code is 200", function () {
@@ -26,9 +30,9 @@ scripts:
       });
 
       pm.test("Coach data is updated", function () {
-          pm.expect(coach.name).to.eql("Updated Coach");
-          pm.expect(coach.nickname).to.eql("UpdatedCoach");
-          pm.expect(coach.nationality).to.eql("Sweden");
+          pm.expect(coach.name).to.eql(pm.environment.get("updatedCoachName"));
+          pm.expect(coach.nickname).to.eql(pm.environment.get("updatedCoachNickname"));
+          pm.expect(coach.nationality).to.eql(pm.environment.get("updatedCoachNationality"));
       });
     language: text/javascript
 order: 1000
