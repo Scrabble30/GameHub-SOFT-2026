@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/patches/{{patchId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "version": "{{updatedPatchVersion}}",
+      "releaseDate": "{{updatedPatchReleaseDate}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      const patch = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Patch ID is unchanged", function () {
+          pm.expect(patch.id).to.eql(Number(pm.environment.get("patchId")));
+      });
+
+      pm.test("Patch data is updated", function () {
+          pm.expect(patch.version).to.eql(pm.environment.get("updatedPatchVersion"));
+          pm.expect(patch.releaseDate).to.eql(pm.environment.get("updatedPatchReleaseDate"));
+      });
+    language: text/javascript
+order: 1000

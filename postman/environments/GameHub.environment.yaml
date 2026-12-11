@@ -28,3 +28,13 @@ values:
     value: Sweden
   - key: blankNameCoachNickname
     value: NoName
+  - key: patchId
+    value: ''
+  - key: patchVersion
+    value: '99.01'
+  - key: patchReleaseDate
+    value: '2026-12-01'
+  - key: updatedPatchVersion
+    value: '99.02'
+  - key: updatedPatchReleaseDate
+    value: '2026-12-15'
