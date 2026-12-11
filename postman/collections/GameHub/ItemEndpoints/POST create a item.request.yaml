@@ -1,0 +1,84 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/items"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"externalItemId\": {{itemExternalId}},\r
+
+    \    \"name\": \"{{itemName}}\",\r
+
+    \    \"description\": \"Created through Postman API tests\",\r
+
+    \    \"goldCost\": 350\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: "pm.environment.set(\"itemName\", \"Postman Item\");\r
+
+      \r
+
+      pm.environment.set(\r
+
+      \    \"itemExternalId\",\r
+
+      \    Math.floor(1000000000 + Math.random() * 1000000000)\r
+
+      );"
+    language: text/javascript
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const item = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Item was created correctly\", function () {\r
+
+      \    pm.expect(item.name).to.eql(pm.environment.get(\"itemName\"));\r
+
+      \    pm.expect(item.goldCost).to.eql(350);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Item ID exists\", function () {\r
+
+      \    pm.expect(item.id).to.exist;\r
+
+      });\r
+
+      \r
+
+      pm.environment.set(\"itemId\", item.id);\r\n"
+    language: text/javascript
+order: 1000

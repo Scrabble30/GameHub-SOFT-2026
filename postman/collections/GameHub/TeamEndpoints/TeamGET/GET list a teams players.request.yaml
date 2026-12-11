@@ -1,0 +1,56 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const team = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response contains players array\", function () {\r
+
+      \    pm.expect(team.players).to.exist;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Players array contains at least one player\", function () {\r
+
+      \    pm.expect(team.players.length).to.be.at.least(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Players array has correct fields\", function () {\r
+
+      \    pm.expect(team.players[0]).to.have.property(\"playerId\");\r
+
+      \    pm.expect(team.players[0]).to.have.property(\"nickname\");\r
+
+      \    pm.expect(team.players[0]).to.have.property(\"joinedAt\");\r
+
+      \    pm.expect(team.players[0]).to.have.property(\"leftAt\");\r
+
+      });\r\n"
+    language: text/javascript
+order: 3000

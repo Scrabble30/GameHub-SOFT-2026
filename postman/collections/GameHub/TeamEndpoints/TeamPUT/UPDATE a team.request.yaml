@@ -1,0 +1,112 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{updatedTeamName}}\",\r
+
+    \    \"shortName\": \"{{updatedTeamShortName}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const team = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Team was updated correctly\", function () {\r
+
+      \    pm.expect(team.id).to.eql(\r
+
+      \        parseInt(pm.environment.get(\"teamId\"))\r
+
+      \    );\r
+
+      \r
+
+      \    // Use the actual value from the environment variable\r
+
+      \    pm.expect(team.name).to.eql(\r
+
+      \        pm.environment.get(\"updatedTeamName\")\r
+
+      \    );\r
+
+      \    pm.expect(team.shortName).to.eql(\r
+
+      \        pm.environment.get(\"updatedTeamShortName\")\r
+
+      \        );\r
+
+      });\r
+
+      \r
+
+      \r
+
+      // Update the stored nickname after a successful update.\r
+
+      if (\r
+
+      \    pm.response.code === 200 &&\r
+
+      \    team.id === parseInt(pm.environment.get(\"teamId\")) &&\r
+
+      \    team.name === pm.environment.get(\"updatedTeamName\") &&\r
+
+      \    team.shortName === pm.environment.get(\"updatedTeamShortName\")\r
+
+      ) {\r
+
+      \    pm.environment.set(\"teamName\", team.name);\r
+
+      }"
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.environment.set(\r
+
+      \    \"updatedTeamName\",\r
+
+      \    \"UpdatedTeam-\" + \"Postman2\"\r
+
+      );\r
+
+      \r
+
+      pm.environment.set(\r
+
+      \    \"updatedTeamShortName\",\r
+
+      \    \"UT2\"\r
+
+      );"
+    language: text/javascript
+order: 1000
