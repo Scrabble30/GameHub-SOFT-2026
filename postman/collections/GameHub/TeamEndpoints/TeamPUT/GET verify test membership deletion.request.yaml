@@ -1,0 +1,26 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/teams/{{teamId}}/players'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Deleted membership is absent from the team's player history", function () {
+          const teamId = pm.environment.get("teamId");
+          const playerId = pm.environment.get("playerTournamentId");
+          const joinedAt = pm.environment.get("membershipJoinedAt");
+
+          pm.expect(teamId, "teamId").to.exist;
+          pm.expect(playerId, "playerTournamentId").to.exist;
+          pm.expect(joinedAt, "membershipJoinedAt").to.be.a("string").and.not.empty;
+          pm.response.to.have.status(200);
+
+          const team = pm.response.json();
+          pm.expect(String(team.teamId)).to.eql(String(teamId));
+          pm.expect(team.players).to.be.an("array");
+          const deletedMembership = team.players.find(player =>
+              String(player.playerId) === String(playerId) && player.joinedAt === joinedAt
+          );
+          pm.expect(deletedMembership).to.be.undefined;
+      });
+    language: text/javascript
+order: 4500

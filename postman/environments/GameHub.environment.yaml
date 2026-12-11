@@ -14,89 +14,61 @@ values:
     value: ''
   - key: updatedPlayerNickname
     value: ''
+  - key: baseUrl
+    value: ''
   - key: coachName
-    value: Test Coach
+    value: ''
   - key: coachNickname
-    value: TestCoach
+    value: ''
   - key: coachNationality
-    value: Denmark
+    value: ''
   - key: updatedCoachName
-    value: Updated Coach
+    value: ''
   - key: updatedCoachNickname
-    value: UpdatedCoach
+    value: ''
   - key: updatedCoachNationality
-    value: Sweden
+    value: ''
   - key: blankNameCoachNickname
-    value: NoName
-  - key: patchId
     value: ''
   - key: patchVersion
-    value: '99.01'
+    value: ''
   - key: patchReleaseDate
-    value: '2026-12-01'
+    value: ''
   - key: updatedPatchVersion
-    value: '99.02'
+    value: ''
   - key: updatedPatchReleaseDate
-    value: '2026-12-15'
-  - key: ticketMatchId
     value: ''
-  - key: matchId
-    value: ''
-  - key: matchTeamAName
-    value: ''
-  - key: matchTeamBName
+  - key: standingsTournamentId
     value: ''
   - key: teamName
     value: ''
   - key: teamShortName
     value: ''
-  - key: teamId
-    value: ''
-  - key: updatedTeamName
-    value: ''
-  - key: updatedTeamShortName
-    value: ''
-  - key: membershipJoinedAt
-    value: ''
-  - key: membershipLeftAt
-    value: ''
-  - key: tournamentId
-    value: ''
-  - key: tournamentName
-    value: ''
-  - key: updatedTournamentName
-    value: ''
-  - key: standingsTournamentId
-    value: '4'
-  - key: venueName
-    value: ''
-  - key: venueId
-    value: ''
-  - key: updatedVenueName
-    value: ''
-  - key: usedVenueName
-    value: ''
-  - key: usedVenueId
-    value: ''
-  - key: usedTournamentName
-    value: ''
-  - key: usedTournamentId
-    value: ''
   - key: playerTournamentNickname
-    value: ''
-  - key: playerTournamentId
-    value: ''
-  - key: deletionTeamId
     value: ''
   - key: deletionTeamName
     value: ''
   - key: deletionTeamShortName
     value: ''
-  - key: itemId
+  - key: updatedTeamName
     value: ''
-  - key: itemExternalId
+  - key: updatedTeamShortName
+    value: ''
+  - key: tournamentName
+    value: ''
+  - key: updatedTournamentName
+    value: ''
+  - key: venueName
+    value: ''
+  - key: updatedVenueName
+    value: ''
+  - key: usedVenueName
+    value: ''
+  - key: usedTournamentName
     value: ''
   - key: itemName
+    value: ''
+  - key: itemExternalId
     value: ''
   - key: updatedItemName
     value: ''
@@ -104,5 +76,39 @@ values:
     value: ''
   - key: duplicateItemName
     value: ''
+  - key: matchTeamAName
+    value: ''
+  - key: matchTeamBName
+    value: ''
+  - key: playerRunId
+    value: ''
+  - key: teamRunId
+    value: ''
+  - key: teamId
+    value: ''
+  - key: playerTournamentId
+    value: ''
+  - key: membershipJoinedAt
+    value: ''
+  - key: membershipLeftAt
+    value: ''
+  - key: deletionTeamId
+    value: ''
+  - key: tournamentId
+    value: ''
+  - key: venueId
+    value: ''
+  - key: usedVenueId
+    value: ''
+  - key: usedTournamentId
+    value: ''
+  - key: itemId
+    value: ''
   - key: duplicateItemId
+    value: ''
+  - key: patchId
+    value: ''
+  - key: ticketMatchId
+    value: ''
+  - key: matchId
     value: ''

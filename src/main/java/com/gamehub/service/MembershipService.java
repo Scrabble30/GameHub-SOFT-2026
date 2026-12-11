@@ -43,6 +43,15 @@ public class MembershipService {
         return savePlayerPeriod(teamId, lockMember(Player.class, playerId), start, end);
     }
 
+    /** Delete one explicitly identified membership period. */
+    public void deletePlayerPeriod(Long teamId, Long playerId, LocalDateTime joinedAt) {
+        TeamPlayerId id = new TeamPlayerId(teamId, playerId, joinedAt);
+        TeamPlayer period = players.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Player membership not found."));
+        players.delete(period);
+        players.flush();
+    }
+
     private TeamPlayer savePlayerPeriod(Long teamId, Player player, LocalDateTime start, LocalDateTime end) {
         Team team = findTeam(teamId);
         for (var period : players.findByTeam_IdAndPlayer_Id(teamId, player.getId())) {

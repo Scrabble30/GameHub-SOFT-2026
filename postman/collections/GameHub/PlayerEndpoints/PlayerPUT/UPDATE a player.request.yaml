@@ -52,7 +52,7 @@ scripts:
     code: |-
       pm.environment.set(
           "updatedPlayerNickname",
-          "UpdatedPlayer-" + "Postman2"
+          "UpdatedPlayer-" + pm.environment.get("playerRunId")
       );
     language: text/javascript
 order: 1000

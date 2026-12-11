@@ -12,6 +12,13 @@ body:
       "releaseDate": "{{patchReleaseDate}}"
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      const runId = pm.variables.replaceIn("{{$guid}}").slice(0, 8);
+      pm.environment.unset("patchId");
+      pm.environment.set("patchVersion", "postman-" + runId);
+      pm.environment.set("updatedPatchVersion", "postman-updated-" + runId);
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Response time is less than 1000ms", function () {
@@ -35,6 +42,8 @@ scripts:
       });
 
       // Save the id so the PUT and DELETE requests can use this patch
-      pm.environment.set("patchId", patch.id);
+      if (pm.response.code === 201) {
+          pm.environment.set("patchId", patch.id);
+      }
     language: text/javascript
 order: 1000

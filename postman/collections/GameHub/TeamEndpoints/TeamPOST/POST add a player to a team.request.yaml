@@ -32,6 +32,8 @@ scripts:
           );
       });
 
-      pm.environment.set("membershipJoinedAt", membership.joinedAt);
+      if (pm.response.code === 201) {
+          pm.environment.set("membershipJoinedAt", membership.joinedAt);
+      }
     language: text/javascript
 order: 2000

@@ -39,19 +39,20 @@ scripts:
               );
       });
       // Update the environment variable for future tests if needed.
-      pm.environment.set("teamName", team.name); 
-      pm.environment.set("teamId", team.id);
-      pm.environment.set("teamShortName", team.shortName);
+      if (pm.response.code === 201) {
+          pm.environment.set("teamName", team.name);
+          pm.environment.set("teamId", team.id);
+          pm.environment.set("teamShortName", team.shortName);
+      }
     language: text/javascript
   - type: beforeRequest
     code: |
-      pm.environment.set(
-          "teamName",
-          "PostmanTeam-" + "Postman1"
+      const runId = pm.variables.replaceIn("{{$guid}}").slice(0, 8);
+      pm.environment.set("teamRunId", runId);
+      ["teamId", "playerTournamentId", "membershipJoinedAt", "membershipLeftAt"].forEach(
+          key => pm.environment.unset(key)
       );
-          pm.environment.set(
-              "teamShortName",
-              "PP1"
-          );
+      pm.environment.set("teamName", "PostmanTeam-" + runId);
+      pm.environment.set("teamShortName", "PT" + runId);
     language: text/javascript
 order: 1000

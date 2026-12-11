@@ -34,14 +34,16 @@ scripts:
           );
       });
       // Update the environment variable for future tests if needed.
-      pm.environment.set("playerNickname", player.nickname); 
-      pm.environment.set("playerId", player.id);
+      if (pm.response.code === 201) {
+          pm.environment.set("playerNickname", player.nickname);
+          pm.environment.set("playerId", player.id);
+      }
     language: text/javascript
   - type: beforeRequest
     code: |-
-      pm.environment.set(
-          "playerNickname",
-          "PostmanPlayer-" + "Postman1"
-      );
+      const runId = pm.variables.replaceIn("{{$guid}}").slice(0, 8);
+      pm.environment.set("playerRunId", runId);
+      pm.environment.unset("playerId");
+      pm.environment.set("playerNickname", "PostmanPlayer-" + runId);
     language: text/javascript
 order: 1000
