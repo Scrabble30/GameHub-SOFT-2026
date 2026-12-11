@@ -40,3 +40,9 @@ values:
     value: '2026-12-15'
   - key: ticketMatchId
     value: ''
+  - key: matchId
+    value: ''
+  - key: matchTeamAName
+    value: ''
+  - key: matchTeamBName
+    value: ''
