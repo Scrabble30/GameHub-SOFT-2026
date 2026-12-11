@@ -14,3 +14,39 @@ values:
     value: ''
   - key: updatedPlayerNickname
     value: ''
+  - key: teamName
+    value: ''
+  - key: teamShortName
+    value: ''
+  - key: teamId
+    value: ''
+  - key: updatedTeamName
+    value: ''
+  - key: updatedTeamShortName
+    value: ''
+  - key: membershipJoinedAt
+    value: ''
+  - key: membershipLeftAt
+    value: ''
+  - key: tournamentId
+    value: ''
+  - key: tournamentName
+    value: ''
+  - key: updatedTournamentName
+    value: ''
+  - key: standingsTournamentId
+    value: '4'
+  - key: venueName
+    value: ''
+  - key: venueId
+    value: ''
+  - key: updatedVenueName
+    value: ''
+  - key: usedVenueName
+    value: ''
+  - key: usedVenueId
+    value: ''
+  - key: usedTournamentName
+    value: ''
+  - key: usedTournamentId
+    value: ''

@@ -1,4 +1,40 @@
 $kind: http-request
 url: "{{baseUrl}}/api/mysql/teams/{{teamId}}"
 method: GET
+scripts:
+  - type: afterResponse
+    code: "const teamId = pm.environment.get(\"teamId\"); // Get teamId from environment variables\r
+
+      const teamName = pm.environment.get(\"teamName\"); // Get teamName from environment variables\r
+
+      const team = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Team ID is correct\", function () {\r
+
+      \    // Convert environment variable to number to match response type\r
+
+      \    pm.expect(team.id).to.eql(parseInt(teamId,10));\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Team name is correct\", function () {\r
+
+      \    // Assert against the actual nickname returned in the response\r
+
+      \    pm.expect(team.name).to.eql(teamName);\r
+
+      });"
+    language: text/javascript
 order: 2000

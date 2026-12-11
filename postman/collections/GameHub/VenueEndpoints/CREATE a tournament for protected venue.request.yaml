@@ -1,0 +1,64 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/tournaments"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{usedTournamentName}}\",\r
+
+    \    \"startDate\": \"2030-12-15T09:00:00\",\r
+
+    \    \"endDate\": \"2030-12-17T18:00:00\",\r
+
+    \    \"venueId\": {{usedVenueId}}\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      const tournament = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Tournament name is correct\", function () {\r
+
+      \    pm.expect(tournament.name).to.eql(\r
+
+      \        pm.environment.get(\"usedTournamentName\")\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.environment.set(\"usedTournamentId\", tournament.id);"
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.environment.set(\r
+
+      \    \"usedTournamentName\",\r
+
+      \    \"Postman Venue Conflict Tournament\"\r
+
+      );"
+    language: text/javascript
+order: 5740

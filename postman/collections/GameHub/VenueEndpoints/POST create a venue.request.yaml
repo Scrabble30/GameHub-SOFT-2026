@@ -1,0 +1,72 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/venues"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{venueName}}\",\r
+
+    \    \"city\": \"Copenhagen\",\r
+
+    \    \"country\": \"Denmark\",\r
+
+    \    \"capacity\": 5000\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set("venueName", "Postman Venue");
+    language: text/javascript
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const venue = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Venue name is correct\", function () {\r
+
+      \    pm.expect(venue.name).to.eql(pm.environment.get(\"venueName\"));\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Venue ID exists\", function () {\r
+
+      \    pm.expect(venue.id).to.exist;\r
+
+      });\r
+
+      \r
+
+      pm.environment.set(\"venueId\", venue.id);\r\n"
+    language: text/javascript
+order: 1000

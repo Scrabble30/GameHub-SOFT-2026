@@ -46,8 +46,7 @@ public class TournamentController {
 
     @Operation(summary = "Create a tournament")
     @PostMapping
-    public ResponseEntity<TournamentResponse> createTournament(
-            @RequestBody TournamentRequest request) {
+    public ResponseEntity<TournamentResponse> createTournament(@Valid @RequestBody TournamentRequest request) {
 
         TournamentResponse response = tournamentService.createTournament(request);
 

@@ -1,0 +1,70 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players/{{playerId}}/membership"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"joinedAt\": \"{{membershipJoinedAt}}\",\r
+
+    \    \"leftAt\": \"{{membershipLeftAt}}\"\r
+
+    }\r
+
+    \  "
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 204\", function () {\r
+
+      \    pm.response.to.have.status(204);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is empty\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.eql(\"\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });"
+    language: text/javascript
+  - type: beforeRequest
+    code: "\r
+
+      const now = new Date();\r
+
+      \r
+
+      const pad = (value) => String(value).padStart(2, \"0\");\r
+
+      \r
+
+      const leftAt =\r
+
+      \    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +\r
+
+      \    `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;\r
+
+      \r
+
+      pm.environment.set(\"membershipLeftAt\", leftAt);\r
+
+      \r
+
+      \  "
+    language: text/javascript
+order: 2000

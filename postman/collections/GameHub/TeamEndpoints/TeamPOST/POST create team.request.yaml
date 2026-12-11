@@ -1,0 +1,88 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/teams"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{teamName}}\",\r
+
+    \    \"shortName\": \"{{teamShortName}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const team = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Team was created correctly\", function () {\r
+
+      \    pm.expect(team.id).to.exist;\r
+
+      \    pm.expect(team.name).to.eql(\r
+
+      \        pm.environment.get(\"teamName\")\r
+
+      \    );\r
+
+      \    pm.expect(team.shortName).to.eql(\r
+
+      \        pm.environment.get(\"teamShortName\")\r
+
+      \        );\r
+
+      });\r
+
+      // Update the environment variable for future tests if needed.\r
+
+      pm.environment.set(\"teamName\", team.name); \r
+
+      pm.environment.set(\"teamId\", team.id);\r
+
+      pm.environment.set(\"teamShortName\", team.shortName);\r\n"
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.environment.set(\r
+
+      \    \"teamName\",\r
+
+      \    \"PostmanTeam-\" + \"Postman1\"\r
+
+      );\r
+
+      \    pm.environment.set(\r
+
+      \        \"teamShortName\",\r
+
+      \        \"PP1\"\r
+
+      \    );\r\n"
+    language: text/javascript
+order: 1000
