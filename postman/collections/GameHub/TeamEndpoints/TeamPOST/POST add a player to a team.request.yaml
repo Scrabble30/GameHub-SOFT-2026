@@ -57,6 +57,16 @@ scripts:
 
       \r
 
-      pm.environment.set(\"membershipJoinedAt\", membership.joinedAt);"
+      pm.environment.set(\"membershipJoinedAt\", membership.joinedAt);\r
+
+      \r
+
+      console.log(\r
+
+      \    \"POST saved joinedAt:\",\r
+
+      \    pm.environment.get(\"membershipJoinedAt\")\r
+
+      );"
     language: text/javascript
 order: 2000

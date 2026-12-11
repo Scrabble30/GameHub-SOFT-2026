@@ -61,6 +61,32 @@ scripts:
 
       \r
 
-      \  "
+      console.log(\r
+
+      \    \"PUT joinedAt:\",\r
+
+      \    pm.environment.get(\"membershipJoinedAt\")\r
+
+      );\r
+
+      \r
+
+      console.log(\r
+
+      \    \"PUT leftAt:\",\r
+
+      \    pm.environment.get(\"membershipLeftAt\")\r
+
+      );\r
+
+      \r
+
+      console.log(\r
+
+      \    \"PUT resolved body:\",\r
+
+      \    pm.variables.replaceIn(pm.request.body.raw)\r
+
+      );"
     language: text/javascript
 order: 2000
