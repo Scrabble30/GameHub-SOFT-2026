@@ -14,99 +14,56 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 200\", function () {\r
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \r
+      const team = pm.response.json();
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Team was updated correctly", function () {
+          pm.expect(team.id).to.eql(
+              parseInt(pm.environment.get("teamId"))
+          );
 
-      \    pm.response.to.be.json;\r
+          // Use the actual value from the environment variable
+          pm.expect(team.name).to.eql(
+              pm.environment.get("updatedTeamName")
+          );
+          pm.expect(team.shortName).to.eql(
+              pm.environment.get("updatedTeamShortName")
+              );
+      });
 
-      });\r
 
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const team = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Team was updated correctly\", function () {\r
-
-      \    pm.expect(team.id).to.eql(\r
-
-      \        parseInt(pm.environment.get(\"teamId\"))\r
-
-      \    );\r
-
-      \r
-
-      \    // Use the actual value from the environment variable\r
-
-      \    pm.expect(team.name).to.eql(\r
-
-      \        pm.environment.get(\"updatedTeamName\")\r
-
-      \    );\r
-
-      \    pm.expect(team.shortName).to.eql(\r
-
-      \        pm.environment.get(\"updatedTeamShortName\")\r
-
-      \        );\r
-
-      });\r
-
-      \r
-
-      \r
-
-      // Update the stored nickname after a successful update.\r
-
-      if (\r
-
-      \    pm.response.code === 200 &&\r
-
-      \    team.id === parseInt(pm.environment.get(\"teamId\")) &&\r
-
-      \    team.name === pm.environment.get(\"updatedTeamName\") &&\r
-
-      \    team.shortName === pm.environment.get(\"updatedTeamShortName\")\r
-
-      ) {\r
-
-      \    pm.environment.set(\"teamName\", team.name);\r
-
-      }"
+      // Update the stored nickname after a successful update.
+      if (
+          pm.response.code === 200 &&
+          team.id === parseInt(pm.environment.get("teamId")) &&
+          team.name === pm.environment.get("updatedTeamName") &&
+          team.shortName === pm.environment.get("updatedTeamShortName")
+      ) {
+          pm.environment.set("teamName", team.name);
+      }
     language: text/javascript
   - type: beforeRequest
-    code: "pm.environment.set(\r
+    code: |-
+      pm.environment.set(
+          "updatedTeamName",
+          "UpdatedTeam-" + "Postman2"
+      );
 
-      \    \"updatedTeamName\",\r
-
-      \    \"UpdatedTeam-\" + \"Postman2\"\r
-
-      );\r
-
-      \r
-
-      pm.environment.set(\r
-
-      \    \"updatedTeamShortName\",\r
-
-      \    \"UT2\"\r
-
-      );"
+      pm.environment.set(
+          "updatedTeamShortName",
+          "UT2"
+      );
     language: text/javascript
 order: 1000

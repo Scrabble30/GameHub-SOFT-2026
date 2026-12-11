@@ -18,50 +18,29 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 409\", function () {\r
+    code: |
+      pm.test("Status code is 409", function () {
+          pm.response.to.have.status(409);
+      });
 
-      \    pm.response.to.have.status(409);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \r
+      const problem = pm.response.json();
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Conflict message is correct", function () {
+          pm.expect(problem.title).to.eql("Resource conflict");
 
-      \    pm.response.to.be.json;\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const problem = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Conflict message is correct\", function () {\r
-
-      \    pm.expect(problem.title).to.eql(\"Resource conflict\");\r
-
-      \r
-
-      \    pm.expect(problem.detail).to.eql(\r
-
-      \        \"An item with external id \" +\r
-
-      \        pm.environment.get(\"duplicateExternalItemId\") +\r
-
-      \        \" already exists.\"\r
-
-      \    );\r
-
-      });\r\n"
+          pm.expect(problem.detail).to.eql(
+              "An item with external id " +
+              pm.environment.get("duplicateExternalItemId") +
+              " already exists."
+          );
+      });
     language: text/javascript
 order: 8000

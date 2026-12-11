@@ -18,55 +18,32 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 201\", function () {\r
+    code: |
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
 
-      \    pm.response.to.have.status(201);\r
+      pm.test("Response is JSON", function () {
+          pm.response.to.be.json;
+      });
 
-      });\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \r
+      const tournament = pm.response.json();
 
-      pm.test(\"Response is JSON\", function () {\r
+      pm.test("Tournament name is correct", function () {
+          pm.expect(tournament.name).to.eql(
+              pm.environment.get("tournamentName")
+          );
+      });
 
-      \    pm.response.to.be.json;\r
+      pm.test("Tournament ID exists", function () {
+          pm.expect(tournament.id).to.exist;
+      });
 
-      });\r
-
-      \r
-
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const tournament = pm.response.json();\r
-
-      \r
-
-      pm.test(\"Tournament name is correct\", function () {\r
-
-      \    pm.expect(tournament.name).to.eql(\r
-
-      \        pm.environment.get(\"tournamentName\")\r
-
-      \    );\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Tournament ID exists\", function () {\r
-
-      \    pm.expect(tournament.id).to.exist;\r
-
-      });\r
-
-      \r
-
-      pm.environment.set(\"tournamentId\", tournament.id);\r\n"
+      pm.environment.set("tournamentId", tournament.id);
     language: text/javascript
   - type: beforeRequest
     code: pm.environment.set("tournamentName", "Postman Tournament");

@@ -1,11 +1,9 @@
 $kind: http-request
-url: '{{baseUrl}}/api/mysql/currency/quote?currency=EUR&quantity=2'
+url: "{{baseUrl}}/api/mysql/currency/quote?currency=EUR&quantity=2"
 method: GET
 queryParams:
-  - key: currency
-    value: EUR
-  - key: quantity
-    value: '2'
+  currency: EUR
+  quantity: "2"
 scripts:
   - type: afterResponse
     code: |-

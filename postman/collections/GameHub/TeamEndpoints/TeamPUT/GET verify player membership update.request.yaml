@@ -3,46 +3,27 @@ url: "{{baseUrl}}/api/mysql/teams/{{teamId}}/players"
 method: GET
 scripts:
   - type: afterResponse
-    code: "pm.test(\"Status code is 200\", function () {\r
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      \    pm.response.to.have.status(200);\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      });\r
+      const team = pm.response.json();
 
-      \r
+      const membership = team.players.find(function (player) {
+          return String(player.playerId) === String(pm.environment.get("playerTournamentId"))
+              && player.joinedAt === pm.environment.get("membershipJoinedAt");
+      });
 
-      pm.test(\"Response time is less than 1000ms\", function () {\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
-
-      });\r
-
-      \r
-
-      const team = pm.response.json();\r
-
-      \r
-
-      const membership = team.players.find(function (player) {\r
-
-      \    return String(player.playerId) === String(pm.environment.get(\"playerTournamentId\"))\r
-
-      \        && player.joinedAt === pm.environment.get(\"membershipJoinedAt\");\r
-
-      });\r
-
-      \r
-
-      pm.test(\"Player membership was updated correctly\", function () {\r
-
-      \    pm.expect(membership).to.have.property(\r
-
-      \        \"leftAt\",\r
-
-      \        pm.environment.get(\"membershipLeftAt\")\r
-
-      \    );\r
-
-      });"
+      pm.test("Player membership was updated correctly", function () {
+          pm.expect(membership).to.have.property(
+              "leftAt",
+              pm.environment.get("membershipLeftAt")
+          );
+      });
     language: text/javascript
 order: 3000
