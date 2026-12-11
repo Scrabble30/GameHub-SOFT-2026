@@ -1,0 +1,67 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/items"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"externalItemId\": {{duplicateExternalItemId}},\r
+
+    \    \"name\": \"Postman Duplicate Attempt\",\r
+
+    \    \"description\": \"This item should not be created\",\r
+
+    \    \"goldCost\": 500\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 409\", function () {\r
+
+      \    pm.response.to.have.status(409);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const problem = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Conflict message is correct\", function () {\r
+
+      \    pm.expect(problem.title).to.eql(\"Resource conflict\");\r
+
+      \r
+
+      \    pm.expect(problem.detail).to.eql(\r
+
+      \        \"An item with external id \" +\r
+
+      \        pm.environment.get(\"duplicateExternalItemId\") +\r
+
+      \        \" already exists.\"\r
+
+      \    );\r
+
+      });\r\n"
+    language: text/javascript
+order: 8000

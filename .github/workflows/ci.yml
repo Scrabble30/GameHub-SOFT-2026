@@ -178,7 +178,6 @@ jobs:
           postman collection run postman/collections/GameHub \
             --environment postman/environments/GameHub.environment.yaml \
             --env-var baseUrl=http://localhost:8080 \
-            -i PlayerGET \
             --reporters cli 2>&1 | tee postman-results.log
 
       - name: Upload Postman results

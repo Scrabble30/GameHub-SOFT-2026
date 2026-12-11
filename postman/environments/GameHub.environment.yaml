@@ -60,3 +60,17 @@ values:
     value: ''
   - key: deletionTeamShortName
     value: ''
+  - key: itemId
+    value: ''
+  - key: itemExternalId
+    value: ''
+  - key: itemName
+    value: ''
+  - key: updatedItemName
+    value: ''
+  - key: duplicateExternalItemId
+    value: ''
+  - key: duplicateItemName
+    value: ''
+  - key: duplicateItemId
+    value: ''
