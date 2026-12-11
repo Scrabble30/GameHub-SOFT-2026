@@ -1,0 +1,92 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/venues/{{venueId}}"
+method: PUT
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{updatedVenueName}}\",\r
+
+    \    \"city\": \"Aarhus\",\r
+
+    \    \"country\": \"Denmark\",\r
+
+    \    \"capacity\": 7500\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set("updatedVenueName", "Postman Venue Updated");
+    language: text/javascript
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const venue = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Venue name was updated\", function () {\r
+
+      \    pm.expect(venue.name).to.eql(\r
+
+      \        pm.environment.get(\"updatedVenueName\")\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Venue city was updated\", function () {\r
+
+      \    pm.expect(venue.city).to.eql(\"Aarhus\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Venue capacity was updated\", function () {\r
+
+      \    pm.expect(venue.capacity).to.eql(7500);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Venue ID remains unchanged\", function () {\r
+
+      \    pm.expect(String(venue.id)).to.eql(\r
+
+      \        String(pm.environment.get(\"venueId\"))\r
+
+      \    );\r
+
+      });\r\n"
+    language: text/javascript
+order: 4000

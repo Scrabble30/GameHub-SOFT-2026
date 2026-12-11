@@ -22,4 +22,6 @@ fi
 # Byg projektet, kør tests, og start SonarQube-analysen.
 ./mvnw clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
   -Dsonar.projectKey=SOFT-Gamehub \
-  -Dsonar.host.url=http://localhost:9000
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.sources=src/main/java,src/main/resources/static \
+  -Dsonar.coverage.exclusions="src/main/resources/static/**"

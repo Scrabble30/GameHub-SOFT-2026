@@ -1,0 +1,58 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/venues"
+method: POST
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"{{usedVenueName}}\",\r
+
+    \    \"city\": \"Copenhagen\",\r
+
+    \    \"country\": \"Denmark\",\r
+
+    \    \"capacity\": 5000\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      const venue = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Venue name is correct\", function () {\r
+
+      \    pm.expect(venue.name).to.eql(\r
+
+      \        pm.environment.get(\"usedVenueName\")\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.environment.set(\"usedVenueId\", venue.id);"
+    language: text/javascript
+  - type: beforeRequest
+    code: pm.environment.set("usedVenueName", "Postman Protected Venue");
+    language: text/javascript
+order: 5692

@@ -1,0 +1,48 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/venues/{{usedVenueId}}"
+method: DELETE
+headers:
+  X-CSRF-TOKEN: "{{csrfToken}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 409\", function () {\r
+
+      \    pm.response.to.have.status(409);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const problem = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Conflict message is correct\", function () {\r
+
+      \    pm.expect(problem.title).to.eql(\"Resource conflict\");\r
+
+      \    pm.expect(problem.detail).to.eql(\r
+
+      \        \"The venue cannot be deleted because it is used by one or more tournaments.\"\r
+
+      \    );\r
+
+      });"
+    language: text/javascript
+order: 6000

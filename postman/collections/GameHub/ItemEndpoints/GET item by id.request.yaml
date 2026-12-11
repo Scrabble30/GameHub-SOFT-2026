@@ -1,0 +1,58 @@
+$kind: http-request
+url: "{{baseUrl}}/api/mysql/items/{{itemId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is less than 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      const item = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Item ID is correct\", function () {\r
+
+      \    pm.expect(String(item.id)).to.eql(\r
+
+      \        String(pm.environment.get(\"itemId\"))\r
+
+      \    );\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Item name is correct\", function () {\r
+
+      \    pm.expect(item.name).to.eql(\r
+
+      \        pm.environment.get(\"itemName\")\r
+
+      \    );\r
+
+      });\r\n"
+    language: text/javascript
+order: 3000
