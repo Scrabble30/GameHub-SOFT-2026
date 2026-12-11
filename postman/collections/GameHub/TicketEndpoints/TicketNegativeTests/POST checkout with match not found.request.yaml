@@ -1,0 +1,41 @@
+$kind: http-request
+url: '{{baseUrl}}/api/mysql/tickets/checkout'
+method: POST
+headers:
+  Content-Type: application/json
+  X-CSRF-TOKEN: '{{csrfToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "matchId": 999999,
+          "quantity": 1,
+          "requestId": "{{$guid}}",
+          "reviewedRate": 1,
+          "reviewedDate": null,
+          "reviewedUnitDkk": 100.00
+        }
+      ],
+      "holderName": "Test Holder",
+      "holderAddress": "Testvej 1",
+      "holderZip": "2100",
+      "currency": "DKK"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Status code is 404", function () {
+          pm.response.to.have.status(404);
+      });
+
+      pm.test("Error mentions the match was not found", function () {
+          pm.expect(pm.response.json().detail).to.include("not found");
+      });
+    language: text/javascript
+order: 5000
