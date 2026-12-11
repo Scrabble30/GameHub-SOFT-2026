@@ -39,9 +39,21 @@ scripts:
       });"
     language: text/javascript
   - type: beforeRequest
-    code: "\r
+    code: "const joinedAt = pm.environment.get(\"membershipJoinedAt\");\r
 
-      const now = new Date();\r
+      \r
+
+      if (!joinedAt) {\r
+
+      \    throw new Error(\"membershipJoinedAt is missing\");\r
+
+      }\r
+
+      \r
+
+      const joinedAtDate = new Date(`${joinedAt}Z`);\r
+
+      const leftAtDate = new Date(joinedAtDate.getTime() + 1000);\r
 
       \r
 
@@ -51,42 +63,12 @@ scripts:
 
       const leftAt =\r
 
-      \    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +\r
+      \    `${leftAtDate.getUTCFullYear()}-${pad(leftAtDate.getUTCMonth() + 1)}-${pad(leftAtDate.getUTCDate())}` +\r
 
-      \    `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;\r
-
-      \r
-
-      pm.environment.set(\"membershipLeftAt\", leftAt);\r
+      \    `T${pad(leftAtDate.getUTCHours())}:${pad(leftAtDate.getUTCMinutes())}:${pad(leftAtDate.getUTCSeconds())}`;\r
 
       \r
 
-      console.log(\r
-
-      \    \"PUT joinedAt:\",\r
-
-      \    pm.environment.get(\"membershipJoinedAt\")\r
-
-      );\r
-
-      \r
-
-      console.log(\r
-
-      \    \"PUT leftAt:\",\r
-
-      \    pm.environment.get(\"membershipLeftAt\")\r
-
-      );\r
-
-      \r
-
-      console.log(\r
-
-      \    \"PUT resolved body:\",\r
-
-      \    pm.variables.replaceIn(pm.request.body.raw)\r
-
-      );"
+      pm.environment.set(\"membershipLeftAt\", leftAt);"
     language: text/javascript
 order: 2000
