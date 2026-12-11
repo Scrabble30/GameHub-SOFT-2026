@@ -33,24 +33,22 @@ scripts:
       });
     language: text/javascript
   - type: beforeRequest
-    code: "
+    code: |-
+      const joinedAt = pm.environment.get("membershipJoinedAt");
 
-      const now = new Date();
+      if (!joinedAt) {
+          throw new Error("membershipJoinedAt is missing");
+      }
 
+      const joinedAtDate = new Date(`${joinedAt}Z`);
+      const leftAtDate = new Date(joinedAtDate.getTime() + 1000);
 
-      const pad = (value) => String(value).padStart(2, \"0\");
-
+      const pad = (value) => String(value).padStart(2, "0");
 
       const leftAt =
+          `${leftAtDate.getUTCFullYear()}-${pad(leftAtDate.getUTCMonth() + 1)}-${pad(leftAtDate.getUTCDate())}` +
+          `T${pad(leftAtDate.getUTCHours())}:${pad(leftAtDate.getUTCMinutes())}:${pad(leftAtDate.getUTCSeconds())}`;
 
-      \    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` +
-
-      \    `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-
-      pm.environment.set(\"membershipLeftAt\", leftAt);
-
-
-      \  "
+      pm.environment.set("membershipLeftAt", leftAt);
     language: text/javascript
 order: 2000
