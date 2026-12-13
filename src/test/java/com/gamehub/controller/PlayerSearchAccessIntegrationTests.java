@@ -53,6 +53,8 @@ class PlayerSearchAccessIntegrationTests {
         playerRepository.deleteById(player.getId());
     }
 
+
+    // This could have been a postman test - api 
     @Test
     @WithAnonymousUser
     @DisplayName("TC-PS-09: Anonymous visitor can search for players")

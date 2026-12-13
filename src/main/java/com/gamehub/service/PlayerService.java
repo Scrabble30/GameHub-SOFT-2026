@@ -105,11 +105,13 @@ public class PlayerService {
 
         var combat = playerGameStatsRepository.findCombatTotals(playerId);
         return new PlayerStatisticsResponse(
+                //stats 
                 stats.getPlayerId(),
                 stats.getGamesPlayed(),
                 stats.getWins(),
                 stats.getLosses(),
                 stats.getWinRate(),
+                //combat 
                 combat.getKills(),
                 combat.getDeaths(),
                 combat.getAssists(),

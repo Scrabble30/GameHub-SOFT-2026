@@ -7,6 +7,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -48,6 +49,7 @@ class RegistrationServiceTests {
     }
 
     @Test
+    @DisplayName("TC-REG-EMAIL-04: rejects duplicate email")
     void rejectsDuplicateEmail() {
         when(appUserRepository.existsByEmail("player@example.com")).thenReturn(true);
 

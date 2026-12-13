@@ -135,7 +135,7 @@ class TicketE2ETests {
     }
 
     @Test
-    @DisplayName("A visitor can register, buy four tickets, and receive a receipt")
+    @DisplayName(" TC-MATCH-05: A visitor can register, buy four tickets, and receive a receipt")
     void visitorCanBuyTicketsAndReceiveReceipt() {
         // Step 1: register a new account (this also signs the user in).
         page.navigate(BASE_URL + port + "/login.html");
@@ -161,9 +161,11 @@ class TicketE2ETests {
         page.click("#matches article.match-card button");
         page.waitForSelector("#ticket-dialog[open]");
 
+        // teams names 
         assertEquals("Copenhagen Crusaders vs Aarhus Aces",
                 page.textContent("#dialog-match"));
 
+        // buying 4 tickets
         page.click("#increase");
         page.click("#increase");
         page.click("#increase");

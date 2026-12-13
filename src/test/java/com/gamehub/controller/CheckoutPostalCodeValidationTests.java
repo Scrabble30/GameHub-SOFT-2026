@@ -45,6 +45,7 @@ class CheckoutPostalCodeValidationTests {
 
     @ParameterizedTest(name = "{0}: accepts {1}")
     @MethodSource("validPostalCodes")
+    @DisplayName("TC-CHECK-POST-01, TC-CHECK-POST-10: Checkout accepts valid postal codes")
     void acceptsFourDigits(String caseId, String postalCode) {
         // Arrange
         // JUnit supplies the postal code from validPostalCodes.
@@ -72,6 +73,7 @@ class CheckoutPostalCodeValidationTests {
 
     @ParameterizedTest(name = "{0}: rejects {1}")
     @MethodSource("invalidPostalCodes")
+    @DisplayName("TC-CHECK-POST-02, TC-CHECK-POST-03, TC-CHECK-POST-04, TC-CHECK-POST-05a, TC-CHECK-POST-05b / 06, TC-CHECK-POST-07, TC-CHECK-POST-08, TC-CHECK-POST-09, TC-CHECK-POST-11: Checkout rejects invalid postal codes")
     void rejectsInvalidPostalCode(String caseId, String postalCode,
             String expectedRule) {
         // Arrange

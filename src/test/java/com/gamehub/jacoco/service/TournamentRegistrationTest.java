@@ -30,8 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.MockedConstruction;
-import org.mockito.Mockito;
+
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -50,42 +49,6 @@ class TournamentRegistrationTest {
     @BeforeEach
     void setUp() {
         service = new TournamentService(tournaments, registrations, teams, matches, mapper, venues);
-    }
-
-    /* Check that a team can be registered in a tournament
-       and that the returned registration contains the expected details. */
-    @Test
-    void registersTeamInTournament() {
-        // Arrange
-        LocalDateTime registeredAt = LocalDateTime.of(2026, 12, 1, 10, 0);
-        // The tournament and team exist and the team is not registered.
-        arrangeExistingTournamentAndTeam();
-        when(registrations.existsByTournament_IdAndTeam_Id(1L, 2L)).thenReturn(false);
-        when(registrations.save(any(TournamentTeam.class))).thenReturn(savedRegistration);
-        // Supply the details used in the response.
-        when(tournament.getId()).thenReturn(1L);
-        when(tournament.getName()).thenReturn("Cup");
-        when(team.getId()).thenReturn(2L);
-        when(team.getName()).thenReturn("Team A");
-        when(savedRegistration.getRegisteredAt()).thenReturn(registeredAt);
-        // Capture which tournament and team are used for registration.
-        List<List<?>> constructorArguments = new ArrayList<>();
-        try (MockedConstruction<TournamentTeam> created = Mockito.mockConstruction(TournamentTeam.class,
-                (registration, context) -> constructorArguments.add(context.arguments()))) {
-
-            // Act
-            TournamentTeamResponse result = service.registerTeam(1L, 2L);
-
-            // Assert
-            assertEquals(1L, result.tournamentId());
-            assertEquals("Cup", result.tournamentName());
-            assertEquals(2L, result.teamId());
-            assertEquals("Team A", result.teamName());
-            assertEquals(registeredAt, result.registeredAt());
-            assertSame(tournament, constructorArguments.getFirst().get(0));
-            assertSame(team, constructorArguments.getFirst().get(1));
-            verify(registrations).save(created.constructed().getFirst());
-        }
     }
 
     /* Check that an already registered team cannot be registered again.

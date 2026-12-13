@@ -9,6 +9,7 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -53,6 +54,7 @@ class RegistrationPasswordValidationTests {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("validPasswords")
+    @DisplayName("TC-REG-PASS-03: Valid password formats are accepted")
     void acceptsValidPassword(String scenario, String password) {
         // Arrange
         // (password supplied by the test case)
@@ -66,6 +68,7 @@ class RegistrationPasswordValidationTests {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("invalidPasswords")
+    @DisplayName("TC-REG-PASS-02: Invalid password formats are rejected")
     void rejectsInvalidPassword(String scenario, String password) {
         // Arrange
         // (password supplied by the test case)
@@ -78,6 +81,7 @@ class RegistrationPasswordValidationTests {
     }
 
     @Test
+    @DisplayName("TC-REG-PASS-01: Omitted password is rejected")
     void rejectsOmittedPassword() {
         // Arrange: the password field is missing from the request
         String omittedPassword = null;
@@ -91,6 +95,7 @@ class RegistrationPasswordValidationTests {
 
     // A password is accepted only if both the request validation and the service accept it.
     private static boolean isAccepted(String password) {
+        //if there is an error her, if the error in "passesRequestValidation" or "passesRegistrationService" ? 
         return passesRequestValidation(password) && passesRegistrationService(password);
     }
 

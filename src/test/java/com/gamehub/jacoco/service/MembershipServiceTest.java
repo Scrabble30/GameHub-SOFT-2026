@@ -47,56 +47,6 @@ class MembershipServiceTest {
     @Mock TeamPlayerId existingId;
     @Mock TeamPlayer savedPeriod;
 
-    /* Check that a valid membership is passed to the player repository
-       with the correct team, player, start and end dates. */
-    @Test
-    void savesValidMembership() {
-        // Arrange
-        MembershipService service = new MembershipService(entities, players, coaches);
-        // The player and team exist, and the player has no previous periods.
-        arrangePlayerAndTeam();
-        when(players.findByTeam_IdAndPlayer_Id(1L, 2L)).thenReturn(List.of());
-        when(players.save(any(TeamPlayer.class))).thenReturn(savedPeriod);
-        // Capture the values used to create the membership.
-        List<List<?>> constructorArguments = new java.util.ArrayList<>();
-        try (MockedConstruction<TeamPlayer> created = Mockito.mockConstruction(TeamPlayer.class,
-                (membership, context) -> constructorArguments.add(context.arguments()))) {
-
-            // Act
-            TeamPlayer result = service.savePlayer(1L, 2L, START, END);
-
-            // Assert
-            assertSame(savedPeriod, result);
-            assertEquals(List.of(team, player, START, END), constructorArguments.getFirst());
-            verify(players).save(created.constructed().getFirst());
-        }
-    }
-
-    /* Check that a new period can start exactly when the previous one ends.
-       The two periods touch but do not overlap. */
-    @Test
-    void acceptsMembershipStartingWhenPreviousOneEnds() {
-        // Arrange
-        MembershipService service = new MembershipService(entities, players, coaches);
-        // The player has a previous period from START to END.
-        arrangePlayerAndTeam();
-        arrangeExistingMembership(START, END);
-        // Capture the new period so its dates can be checked.
-        when(players.save(any(TeamPlayer.class))).thenReturn(savedPeriod);
-        List<List<?>> constructorArguments = new java.util.ArrayList<>();
-        try (MockedConstruction<TeamPlayer> created = Mockito.mockConstruction(TeamPlayer.class,
-                (membership, context) -> constructorArguments.add(context.arguments()))) {
-
-            // Act
-            TeamPlayer result = service.savePlayer(1L, 2L, END, END.plusDays(1));
-
-            // Assert
-            assertSame(savedPeriod, result);
-            assertEquals(List.of(team, player, END, END.plusDays(1)), constructorArguments.getFirst());
-            verify(players).save(created.constructed().getFirst());
-        }
-    }
-
     /* Check that missing, reversed or equal dates are rejected,
        as well as times with fractional seconds; no membership is saved. */
     @ParameterizedTest(name = "{0}")

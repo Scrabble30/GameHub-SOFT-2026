@@ -1,10 +1,10 @@
 # GameHub
 
-GameHub er en League of Legends-app til Software Quality. Spring Boot serverer en HTML-frontend og et REST-API. MySQL gemmer spillere, hold, kampe og tidligere billetordrer.
+GameHub is a League of Legends app for Software Quality. Spring Boot serves an HTML frontend and a REST API. MySQL stores players, teams, matches, and previous ticket orders.
 
-## Kør lokalt
+## Run locally
 
-Brug JDK 21 og Docker Compose. Opret først en lokal konfiguration og vælg to lokale adgangskoder i filen.
+Use JDK 21 and Docker Compose. First, create a local configuration and choose two local passwords in the file.
 
 ```sh
 cp .env.example .env
@@ -12,22 +12,22 @@ docker compose up -d
 ./mvnw spring-boot:run
 ```
 
-[Spilleropslag](http://localhost:8080/) viser statistik for fx Frost. Opret en konto på [loginsiden](http://localhost:8080/login.html), og åbn [billetsalget](http://localhost:8080/tickets.html). [Swagger UI](http://localhost:8080/api-docs.html) viser MySQL-endpoints og henter CSRF-token til skrivekald.
+[Player lookup](http://localhost:8080/) displays statistics for players such as Frost. Create an account on the [login page](http://localhost:8080/login.html), and open [ticket sales](http://localhost:8080/tickets.html). [Swagger UI](http://localhost:8080/api-docs.html) displays the MySQL endpoints and fetches a CSRF token for write requests.
 
-## Billetsalg
+## Ticket sales
 
-En ny database indeholder en opvisningskamp 30 dage efter installationen. En billet koster som standard 100 DKK, og en bruger kan vælge højst fire billetter pr. kamp. Salget kræver en planlagt kamp med fremtidig start og en turnering med kendt venue-kapacitet. Hver kamp har sin egen beholdning. Checkout viser en demobekræftelse uden betaling og uden at gemme en ny ordre.
+A new database contains an exhibition match scheduled 30 days after installation. A ticket costs 100 DKK by default, and a user can select up to four tickets per match. Ticket sales require a scheduled match with a future start time and a tournament with a known venue capacity. Each match has its own ticket inventory. Checkout displays a demo confirmation without taking payment or saving a new order.
 
-Alle kan hente kommende kampe med `GET /api/mysql/tickets/offers` og priser med `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. Svaret indeholder kursdato, kurs og afrundede beløb som tekst. En indlogget bruger kan sende demo-checkout for flere kampe til `POST /api/mysql/tickets/checkout` med antal og UUID pr. kamp samt billetindehaver, valuta og de viste kurser og DKK-enhedspriser. Backend beregner totalen igen. Ændrer kursen eller prisen sig, returneres HTTP 409 med et nyt tilbud, som brugeren skal godkende.
+Anyone can retrieve upcoming matches with `GET /api/mysql/tickets/offers` and prices with `GET /api/mysql/currency/quote?currency=EUR&quantity=2`. The response contains the exchange rate date, rate, and rounded amounts as text. A logged-in user can submit a demo checkout for multiple matches to `POST /api/mysql/tickets/checkout`, providing the quantity and UUID for each match, the ticket holder, currency, and displayed exchange rates and DKK unit prices. The backend recalculates the total. If the exchange rate or price changes, it returns HTTP 409 with a new quote for the user to approve.
 
-## Kode og test
+## Code and tests
 
-- `MembershipService` opretter nye spillere-medlemsperioder med starttidspunktet. `GameService` henter spillerstatistik og items per game.
-- `TicketService.checkout` kontrollerer kurvens indhold, antal, ledige pladser og de viste kurser, før den bygger demobekræftelsen.
+- `MembershipService` creates player membership periods with a start time. `GameService` retrieves player statistics and items per game.
+- `TicketService.checkout` checks the cart contents, quantities, available seats, and displayed exchange rates before building the demo confirmation.
 
-Kør `./mvnw clean verify` med Docker startet for at bygge projektet og køre de eksisterende tests. Integrationstestene bruger deres egne MySQL-containere. Se [lokal opsætning](PROJECT_SETUP.md) og [seeddata](data/database/README.md).
+Run `./mvnw clean verify` with Docker running to build the project and run the existing tests. The integration tests use their own MySQL containers. See [local setup](PROJECT_SETUP.md) and [seed data](data/database/README.md).
 
-Billetkøb foregår via valg af antal, kurv og checkout. Kurven rummer én kamp ad gangen og gemmes i browseren. Checkout kræver navn, adresse og firecifret dansk postnummer. Oplysningerne vises i demobekræftelsen og gemmes ikke som en ny ordre. Se `PROJECT_SETUP.md` for opgradering af en eksisterende database.
+The ticket purchase flow consists of selecting a quantity, using the cart, and checking out. The cart holds one match at a time and is stored in the browser. Checkout requires a name, address, and four-digit Danish postal code. The details are displayed in the demo confirmation and are not saved as a new order. See `PROJECT_SETUP.md` for instructions on upgrading an existing database.
 
 ## Currency and demo checkout
 
@@ -35,22 +35,22 @@ Ticket prices use DKK as their base. The currency selector displays DKK, EUR, US
 
 Checkout is a school demonstration. No payment is made and no new ticket order is saved, so a demo checkout does not reduce availability. `TICKET_PRICE_DKK`, `CURRENCY_API_URL` and `CURRENCY_CACHE_DURATION` can be set in `.env`.
 
-## E2E-test med Playwright
+## E2E tests with Playwright
 
-GameHub bruger Playwrights Java-API til end-to-end-tests (E2E). Playwright bruges til at automatisere en browser og teste applikationen gennem brugergrænsefladen.
+GameHub uses Playwright's Java API for end-to-end (E2E) tests. Playwright automates a browser to test the application through its user interface.
 
-### Forudsætninger
+### Prerequisites
 
 - JDK 21.
-- Projektets Maven Wrapper (`mvnw.cmd`).
-- Playwright Java-dependency i `pom.xml`.
-- Docker Desktop installeret og startet, da integrationstests og E2E-tests bruger MySQL via Testcontainers.
+- The project's Maven Wrapper (`mvnw.cmd`).
+- The Playwright Java dependency in `pom.xml`.
+- Docker Desktop installed and running, as integration and E2E tests use MySQL through Testcontainers.
 
-### Installation af Chromium
+### Install Chromium
 
-Playwright kræver en separat browserinstallation. Chromium skal installeres lokalt på hver udviklers computer.
+Playwright requires a separate browser installation. Chromium must be installed locally on each developer's computer.
 
-Åbn terminalen i projektets rodmappe, hvor `pom.xml` ligger, og kør:
+Open a terminal in the project root, where `pom.xml` is located, and run:
 
 **Windows (PowerShell):**
 
@@ -64,10 +64,10 @@ Playwright kræver en separat browserinstallation. Chromium skal installeres lok
 ./mvnw -D exec.classpathScope=test exec:java -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install chromium"
 ```
 
-Chromium behøver normalt kun at blive installeret én gang pr. computer. Hvis Playwright-versionen i `pom.xml` ændres, skal browseren muligvis installeres igen.
+Chromium normally only needs to be installed once per computer. If the Playwright version in `pom.xml` changes, the browser may need to be installed again.
 
 
-### Kør alle tests
+### Run all tests
 
 **Windows:**
 

@@ -105,7 +105,7 @@ class TicketServiceTests {
 
     // TC-QTY-03, TC-QTY-04, TC-QTY-05, TC-QTY-06
     @ParameterizedTest(name = "accepts quantity = {0}")
-    @DisplayName("checkout accepts quantities from one to four")
+    @DisplayName("TC-QTY-03, TC-QTY-04, TC-QTY-05, TC-QTY-06: checkout accepts quantities from one to four")
     @ValueSource(ints = { 1, 2, 3, 4 })
     void acceptsQuantitiesOneToFour(int quantity) {
         // Arrange
@@ -148,7 +148,7 @@ class TicketServiceTests {
 
     // TC-QTY-01, TC-QTY-02, TC-QTY-07
     @ParameterizedTest(name = "rejects quantity = {0}")
-    @DisplayName("checkout rejects quantities outside one to four")
+    @DisplayName("TC-QTY-01, TC-QTY-02, TC-QTY-07: checkout rejects quantities outside one to four")
     @ValueSource(ints = { -1, 0, 5 })
     void rejectsQuantitiesOutsideOneToFour(int quantity) {
         // Arrange
@@ -175,7 +175,7 @@ class TicketServiceTests {
 
     // TC-QTY-08
     @Test
-    @DisplayName("checkout accepts a quantity equal to the available tickets")
+    @DisplayName(" TC-QTY-08: checkout accepts a quantity equal to the available tickets")
     void acceptsQuantityEqualToAvailableTickets() {
         // Arrange
         Venue venue = TestEntities.venue(2);
@@ -214,7 +214,7 @@ class TicketServiceTests {
 
     // TC-QTY-09
     @Test
-    @DisplayName("checkout rejects a quantity above the available tickets")
+    @DisplayName("TC-QTY-09: checkout rejects a quantity above the available tickets")
     void rejectsQuantityAboveAvailableTickets() {
         // Arrange
         Venue venue = TestEntities.venue(2);
@@ -261,7 +261,7 @@ class TicketServiceTests {
 
     // TC-MATCH-02, TC-MATCH-03, TC-MATCH-04
     @ParameterizedTest(name = "rejects ineligible match: {0}")
-    @DisplayName("checkout rejects ineligible matches")
+    @DisplayName(" TC-MATCH-02, TC-MATCH-03, TC-MATCH-04: checkout rejects ineligible matches")
     @MethodSource("ineligibleMatchesProvider")
     void rejectsIneligibleMatch(Match match) {
         // Arrange

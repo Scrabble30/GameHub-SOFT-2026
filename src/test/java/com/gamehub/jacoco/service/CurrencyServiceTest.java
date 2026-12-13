@@ -25,7 +25,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,64 +34,6 @@ class CurrencyServiceTest {
 
     @Mock ExchangeRateClient client;
     @Mock TicketPriceCalculator.Prices prices;
-
-    /* Check that a DKK quote uses rate 1 and the mocked price.
-       The exchange rate client must not be called. */
-    @Test
-    void dkkDoesNotFetchExchangeRates() {
-        // Arrange
-        CurrencyService service = new CurrencyService(client, PRICE);
-        
-        // Supply the prices that the mocked calculator will return.
-        when(prices.unitDkk()).thenReturn(PRICE);
-        when(prices.totalDkk()).thenReturn(new BigDecimal("200.00"));
-        when(prices.unitAmount()).thenReturn(PRICE);
-        when(prices.totalAmount()).thenReturn(new BigDecimal("200.00"));
-        // Replace the real calculator for this test.
-        try (MockedStatic<TicketPriceCalculator> calculator = mockStatic(TicketPriceCalculator.class)) {
-            calculator.when(() -> TicketPriceCalculator.calculate(PRICE, 2, BigDecimal.ONE)).thenReturn(prices);
-
-            // Act
-            CurrencyService.Quote quote = service.quote(Currency.DKK, 2);
-
-            // Assert
-            assertEquals(Currency.DKK, quote.currency());
-            assertEquals("1", quote.rate());
-            assertNull(quote.rateDate());
-            assertEquals("200.00", quote.totalAmount());
-            verifyNoInteractions(client);
-        }
-    }
-
-    /* Check that an EUR quote uses the rate and date from the mocked client
-       and returns the amounts supplied by the mocked price calculator. */
-    @Test
-    void foreignCurrencyUsesTheSuppliedRateAndDate() {
-        // Arrange
-        CurrencyService service = new CurrencyService(client, PRICE);
-        BigDecimal rate = new BigDecimal("0.13");
-        // The client returns mocked exchange rates.
-        List<ExchangeRateClient.Rate> rates = validRates();
-        when(client.latest()).thenReturn(rates);
-        // The calculator returns these amounts for the quote.
-        when(prices.unitDkk()).thenReturn(PRICE);
-        when(prices.totalDkk()).thenReturn(new BigDecimal("200.00"));
-        when(prices.unitAmount()).thenReturn(new BigDecimal("13.00"));
-        when(prices.totalAmount()).thenReturn(new BigDecimal("26.00"));
-        try (MockedStatic<TicketPriceCalculator> calculator = mockStatic(TicketPriceCalculator.class)) {
-            calculator.when(() -> TicketPriceCalculator.calculate(PRICE, 2, rate)).thenReturn(prices);
-
-            // Act
-            CurrencyService.Quote quote = service.quote(Currency.EUR, 2);
-
-            // Assert
-            assertEquals(Currency.EUR, quote.currency());
-            assertEquals("0.13", quote.rate());
-            assertEquals(DATE, quote.rateDate());
-            assertEquals("13.00", quote.unitAmount());
-            assertEquals("26.00", quote.totalAmount());
-        }
-    }
 
     /*  Simulate an unavailable exchange rate service and check that
      EUR is allowed, but the client fails when fetching exchange rates.

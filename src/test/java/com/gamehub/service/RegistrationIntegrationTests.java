@@ -25,6 +25,8 @@ import com.gamehub.enums.UserRole;
 import com.gamehub.repository.AppUserRepository;
 import com.gamehub.testconfig.MySqlTestConfiguration;
 
+import lombok.experimental.Helper;
+
 /**
  * Integration tests for POST /api/auth/register.
  *
@@ -60,8 +62,9 @@ class RegistrationIntegrationTests {
     }
 
     // Checks that a new account is created and stored with a hashed password.
+    // Register helper method below 
     @Test
-    @DisplayName("A valid email that is not in the database creates an account")
+    @DisplayName("TC-REG-EMAIL-01: A valid email that is not in the database creates an account")
     void validNewEmailCreatesAccount() throws Exception {
         
         // Act
@@ -81,13 +84,15 @@ class RegistrationIntegrationTests {
     }
 
     // Checks that registering an existing email is rejected without creating another account.
+    // This could have been an api test
     @Test
-    @DisplayName("An email that is already in the database is rejected as a duplicate")
+    @DisplayName(" TC-REG-EMAIL-03:An email that is already in the database is rejected as a duplicate")
     void duplicateEmailIsRejectedWithDuplicateMessage() throws Exception {
         // Arrange: create an account with this email
         registrationService.register(email, PASSWORD);
 
         // Act
+        //Helper method
         ResultActions response = register(email);
 
         // Assert: the user is told the email is a duplicate
@@ -99,6 +104,7 @@ class RegistrationIntegrationTests {
                 .filteredOn(user -> email.equals(user.getEmail()))
                 .hasSize(1);
     }
+
     // Helper method to register with an HTTP request through MockMvc
     private ResultActions register(String emailToRegister) throws Exception {
         String body = """

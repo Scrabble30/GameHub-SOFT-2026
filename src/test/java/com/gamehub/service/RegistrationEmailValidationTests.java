@@ -11,6 +11,7 @@ import jakarta.validation.ValidatorFactory;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -41,6 +42,7 @@ class RegistrationEmailValidationTests {
     }
 
     @Test
+    @DisplayName("TC-REG-EMAIL-05: Valid email format is accepted")
     void acceptsValidEmail() {
         // Arrange
         RegistrationRequest request = new RegistrationRequest("player@example.com", "ValidPassword123");
@@ -75,6 +77,7 @@ class RegistrationEmailValidationTests {
         "not-an-email",                // No @ symbol at all
         "",                            // Empty email
     })
+    @DisplayName("TC-REG-EMAIL-02: Invalid email formats are rejected")
     void rejectsInvalidEmailFormats(String invalidEmail) {
         // Arrange
         RegistrationRequest request = new RegistrationRequest(invalidEmail, "ValidPassword123");
