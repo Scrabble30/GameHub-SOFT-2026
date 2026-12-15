@@ -40,13 +40,13 @@ class RegistrationIntegrationTests {
     private static final String PASSWORD = "integration-test-password";
 
     @Autowired
-    private MockMvc mockMvc;
+    private MockMvc mockMvc; //http request
 
     @Autowired
-    private AppUserRepository appUserRepository;
+    private AppUserRepository appUserRepository; //checks the database for stored users
 
     @Autowired
-    private RegistrationService registrationService;
+    private RegistrationService registrationService; //creates acccount
 
     @Autowired
     private PasswordEncoder passwordEncoder;
